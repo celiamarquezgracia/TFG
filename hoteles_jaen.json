@@ -3,8 +3,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d27177030-Reviews-Apartamentos_La_Catedral_De_Jaen-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Apartamentos La Catedral De Jaen",
         "coordenadas": {
-            "lat": 37.764435,
-            "lng": -3.791835
+            "latitud": 37.764435,
+            "longitud": -3.791835
         },
         "puntuacion": "1,0",
         "categoria": "N/A",
@@ -19,8 +19,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d1759127-Reviews-Martin_Hostal-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Martin Hostal",
         "coordenadas": {
-            "lat": 37.7673,
-            "lng": -3.78674
+            "latitud": 37.7673,
+            "longitud": -3.78674
         },
         "puntuacion": "3,0",
         "categoria": "1 estrella",
@@ -48,8 +48,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d10731476-Reviews-Casa_San_Jose-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Casa San Jose",
         "coordenadas": {
-            "lat": 37.77882,
-            "lng": -3.75796
+            "latitud": 37.77882,
+            "longitud": -3.75796
         },
         "puntuacion": "N/A",
         "categoria": "N/A",
@@ -64,8 +64,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d3340302-Reviews-Hotel_Juleca-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Juleca",
         "coordenadas": {
-            "lat": 37.89875,
-            "lng": -3.779125
+            "latitud": 37.89875,
+            "longitud": -3.779125
         },
         "puntuacion": "4,0",
         "categoria": "4 estrellas",
@@ -117,8 +117,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d310106-Reviews-Parador_de_Jaen-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Parador de Jaen",
         "coordenadas": {
-            "lat": 37.76789,
-            "lng": -3.801701
+            "latitud": 37.76789,
+            "longitud": -3.801701
         },
         "puntuacion": "4,3",
         "categoria": "4 estrellas",
@@ -195,8 +195,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d535438-Reviews-Hotel_Europa_Jaen-Jaen_Province_of_Jaen_Andalucia.html?spAttributionToken=MzM3MTM5MTU",
         "nombre": "Hotel Europa Jaen",
         "coordenadas": {
-            "lat": 37.769608,
-            "lng": -3.786156
+            "latitud": 37.769608,
+            "longitud": -3.786156
         },
         "puntuacion": "3,5",
         "categoria": "3 estrellas",
@@ -245,8 +245,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d32998106-Reviews-Vega_De_La_Reina-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Vega De La Reina",
         "coordenadas": {
-            "lat": 37.793674,
-            "lng": -3.753282
+            "latitud": 37.793674,
+            "longitud": -3.753282
         },
         "puntuacion": "N/A",
         "categoria": "N/A",
@@ -261,8 +261,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d4975171-Reviews-Hotel_Sierra_de_Huesa-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Sierra de Huesa",
         "coordenadas": {
-            "lat": 37.76507,
-            "lng": -3.07802
+            "latitud": 37.76507,
+            "longitud": -3.07802
         },
         "puntuacion": "4,6",
         "categoria": "2 estrellas",
@@ -287,8 +287,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d777672-Reviews-Hotel_Infanta_Cristina-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Infanta Cristina",
         "coordenadas": {
-            "lat": 37.781364,
-            "lng": -3.783839
+            "latitud": 37.781364,
+            "longitud": -3.783839
         },
         "puntuacion": "3,6",
         "categoria": "4 estrellas",
@@ -352,12 +352,12 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d10772114-Reviews-Finca_El_Cotillo-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Finca El Cotillo",
         "coordenadas": {
-            "lat": 38.175846,
-            "lng": -3.608595
+            "latitud": 38.175846,
+            "longitud": -3.608595
         },
         "puntuacion": "4,9",
         "categoria": "N/A",
-        "descripcion": "Situada a escasos diez kilómetros de la autovía de Andalucía y el Parque natural de Despeñaperros, la Finca “El Cotillo” está en pleno Paraíso interior de Jaén, desde donde, en cortos desplazamientos podrán disfrutar de lugares como: Úbeda y Baeza (Ciudades Patrimonio de la Humanidad), el Museo Manolete y Plaza de toros de Linares o el Campo de Golf de “La Garza”. En nuestra dehesa pastan las reses bravas de los hierros Hnos. Collado Ruiz y El Cotillo. Su entorno de fauna y flora les seducirá. Las instalaciones del Cotillo son fruto de la rehabilitación de unos edificios de mediados del siglo XVIII los cuales conformaban la casa de dirección, oficinas y sala de planos de los ingenieros jefes que explotaban las minas de plomo, plata y perlita de Linares, La Carolina y El Centenillo. Les ofrecemos así un alojamiento rural con todo lujo de detalles y comodidades, visitas programadas a nuestra ganadería para particulares y grupos, celebraciones de eventos, todo un conjunto de actividades que hacen de nuestra Finca un lugar con encanto. La finca El Cotillo pone a su disposición sus magnificas instalaciones y su privilegiada situación geográfica para ofrecerle un amplio abanico de ofertas de ocio, tanto en la propia finca, como en su rico entorno, así como, la posibilidad de todo tipo de eventos, bodas, comuniones, celebraciones familiares, comidas de empresa etc. Desde las estancias de la finca disfrutarán de las puestas de Sol más impresionantes del interior de Andalucía y sobre la mágica Sierra Morena. Le aseguramos la diversión y el especial recuerdo de una estancia inigualable.",
+        "descripcion": "Situada a escasos diez kilómetros de la autovía de Andalucía y el Parque natural de Despeñaperros, la Finca “El Cotillo” está en pleno Paraíso interior de Jaén, desde donde, en cortos desplazamientos podrán disfrutar de lugares como: Úbeda y Baeza (Ciudades Patrimonio de la Humanidad), el Museo Manolete y Plaza de toros de Linares o el Campo de Golf de “La Garza”. En nuestra dehesa pastan las reses bravas de los hierros Hnos. Collado Ruiz y El Cotillo. Su entorno de fauna y flora les seducirá. Las instalaciones del Cotillo son fruto de la rehabilitación de unos edificios de mediados del siglo XVIII los cuales conformaban la casa de dirección, oficinas y sala de planos de los ingenieros jefes que explotaban las minas de plomo, platituda y perlita de Linares, La Carolina y El Centenillo. Les ofrecemos así un alojamiento rural con todo lujo de detalles y comodidades, visitas programadas a nuestra ganadería para particulares y grupos, celebraciones de eventos, todo un conjunto de actividades que hacen de nuestra Finca un lugar con encanto. La finca El Cotillo pone a su disposición sus magnificas instalaciones y su privilegiada situación geográfica para ofrecerle un amplio abanico de ofertas de ocio, tanto en la propia finca, como en su rico entorno, así como, la posibilidad de todo tipo de eventos, bodas, comuniones, celebraciones familiares, comidas de empresa etc. Desde las estancias de la finca disfrutarán de las puestas de Sol más impresionantes del interior de Andalucía y sobre la mágica Sierra Morena. Le aseguramos la diversión y el especial recuerdo de una estancia inigualable.",
         "idiomas": [
             "Inglés",
             "Francés",
@@ -398,8 +398,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d2139867-Reviews-Jaen_Inturjoven_Youth_Hostel_Spa-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Albergue Inturjoven & Spa Jaen",
         "coordenadas": {
-            "lat": 37.77312,
-            "lng": -3.795183
+            "latitud": 37.77312,
+            "longitud": -3.795183
         },
         "puntuacion": "3,5",
         "categoria": "2 estrellas",
@@ -432,8 +432,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d535438-Reviews-Hotel_Europa_Jaen-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Europa Jaen",
         "coordenadas": {
-            "lat": 37.769608,
-            "lng": -3.786156
+            "latitud": 37.769608,
+            "longitud": -3.786156
         },
         "puntuacion": "3,5",
         "categoria": "3 estrellas",
@@ -470,8 +470,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d34195858-Reviews-Apartamentos_Turisticos_Pilaria-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Apartamentos Turisticos Pilaria",
         "coordenadas": {
-            "lat": 37.77958,
-            "lng": -3.784961
+            "latitud": 37.77958,
+            "longitud": -3.784961
         },
         "puntuacion": "N/A",
         "categoria": "N/A",
@@ -486,8 +486,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d1194538-Reviews-Hotel_Ho_Ciudad_de_Jaen-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Ho Ciudad de Jaen",
         "coordenadas": {
-            "lat": 37.81718,
-            "lng": -3.768785
+            "latitud": 37.81718,
+            "longitud": -3.768785
         },
         "puntuacion": "4,0",
         "categoria": "4 estrellas",
@@ -529,8 +529,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d273920-Reviews-Hotel_Condestable_Iranzo-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Condestable Iranzo",
         "coordenadas": {
-            "lat": 37.77335,
-            "lng": -3.788677
+            "latitud": 37.77335,
+            "longitud": -3.788677
         },
         "puntuacion": "3,2",
         "categoria": "4 estrellas",
@@ -568,8 +568,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d3340302-Reviews-Hotel_Juleca-Jaen_Province_of_Jaen_Andalucia.html?spAttributionToken=MzM3NTk2MDk",
         "nombre": "Hotel Juleca",
         "coordenadas": {
-            "lat": 37.89875,
-            "lng": -3.779125
+            "latitud": 37.89875,
+            "longitud": -3.779125
         },
         "puntuacion": "4,0",
         "categoria": "4 estrellas",
@@ -604,8 +604,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d33459086-Reviews-Royar_Apartamentos-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Royar Apartamentos",
         "coordenadas": {
-            "lat": 37.76864,
-            "lng": -3.78811
+            "latitud": 37.76864,
+            "longitud": -3.78811
         },
         "puntuacion": "N/A",
         "categoria": "N/A",
@@ -620,8 +620,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d280659-Reviews-Hotel_Xauen-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "Hotel Xauen",
         "coordenadas": {
-            "lat": 37.767372,
-            "lng": -3.788558
+            "latitud": 37.767372,
+            "longitud": -3.788558
         },
         "puntuacion": "3,0",
         "categoria": "3 estrellas",
@@ -658,8 +658,8 @@
         "url": "https://www.tripadvisor.es/Hotel_Review-g315916-d13535816-Reviews-La_magnolia-Jaen_Province_of_Jaen_Andalucia.html",
         "nombre": "La magnolia",
         "coordenadas": {
-            "lat": 38.34894,
-            "lng": -2.73718
+            "latitud": 38.34894,
+            "longitud": -2.73718
         },
         "puntuacion": "4,5",
         "categoria": "N/A",
