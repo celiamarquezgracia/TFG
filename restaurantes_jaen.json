@@ -1880,5 +1880,966 @@
             "Sirve alcohol",
             "Televisión"
         ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d21246899-Reviews-El_Biscuter-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "El Biscúter",
+        "coordenadas": {
+            "latitud": 37.76727,
+            "longitud": -3.788432
+        },
+        "puntuacion": "3,4",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Plaza Dean Mazas 4, 23001 Jaén España",
+        "telefono": "+34 691 20 34 70",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española",
+            "Tipos de comidas",
+            "Desayuno, Cenas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Televisión",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d4005802-Reviews-Cervecerias_La_Quintana-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Cervecerías La Quintana",
+        "coordenadas": {
+            "latitud": 37.76875,
+            "longitud": -3.78907
+        },
+        "puntuacion": "2,8",
+        "rango_precio": "€",
+        "direccion": "Federico Mendizabal 14 Zona centró, 23001 Jaén España",
+        "telefono": "+34 953 87 03 38",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Europea, Española",
+            "Tipos de comidas",
+            "Comidas",
+            "€",
+            "VENTAJAS",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d8538562-Reviews-or30-Yakiberico-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Yakibérico",
+        "coordenadas": {
+            "latitud": 37.78533,
+            "longitud": -3.789205
+        },
+        "puntuacion": "4,1",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Esteban Ramírez Martín, 23009 Jaén España",
+        "telefono": "+34 953 08 15 98",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Japonesa, Sushi, Española, Asiática, Fusión",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Para llevar",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Tronas disponibles",
+            "Vino y cerveza",
+            "Visa"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d11966202-Reviews-Almirez_Bulevar-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Almirez Bulevar",
+        "coordenadas": {
+            "latitud": 37.781,
+            "longitud": -3.791119
+        },
+        "puntuacion": "3,8",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Extremadura, 2, 23008 Jaén España",
+        "telefono": "+34 953 37 91 27",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "Dietas especiales",
+            "Opciones vegetarianas",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d4041246-Reviews-El_Pato_Rojo-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "El Pato Rojo",
+        "coordenadas": {
+            "latitud": 37.76619,
+            "longitud": -3.788925
+        },
+        "puntuacion": "4,2",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Bernabé Soriano, 10, 23001 Jaén España",
+        "telefono": "+34 953 23 40 99",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Marisco, Mediterránea, Española, Pub",
+            "Tipos de comidas",
+            "Comidas, Cenas, Bebidas",
+            "Dietas especiales",
+            "Opciones sin gluten",
+            "VENTAJAS",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Televisión",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d7243055-Reviews-Cerveceria_Conde_Duque-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Cervecería Conde Duque",
+        "coordenadas": {
+            "latitud": 37.76787,
+            "longitud": -3.787902
+        },
+        "puntuacion": "3,1",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Plaza de la Constitución 3, 23001 Jaén España",
+        "telefono": "+34 953 08 33 66",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Bar, Mediterránea, Española",
+            "Tipos de comidas",
+            "Cenas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d7911653-Reviews-Grazie_Mille-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Grazie Mille",
+        "coordenadas": {
+            "latitud": 37.76511,
+            "longitud": -3.78886
+        },
+        "puntuacion": "3,4",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Ramon y Cajal 1 Bajos de Casa Almansa, 23001 Jaén España",
+        "telefono": "+34 953 04 89 82",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Italiana, Pizza, Mediterránea",
+            "Tipos de comidas",
+            "Cenas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "A domicilio",
+            "Acceso para discapacitados",
+            "Capacidad",
+            "Para llevar",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d7596677-Reviews-Restaurante_Casa_Cordoba-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Restaurante Casa Córdoba",
+        "coordenadas": {
+            "latitud": 37.76956,
+            "longitud": -3.785963
+        },
+        "puntuacion": "4,0",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Plaza del Belén 8, 23003 Jaén España",
+        "telefono": "+34 652 33 24 10",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Restaurante de carne, Mediterránea, Española, Asador, Restaurantes de cerveza",
+            "Tipos de comidas",
+            "Comidas, Cenas, Abierto hasta tarde, Bebidas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones veganas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d3515247-Reviews-Restaurante_Gula-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Restaurante Gula",
+        "coordenadas": {
+            "latitud": 37.774227,
+            "longitud": -3.787854
+        },
+        "puntuacion": "4,1",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Linares 8, 23008 Jaén España",
+        "telefono": "+34 953 08 15 18",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Europea, Española",
+            "Tipos de comidas",
+            "Desayuno, Comidas, Cenas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones sin gluten",
+            "VENTAJAS",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d1004033-Reviews-Pilar_del_Arrabalejo-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Pilar del Arrabalejo",
+        "coordenadas": {
+            "latitud": 37.772236,
+            "longitud": -3.792584
+        },
+        "puntuacion": "3,9",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Millan de Priego 49, 23004 Jaén España",
+        "telefono": "+34 953 24 07 81",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española",
+            "Tipos de comidas",
+            "Comidas, Cenas, Abierto hasta tarde",
+            "Dietas especiales",
+            "Opciones sin gluten",
+            "VENTAJAS",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d4044363-Reviews-La_Terraza-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Terraza",
+        "coordenadas": {
+            "latitud": 37.773445,
+            "longitud": -3.78885
+        },
+        "puntuacion": "3,2",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Paseo Estacion 32, 23008 Jaén España",
+        "telefono": "+34 953 22 28 00",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Europea, Española",
+            "Tipos de comidas",
+            "Desayuno, Comidas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Bar completo",
+            "Capacidad",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d2024929-Reviews-La_Vestida_Restaurante-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Vestida Restaurante",
+        "coordenadas": {
+            "latitud": 37.768223,
+            "longitud": -3.761589
+        },
+        "puntuacion": "4,3",
+        "rango_precio": "€€€€",
+        "direccion": "Ronda Sur, 23002 Jaén España",
+        "telefono": "+34 953 19 08 06",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Marisco, Internacional, Mediterránea, Barbacoa, Europea, Española, Saludable",
+            "Tipos de comidas",
+            "Comidas, Cenas, Abierto hasta tarde, Bebidas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Aparcamiento disponible",
+            "Bar completo",
+            "Capacidad",
+            "Parking gratis/reducido con validación de ticket",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior",
+            "Tronas disponibles",
+            "Wifi gratuito"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d1004001-Reviews-Kasler-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Kasler",
+        "coordenadas": {
+            "latitud": 37.77971,
+            "longitud": -3.787609
+        },
+        "puntuacion": "4,2",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Miguel Castillejo, 2-4, 23009 Jaén España",
+        "telefono": "+34 953 25 53 93",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Alemana, Mediterránea, Europea, Española, Centroeuropea",
+            "Tipos de comidas",
+            "Comidas, Cenas, Abierto hasta tarde, Bebidas",
+            "Dietas especiales",
+            "Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior",
+            "Tronas disponibles"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d27321964-Reviews-El_Calentito-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "El Calentito",
+        "coordenadas": {
+            "latitud": 37.765816,
+            "longitud": -3.791025
+        },
+        "puntuacion": "N/A",
+        "rango_precio": "N/A",
+        "direccion": "Arco Del Consuelo, 23004 Jaén España",
+        "telefono": "+34 629 40 96 95",
+        "caracteristicas": []
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d8434251-Reviews-El_Halago_De_Pilar-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "El Halago De Pilar",
+        "coordenadas": {
+            "latitud": 37.769485,
+            "longitud": -3.791452
+        },
+        "puntuacion": "3,1",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Plaza San Agustin 8, 23004 Jaén España",
+        "telefono": "N/A",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d1004069-Reviews-Los_Caballos-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Los Caballos",
+        "coordenadas": {
+            "latitud": 37.78894,
+            "longitud": -3.728778
+        },
+        "puntuacion": "4,3",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Carretera Ubeda. Urb.Cerro Molina, 23009 Jaén España",
+        "telefono": "+34 953 32 24 24",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d7260497-Reviews-Restaurante_Asador_El_Portazgo-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Restaurante El Portazgo",
+        "coordenadas": {
+            "latitud": 37.72025,
+            "longitud": -3.763438
+        },
+        "puntuacion": "3,8",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Carretera Puente de la Sierra s/n (Rotonda), 23196 Jaén España",
+        "telefono": "+34 953 32 51 07",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española, Asador, Contemporánea",
+            "Tipos de comidas",
+            "Comidas, Brunch",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "American Express",
+            "Aparcamiento disponible",
+            "Bar completo",
+            "Capacidad",
+            "Estacionamiento gratuito en la calle",
+            "Mastercard",
+            "Para llevar",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Televisión",
+            "Terraza exterior",
+            "Tronas disponibles",
+            "Vino y cerveza",
+            "Visa",
+            "Wifi gratuito"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d1004040-Reviews-Bar_Restaurante_Bahia-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Bar Restaurante Bahia",
+        "coordenadas": {
+            "latitud": 37.773438,
+            "longitud": -3.78567
+        },
+        "puntuacion": "4,3",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Plaza San Roque 1, 23003 Jaén España",
+        "telefono": "+34 953 25 14 50",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Marisco, Mediterránea, Española",
+            "Tipos de comidas",
+            "Comidas, Cenas, Abierto hasta tarde",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d26380698-Reviews-La_Cruz_Chica-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Cruz Chica",
+        "coordenadas": {
+            "latitud": 37.765335,
+            "longitud": -3.790653
+        },
+        "puntuacion": "3,9",
+        "rango_precio": "€€ - €€€",
+        "direccion": "C. Campanas, 6, 23002 Jaén España",
+        "telefono": "+34 953 81 61 50",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "Tipos de comidas",
+            "Desayuno, Comidas, Cenas, Bebidas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Reservas"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d7063590-Reviews-Los_Barriles-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Los Barriles",
+        "coordenadas": {
+            "latitud": 37.765438,
+            "longitud": -3.790632
+        },
+        "puntuacion": "3,5",
+        "rango_precio": "€",
+        "direccion": "Calle Francisco Marti Mora 2, 23002 Jaén España",
+        "telefono": "N/A",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española",
+            "Tipos de comidas",
+            "Comidas, Brunch",
+            "€",
+            "VENTAJAS",
+            "Servicio de mesa"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d23335626-Reviews-Bento_Sushi_Bar-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Bento Omakase",
+        "coordenadas": {
+            "latitud": 37.7821,
+            "longitud": -3.787838
+        },
+        "puntuacion": "4,3",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Cataluña, 14 Bajo B, Edificio Los Álamos, 23009 Jaén España",
+        "telefono": "+34 744 62 45 74",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Japonesa, Mediterránea, Sushi, Asiática, Fusión japonesa",
+            "Tipos de comidas",
+            "Desayuno, Comidas, Cenas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acepta tarjetas de crédito",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d3452591-Reviews-La_Manchega-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Manchega",
+        "coordenadas": {
+            "latitud": 37.766163,
+            "longitud": -3.790849
+        },
+        "puntuacion": "3,4",
+        "rango_precio": "€",
+        "direccion": "Calle Bernardo López 8, 23004 Jaén España",
+        "telefono": "+34 953 23 21 92",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española",
+            "Tipos de comidas",
+            "Comidas, Cenas, Abierto hasta tarde",
+            "€",
+            "VENTAJAS",
+            "Bar completo",
+            "Capacidad",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d4014523-Reviews-Panaceite-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Panaceite",
+        "coordenadas": {
+            "latitud": 37.766315,
+            "longitud": -3.788825
+        },
+        "puntuacion": "4,1",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Bernabe Soriano 1, 23001 Jaén España",
+        "telefono": "+34 953 24 06 30",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Bar, Mediterránea, Europea, Española",
+            "Tipos de comidas",
+            "Desayuno, Comidas, Cenas, Brunch, Abierto hasta tarde",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones veganas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d1004020-Reviews-Horno_de_Salvador-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Horno de Salvador",
+        "coordenadas": {
+            "latitud": 37.76908,
+            "longitud": -3.807989
+        },
+        "puntuacion": "4,2",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Carretera al Castillo, s/n, 23003 Jaén España",
+        "telefono": "+34 953 23 05 28",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española, Asador",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Aparcamiento disponible",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior",
+            "Tronas disponibles"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d13959341-Reviews-La_Maestra-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Maestra",
+        "coordenadas": {
+            "latitud": 37.76542,
+            "longitud": -3.791016
+        },
+        "puntuacion": "3,8",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Maestra Nº 5, 23001 Jaén España",
+        "telefono": "+34 617 90 75 46",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Bar, Mediterránea, Española, Tienda gourmet",
+            "Tipos de comidas",
+            "Comidas, Cenas, Bebidas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Estilo familiar",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior",
+            "Tronas disponibles",
+            "Vino y cerveza"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d984566-Reviews-Don_Sancho-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Don Sancho",
+        "coordenadas": {
+            "latitud": 37.777172,
+            "longitud": -3.793011
+        },
+        "puntuacion": "4,0",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Avenida de Andalucía, 17, 23006 Jaén España",
+        "telefono": "+34 953 27 51 21",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "Tipos de comidas",
+            "Comidas, Cenas, Brunch, Abierto hasta tarde",
+            "Dietas especiales",
+            "Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d9559174-Reviews-Bomborombillos-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Bomborombillos - CERRADO",
+        "coordenadas": {
+            "latitud": 37.76899,
+            "longitud": -3.790556
+        },
+        "puntuacion": "4,5",
+        "rango_precio": "€€ - €€€",
+        "direccion": "C/ del Pintor Carmelo Palomino, 12, 23004 Jaén España",
+        "telefono": "+34 691 94 19 18",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea",
+            "Tipos de comidas",
+            "Comidas, Cenas, Bebidas",
+            "Dietas especiales",
+            "Opciones sin gluten",
+            "VENTAJAS",
+            "Acepta tarjetas de crédito",
+            "Mastercard",
+            "Pagos digitales",
+            "Vino y cerveza",
+            "Visa"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d4206977-Reviews-La_Mafia_Se_Sienta_a_la_Mesa-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Mafia se sienta a la mesa",
+        "coordenadas": {
+            "latitud": 37.766968,
+            "longitud": -3.787633
+        },
+        "puntuacion": "4,4",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Bernabé Soriano, 31 Local 8, 23001 Jaén España",
+        "telefono": "+34 953 23 03 71",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Italiana, Mediterránea, Europea",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones veganas, Opciones sin gluten",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Mastercard",
+            "Para llevar",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Solo efectivo",
+            "Tronas disponibles",
+            "Vino y cerveza",
+            "Visa",
+            "Wifi gratuito"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d1003999-Reviews-Yuma_s-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Yuma's",
+        "coordenadas": {
+            "latitud": 37.778675,
+            "longitud": -3.804947
+        },
+        "puntuacion": "4,2",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Avenida Andalucia, 74, 23006 Jaén España",
+        "telefono": "+34 953 22 82 73",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "Tipos de comidas",
+            "Cenas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d24070716-Reviews-Malak_Naturaleza_Gastronomica-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Malak - Naturaleza Gastronómica",
+        "coordenadas": {
+            "latitud": 37.76754,
+            "longitud": -3.787301
+        },
+        "puntuacion": "4,9",
+        "rango_precio": "€€€€",
+        "direccion": "Plaza de la Constitución, 11, 23001 Jaén España",
+        "telefono": "+34 687 01 86 20",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "€€€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Capacidad",
+            "Estilo familiar",
+            "Pagos digitales",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Tarjetas de regalo disponibles",
+            "Vino y cerveza"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d23790630-Reviews-Lizaderas-Jaen_Province_of_Jaen_Andalucia.html?m=68753",
+        "nombre": "Lizaderas",
+        "coordenadas": {
+            "latitud": 37.768234,
+            "longitud": -3.785966
+        },
+        "puntuacion": "4,9",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Lizaderas 4, 23001 Jaén España",
+        "telefono": "+34 953 82 22 96",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española, Fusión, Saludable",
+            "Tipos de comidas",
+            "Comidas, Cenas",
+            "Dietas especiales",
+            "Opciones vegetarianas, Opciones veganas",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior",
+            "Tronas disponibles"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d19711342-Reviews-Gastrobar_Al_Cielo-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Gastrobar Al Cielo",
+        "coordenadas": {
+            "latitud": 37.76601,
+            "longitud": -3.79044
+        },
+        "puntuacion": "4,0",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle del Arco del Consuelo nº 6, 23004 Jaén España",
+        "telefono": "+34 622 14 97 15",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Japonesa, Mediterránea, Española, Saludable, Alimentos medicinales",
+            "€€ - €€€"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d6468556-Reviews-La_Espuela-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "La Espuela",
+        "coordenadas": {
+            "latitud": 37.765545,
+            "longitud": -3.79108
+        },
+        "puntuacion": "3,1",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Calle Maestra 8, 23004 Jaén España",
+        "telefono": "+34 664 68 30 45",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española",
+            "Tipos de comidas",
+            "Comidas, Cenas, Bebidas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d19793603-Reviews-CAFE_BAR_Bigote-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "CAFE BAR Bigote",
+        "coordenadas": {
+            "latitud": 37.76711,
+            "longitud": -3.7892
+        },
+        "puntuacion": "3,0",
+        "rango_precio": "N/A",
+        "direccion": "Calle de Joaquin Tenorio No 10, 23001 Jaén España",
+        "telefono": "+34 953 19 06 23",
+        "caracteristicas": []
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d984567-Reviews-El_Balcon-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "El Balcón",
+        "coordenadas": {
+            "latitud": 37.713158,
+            "longitud": -3.764622
+        },
+        "puntuacion": "3,0",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Carretera Puente de La Sierra km 7,5, 23196 Jaén España",
+        "telefono": "+34 953 32 50 13",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Mediterránea, Española, Asador",
+            "Tipos de comidas",
+            "Comidas, Cenas, Bebidas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Bar completo",
+            "Capacidad",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Terraza exterior",
+            "Tronas disponibles"
+        ]
+    },
+    {
+        "url": "https://www.tripadvisor.es/Restaurant_Review-g315916-d4265574-Reviews-Casa_Herminia-Jaen_Province_of_Jaen_Andalucia.html",
+        "nombre": "Casa Herminia",
+        "coordenadas": {
+            "latitud": 37.77665,
+            "longitud": -3.756249
+        },
+        "puntuacion": "4,3",
+        "rango_precio": "€€ - €€€",
+        "direccion": "Prolongacion Carretera de Granada, S/N Centro de Convenciones, 23003 Jaén España",
+        "telefono": "+34 635 57 44 85",
+        "caracteristicas": [
+            "Tipos de cocina",
+            "Española",
+            "Tipos de comidas",
+            "Comidas",
+            "€€ - €€€",
+            "VENTAJAS",
+            "Acceso para discapacitados",
+            "Acepta tarjetas de crédito",
+            "American Express",
+            "Aparcamiento disponible",
+            "Bar completo",
+            "Capacidad",
+            "Estacionamiento gratuito en la calle",
+            "Mastercard",
+            "Reservas",
+            "Servicio de mesa",
+            "Sirve alcohol",
+            "Televisión",
+            "Vino y cerveza",
+            "Visa",
+            "Wifi gratuito"
+        ]
     }
 ]
