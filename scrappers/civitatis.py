@@ -5,6 +5,9 @@ from webdriver_manager.chrome import ChromeDriverManager
 from bs4 import BeautifulSoup
 import time
 import metercsvACTIVIDADES
+import json
+import os
+import pandas as pd
 
 # Para usar en Chrome
 driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
@@ -28,19 +31,57 @@ actividades = soup.find_all('div', class_='comfort-card__content')
 titulos = []
 precios = []
 enlaces = []
+descripciones = []
+duraciones = []
 
 for actividad in actividades:
     titulo = actividad.find('h2', class_='comfort-card__title')
     precio = actividad.find('span', class_='comfort-card__price__text')
+    descripcion = actividad.find('div', class_='comfort-card__text l-list-card__text')
+    duracion = actividad.find('span', class_='comfort-card__feature _duration has-tip top _processed')
     enlace = actividad.find_parent('a', href=True)
 
-    if titulo and precio and enlace:
+    if titulo and precio and enlace and descripcion and duracion:
         texto_titulo = titulo.get_text(strip=True)
         texto_precio = precio.get_text(strip=True)
+        texto_descripcion = descripcion.get_text(strip=True)
+        texto_duracion = duracion.get_text(strip=True)
         url_enlace = enlace['href']
 
         titulos.append(texto_titulo)
         precios.append(texto_precio)
         enlaces.append("https://www.civitatis.com" + url_enlace)
+        duraciones.append(texto_duracion)
+        descripciones.append(texto_descripcion)
 
-metercsvACTIVIDADES.metercsv(titulos, precios, enlaces)
+#metercsvACTIVIDADES.metercsv(titulos, precios, enlaces, descripciones, duraciones)
+
+def guardar_json(lugares):
+    with open('lugares.json', "w", encoding="utf-8") as f:
+        json.dump(lugares, f, ensure_ascii=False, indent=4)
+
+def csvtoJSON(csv):  
+    if os.path.exists(csv):
+        df = pd.read_excel(csv)
+
+        lugares = []
+
+        for _, row in df.iterrows():
+            datos = {
+            "titulo": row["Actividades"],
+            "descripcion": row["Descripcion"],
+            "precio": row["Precio"],
+            "duracion": row["Duracion"],
+            "enlace": row["Enlace"]
+            }
+
+            lugares.append(datos)
+        guardar_json(lugares)
+        print("JSON generado correctamente.")
+        return lugares
+    else:
+        print("El archivo no existe.")
+        return None
+    
+entry_file = 'C:\\Users\\celia\\OneDrive\\Escritorio\\Universidad\\TFG\\Implementación\\TFG\\scrappers\\actividades_jaen.xlsx'
+json1 = csvtoJSON(entry_file)

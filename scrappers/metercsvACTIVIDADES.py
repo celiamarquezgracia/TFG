@@ -1,15 +1,17 @@
 import pandas as pd
 import os
 
-def metercsv(actividades, precio, enlace):
+def metercsv(actividades, precio, enlace, descripcion, duracion):
     if len(actividades) == len(precio):
         df_nuevos = pd.DataFrame({
             'Actividades': actividades,
+            'Descripcion': descripcion,
             'Precio': precio,
+            'Duracion': duracion,
             'Enlace': enlace
         })
 
-        output_file = 'C:\Users\celia\OneDrive\Escritorio\Universidad\TFG\Implementación\scrappers\actividades_jaen.xlsx'
+        output_file = 'C:\\Users\\celia\\OneDrive\\Escritorio\\Universidad\\TFG\\Implementación\\TFG\\scrappers\\actividades_jaen.xlsx'
 
 
         if os.path.exists(output_file):

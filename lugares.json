@@ -882,5 +882,82 @@
             "latitud": 37.7761549,
             "longitud": -3.7901567
         }
+    },
+    {
+        "titulo": "Visita guiada por Jaén",
+        "descripcion": "En este tour descubriremos elcasco antiguo de Jaén, sucatedral, losbaños árabesmejor conservados del mundo y lossecretos de la Guerra Civil española.",
+        "precio": "21€",
+        "duracion": "2h 30m",
+        "enlace": "https://www.civitatis.com/es/jaen/visita-guiada-jaen/"
+    },
+    {
+        "titulo": "Free tour por Jaén",
+        "descripcion": "¿Estáis en Jaén y no sabéis por dónde empezar?Con este free tour, descubriremos sus principales monumentos, como la Catedral, los Baños Árabes o sus palacios.",
+        "precio": "¡Gratis!",
+        "duracion": "1h 30m -  2h",
+        "enlace": "https://www.civitatis.com/es/jaen/free-tour-jaen/"
+    },
+    {
+        "titulo": "Visita guiada por el castillo de Santa Catalina",
+        "descripcion": "En estavisita guiada por el castillo de Santa Catalinaconoceremos la historia de la conocidafortaleza de Jaén, cuyo pasado medieval sin duda os sorprenderá.",
+        "precio": "20€",
+        "duracion": "1h 30m",
+        "enlace": "https://www.civitatis.com/es/jaen/visita-guiada-castillo-santa-catalina/"
+    },
+    {
+        "titulo": "Visita guiada por la Catedral de Jaén",
+        "descripcion": "LaCatedral de Jaénes considerada una de las obras más notables del Renacimiento español. En estavisita guiadaconoceremos los secretos que alberga.",
+        "precio": "17€",
+        "duracion": "1h 30m",
+        "enlace": "https://www.civitatis.com/es/jaen/visita-guiada-catedral-jaen/"
+    },
+    {
+        "titulo": "Tour por los Baños Árabes y el Palacio de Villardompardo",
+        "descripcion": "Adentraos en losbaños árabes mejor conservados de Europay descubrid cuál era el ritual de lavado que seguía la población musulmana durante la época andalusí.",
+        "precio": "12€",
+        "duracion": "1h 30m",
+        "enlace": "https://www.civitatis.com/es/jaen/banos-arabes-palacio-villardompardo/"
+    },
+    {
+        "titulo": "Free tour nocturno por Jaén",
+        "descripcion": "En estefree tour nocturno por Jaénpodréis contemplar lacatedral de la Asunción, elpalacio del Condestable Iranzoy otrosmonumentos de la ciudad iluminados.",
+        "precio": "¡Gratis!",
+        "duracion": "1h 30m -  2h",
+        "enlace": "https://www.civitatis.com/es/jaen/free-tour-nocturno-jaen/"
+    },
+    {
+        "titulo": "Tour privado por Jaén",
+        "descripcion": "Conoce el gran patrimonio que alberga el centro histórico de Jaén con estetour en exclusiva. Tendrás un guía sólo para ti y tus acompañantes.",
+        "precio": "170€",
+        "duracion": "4 horas",
+        "enlace": "https://www.civitatis.com/es/jaen/tour-privado-jaen/"
+    },
+    {
+        "titulo": "Free tour por el Jaén de las tres culturas",
+        "descripcion": "Lascomunidades cristiana, musulmana y judíase fusionan en estefree tour por el Jaén de las tres culturas, donde conoceremos el legado de las tres religiones.",
+        "precio": "¡Gratis!",
+        "duracion": "1h 45m",
+        "enlace": "https://www.civitatis.com/es/jaen/free-tour-jaen-tres-culturas/"
+    },
+    {
+        "titulo": "Free tour de los misterios y leyendas de Jaén",
+        "descripcion": "Enigmáticas historiasos aguardan en estefree tour de los misterios y leyendas de Jaén. Pasearemos por el casco antiguo descubriendo secretos y curiosidades.",
+        "precio": "¡Gratis!",
+        "duracion": "1h 30m",
+        "enlace": "https://www.civitatis.com/es/jaen/free-tour-misterios-leyendas-jaen/"
+    },
+    {
+        "titulo": "Seguro de viaje Civitatis",
+        "descripcion": "Con nuestroseguro de viajessolo tendréis que preocuparos de desconectar y disfrutar de vuestras vacaciones. ¡No dejéis que nada estropee vuestro viaje!",
+        "precio": "9,80€",
+        "duracion": "3 -  31d",
+        "enlace": "https://www.civitatis.com/es/seguro-viaje/"
+    },
+    {
+        "titulo": "Tarjeta eSIM Civitatis España",
+        "descripcion": "Si vais aviajar por España, con estatarjeta eSIM con Internetpodréis conectaros fácilmente a la red y mantener el contacto con vuestros familiares y amigos.",
+        "precio": "3,46€",
+        "duracion": "7 -  30d",
+        "enlace": "https://www.civitatis.com/es/tarjeta-esim-espana/"
     }
 ]
