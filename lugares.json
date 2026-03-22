@@ -10,7 +10,7 @@
     },
     {
         "titulo": "Curiosidades de la historia de la ciudad de Jaén",
-        "descripcion": "Pero para profundizar en el conocimiento de la ciudad de Jaén, empecemos por descubrir algunas curiosidades de su historia, Una de lasleyendasmás conocidas te llevará alBarrio de la Magdalena, donde había un lagarto que cuentan atacaba a las personas que pasaban por allí. EstaLeyenda del Lagartoestá considerado como uno de los 10 tesoros delPatrimonio Inmaterial de España. Como curiosidad, decirte que un tramo delCamino de Santiagoparte de Jaén, en concreto, la denominadaRuta Mozárabe, la cual sale desde laCatedral de la Asunción. Uno de los personajes más significativos deJaénfue el poetaMiguel Hernández,  cuya mujer Josefina Manresa, era original de Quesada, y cuyos versos forman parte del himno provincial de Jaén,Andaluces de Jaén, que fueron compuestos en 1937 mientras participaba en laGuerra Civil Españolaen el frente jienense. Retratos, versos y crónicas que el poeta escribió, son algunas de las cosas que puedes ver en el Refugio Antiaéreo que se encuentra en la Plaza de Santiago, que era el búnker donde la población se refugiaba durante los bombardeos.",
+        "descripcion": "Pero para profundizar en el conocimiento de la ciudad de Jaén, empecemos por descubrir algunas curiosidades de su historia, Una de las leyendas más conocidas te llevará al Barrio de la Magdalena, donde había un lagarto que cuentan atacaba a las personas que pasaban por allí. Esta Leyenda del Lagarto está considerado como uno de los 10 tesoros del Patrimonio Inmaterial de España. Como curiosidad, decirte que un tramo del Camino de Santiago parte de Jaén, en concreto, la denominada Ruta Mozárabe, la cual sale desde la Catedral de la Asunción. Uno de los personajes más significativos de Jaén fue el poeta Miguel Hernández,  cuya mujer Josefina Manresa, era original de Quesada, y cuyos versos forman parte del himno provincial de Jaén,Andaluces de Jaén, que fueron compuestos en 1937 mientras participaba en laGuerra Civil Española en el frente jienense. Retratos, versos y crónicas que el poeta escribió, son algunas de las cosas que puedes ver en el Refugio Antiaéreo que se encuentra en la Plaza de Santiago, que era el búnker donde la población se refugiaba durante los bombardeos.",
         "horario": "No disponible",
         "coordenadas": {
             "latitud": null,
@@ -625,15 +625,6 @@
         }
     },
     {
-        "titulo": "Subida y entorno Castillo de Santa Catalina",
-        "descripcion": "Hacer senderismo o coger tu bicicleta en la ciudad es posible, te mostramos desde el número 24 hasta el 29, lugares naturales para conocer en Jaén. El primero es el entorno del Castillo, hay un sendero para subir a pie o en bicicleta, recorriendo la muralla, y terminando en la zona de descanso con merenderos para descansar y tomar algo, desde ahí puedes continuar hasta subir al Castillo.",
-        "horario": "No disponible",
-        "coordenadas": {
-            "latitud": null,
-            "longitud": null
-        }
-    },
-    {
         "titulo": "Pantano del Quiebrajano",
         "descripcion": "Otra de las rutasque hacer en Jaénes la que conduce al Pantano del Quiebrajano es una de las más recomendables de la Provincia de Jaén, por la belleza de los paisajes. Cuando tomamos la carretera del embalse en el Puente de la Sierra, nos vamos adentrando paulatinamente en la Sierra y las curvas comienzan a ser cada vez más numerosas. La primera parada recomendada es el mirador donde se encuentra el Vítor de Carlos III. Es éste un monolito erigido en 1784 en conmemoración de la reforma y acondicionamiento del camino que conduce a Otíñar desde Jaén. Posee en el cuerpo central una inscripción que dice:«REYNANDO CARLOS III / PADRE DE SUS PUEBLOS / AÑO DE 1784«. Desde aquí se contempla una espléndida vista del valle del Quiebrajano, de Jaén y su Sierra, y de Sierra Mágina hacia el Este.",
         "horario": "No disponible",
@@ -644,11 +635,11 @@
     },
     {
         "titulo": "Yacimiento de Puente Tablas",
-        "descripcion": "Otro de los lugares naturalesque ver en Jaénes elyacimiento de Puente Tablas. Un conjunto arqueológico donde aprenderás los modos de vida de laCultura Ibera, visitando la muralla de seis torreones que se conserva, junto con la puerta de entrada a un Santuario con la diosa de los equinoccios de Primavera y Otoño. Te sorprenderán las diferentes calles y conjuntos de viviendas de domésticas, que se completan con elPalacio del príncipe íberoque allí residía. No te vayas sin visitar su centro de interpretación para conocer un poco más de su cultura.",
+        "descripcion": "Otro de los lugares naturalesque ver en Jaén es elyacimiento de Puente Tablas. Un conjunto arqueológico donde aprenderás los modos de vida de laCultura Ibera, visitando la muralla de seis torreones que se conserva, junto con la puerta de entrada a un Santuario con la diosa de los equinoccios de Primavera y Otoño. Te sorprenderán las diferentes calles y conjuntos de viviendas de domésticas, que se completan con elPalacio del príncipe íberoque allí residía. No te vayas sin visitar su centro de interpretación para conocer un poco más de su cultura.",
         "horario": "No disponible",
         "coordenadas": {
-            "latitud": null,
-            "longitud": null
+            "latitud": 37.812081, 
+            "longitud": -3.745329
         },
         "duracion": "1 hora"
     },
@@ -663,7 +654,7 @@
     },
     {
         "titulo": "Jabalcuz",
-        "descripcion": "Otro de lospaisajes de Jaéncon encanto y belleza para descubrir, posee unas termas en ruinas que se está luchando por su restauración en la actualidad, ya que, el agua que contiene es medicinal y puede ser explotada como turismo termal y de salud. por tanto, puedes disfrutar de unos jardines y un enclave natural como este.",
+        "descripcion": "Otro de los paisajes de Jaéncon encanto y belleza para descubrir, posee unas termas en ruinas que se está luchando por su restauración en la actualidad, ya que, el agua que contiene es medicinal y puede ser explotada como turismo termal y de salud. por tanto, puedes disfrutar de unos jardines y un enclave natural como este.",
         "horario": "No disponible",
         "coordenadas": {
             "latitud": 37.7393391,
@@ -680,26 +671,8 @@
         }
     },
     {
-        "titulo": "Jaén de tapas",
-        "descripcion": "Las tapas de Jaén son famosas por acompañar tu bebida y entran en el precio.El centro histórico, con las típicas tascas de Jaén,allí hay bares y tabernas con historia de los que disfrutar una cerveza, un vino y unas tapas, o la zona del bulevar, también tiene un buen ambiente de restauración.",
-        "horario": "No disponible",
-        "coordenadas": {
-            "latitud": null,
-            "longitud": null
-        }
-    },
-    {
-        "titulo": "Gastronomía de calidad",
-        "descripcion": "En cuanto a una cocina más selecta, Jaén también tiene lugares propicios para ello. Con ingredientes de gran calidad y grandes cocinas, podemos degustar desdetapas y recetas de autor hasta menú degustación, bajo el sello de grandes cocineros reconocidos por toda España.",
-        "horario": "No disponible",
-        "coordenadas": {
-            "latitud": null,
-            "longitud": null
-        }
-    },
-    {
         "titulo": "Ocio",
-        "descripcion": "La oferta de ocio en Jaén e muy variada. En cuanto a monumentos, ya sabes alguno de ellos que mencionamos en esta lista. Además, la cultura está presente en los teatrosDarymeliaeInfanta Leonor, visitas guiadas para conocer la ciudad cines de la Loma, bowling y eventos de ocio de las empresas.",
+        "descripcion": "La oferta de ocio en Jaén e muy variada. En cuanto a monumentos, ya sabes alguno de ellos que mencionamos en esta lista. Además, la cultura está presente en los teatros Darymelia e Infanta Leonor, visitas guiadas para conocer la ciudad cines de la Loma, bowling y eventos de ocio de las empresas.",
         "horario": "No disponible",
         "coordenadas": {
             "latitud": null,
@@ -716,33 +689,6 @@
         }
     },
     {
-        "titulo": "Oferta de ocio diferente",
-        "descripcion": "En esta opción, tenemos lugares temáticos, vintage como el Kist, Nude Bistrot o Rock State, para amantes del rock, entre otros.",
-        "horario": "No disponible",
-        "coordenadas": {
-            "latitud": null,
-            "longitud": null
-        }
-    },
-    {
-        "titulo": "Tomar un café",
-        "descripcion": "¿Dónde tomar un café en Jaén? Varios establecimientos por la ciudad te ofrecen disfrutar de las tardes en Jaén. Café, té, helados, pasteles… Buenas opciones para tomar un café en buena compañía. Algunas de ellas:",
-        "horario": "No disponible",
-        "coordenadas": {
-            "latitud": null,
-            "longitud": null
-        }
-    },
-    {
-        "titulo": "Dulces típicos de Jaén",
-        "descripcion": "Ha llegado el momento dulce a lascosas que hacer en Jaén. Losdulces típicos de Jaénse pueden adquirir en varios sitios. Destacamos y recomendamos los dulces artesanales y tradicionales que se elaboran en el Convento de las Bernadas por las monjas.",
-        "horario": "No disponible",
-        "coordenadas": {
-            "latitud": null,
-            "longitud": null
-        }
-    },
-    {
         "titulo": "Feria de la Capilla",
         "descripcion": "En el apartado de ferias y fiestas, destacamos. La feria de la Capilla, que se celebra en Junio y tiene el Barrio de San Ildefonso como protagonista, con el calor la gente se echa a la calle y hay un gran ambiente, además del programa que cada año se lleva a cabo.",
         "horario": "No disponible",
@@ -753,7 +699,7 @@
     },
     {
         "titulo": "Feria de San Lucas, la gran feria de Jaén",
-        "descripcion": "Laferia de San Lucases la más importante de la capital. Se celebra en octubre en el reciento ferial se engalana todos los años y casetas, programa de feria, paseos a caballo y atracciones se dan cita en Jaén.",
+        "descripcion": "La feria de San Lucases la más importante de la capital. Se celebra en octubre en el reciento ferial se engalana todos los años y casetas, programa de feria, paseos a caballo y atracciones se dan cita en Jaén.",
         "horario": "No disponible",
         "coordenadas": {
             "latitud": null,
@@ -762,7 +708,7 @@
     },
     {
         "titulo": "Eventos culturales",
-        "descripcion": "Destacamos el premioJaén piano, un festival internacional que reúne a los mejores pianistas en la ciudad, donde poder escuchar conciertos en la calle, y en el teatro que sirve para otorgar uno de los premios más prestigiosos. Elfestival de otoño cuenta con una programación cultural muy variada que hará las veladas muy entretenidas. Por otro lado, elcarnaval de Jaén, en febrero, desarrolla el concurso provincial de agrupaciones y actividades en la calle durante el fin de semana de carnaval.",
+        "descripcion": "Destacamos el premio Jaén piano, un festival internacional que reúne a los mejores pianistas en la ciudad, donde poder escuchar conciertos en la calle, y en el teatro que sirve para otorgar uno de los premios más prestigiosos. El festival de otoño cuenta con una programación cultural muy variada que hará las veladas muy entretenidas. Por otro lado, elcarnaval de Jaén, en febrero, desarrolla el concurso provincial de agrupaciones y actividades en la calle durante el fin de semana de carnaval.",
         "horario": "No disponible",
         "coordenadas": {
             "latitud": null,
@@ -774,13 +720,13 @@
         "descripcion": "En Jaén, disfrutamos de una Semana Santa muy destacada con hermandades destacadas como la cofradía del abuelo. Para saber más sobre laSemana Santa de Jaén, consulta el enlace.",
         "horario": "No disponible",
         "coordenadas": {
-            "latitud": 38.0115875,
-            "longitud": -3.3704619
+            "latitud": null,
+            "longitud": null
         }
     },
     {
         "titulo": "Disfrutar del AOVE de Jaén",
-        "descripcion": "ElAceite de oliva virgen extraes uno de los productos estrella de Jaén, un lujo ya que es el mayor productor de aceite del mundo y el de más calidad. Por lo que es obligatorio probar elAOVEen lascosas que hacer en Jaén. La variedad picual es la más saludable y la autóctona de Jaén. Te dejamos conlos mejores aceites de oliva de Jaén. Y hasta aquí el recopilatorio deCosas que hacer en Jaén,una ciudad que esconde secretos que merecen la pena descubrir.  ¿Aún sigues pensando queen Jaén no hay nadamás que olivos? ¿Necesitas más información sobre qué hacer en Jaén? Desde elMesón Despeñaperrosapoyamos elturismo de Jaén.En tus viajes al pasar porDespeñaperros, haz tu parada y descubre nuestro hotel con encanto, para comer o alojarte. Vistas desde nuestro restaurante, alojamiento rural con historia en Santa Elena, ideal para hacer una parada o alojarte.",
+        "descripcion": "El Aceite de oliva virgen extraes uno de los productos estrella de Jaén, un lujo ya que es el mayor productor de aceite del mundo y el de más calidad. Por lo que es obligatorio probar elAOVEen lascosas que hacer en Jaén. La variedad picual es la más saludable y la autóctona de Jaén. Te dejamos conlos mejores aceites de oliva de Jaén. Y hasta aquí el recopilatorio deCosas que hacer en Jaén,una ciudad que esconde secretos que merecen la pena descubrir.  ¿Aún sigues pensando queen Jaén no hay nadamás que olivos? ¿Necesitas más información sobre qué hacer en Jaén? Desde elMesón Despeñaperrosapoyamos elturismo de Jaén.En tus viajes al pasar porDespeñaperros, haz tu parada y descubre nuestro hotel con encanto, para comer o alojarte. Vistas desde nuestro restaurante, alojamiento rural con historia en Santa Elena, ideal para hacer una parada o alojarte.",
         "horario": "No disponible",
         "coordenadas": {
             "latitud": null,
