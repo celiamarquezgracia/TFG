@@ -1,0 +1,311 @@
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Lugar: Catedral de la Asunción. Descripción: Si hay un edificio que sobresale y te va a sorprender en la ciudad de Jaén, es laCatedral de la Asunción. Se encuentra en elcorazón del centro histórico de la ciudad, en laPlaza de Santa Maríaen medio de un entramado de calles de origen árabe y es una de las catedrales más impresionantes de España. El edificio esta edificado en el lugar donde se ubicaba la antigua mezquita mayor, cuando Jaén era territorio musulmán. Con la conquista de la ciudad en el siglo XIII porFernando III “El Santo” de Castilla, se comienza la construcción del templo católico dedicado a laAsunción de la Virgen. Posteriormente, y tras importantes reformas, se convierte encatedralal trasladarse la diócesis desde Baeza, y en 1931 es declaradomonumento histórico artístico. Es una joya delRenacimientoespañol, con el proyecto del arquitectoAndrés de Vandelvira, y ha servido de
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Catedral de la Asunción"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Lugar: Baños Árabes. Descripción: En el sótano delPalacio de Villardompardose encuentran losBaños Árabes mejor conservados de Europa, con una extensión de 450 metros cuadrados. Su construcción data del siglo XI y fueron declaradosMonumento Nacionalen 1931. Eran un centro de reunión social en la época, además de lugar para la higiene personal, y ahora es una muestra el ritual de lavado que seguían los musulmanes en laépoca andalusí. Los Baños Árabesse organizaban en cuatro salas, primero el vestíbulo, que era de mármol con arcos rojos y blancos, después lasala fría, y a continuación lassalas templada y caliente. Junto a lasala calientehabía unas calderas que filtraba el calor por medio de un sistema de chimeneas repartidas entre los muros, y por el suelo también circulaba el vapor de aire caliente a través de pequeños pilares de ladrillos. Los huecos en el techo con forma de estrellas por
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Baños Árabes"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Foodie Gastrónomo (busca Estrellas Michelin y el mejor AOVE)
+### DOCUMENTO: Lugar: Basílica de San Ildefonso. Descripción: Después de la Catedral de la Asunción, la Basílica de San Ildefonso es tal vez la iglesia más importante de Jaén, cuyos orígenes se remontan al año 1248 cuando se crea una capilla para dar servicio a la catedral. Posteriormente, el templo fue adquiriendo más importancia y pasó de santuario abasílica menorde la patrona de la ciudad, y su denominación actual esBasílica Menor de la Sacra Iglesia Parroquial de San Ildefonso. Lo primero que te va a llamar la atención en tu visita, además de su ubicación, es su exterior con tres bonitas portadas con estilos arquitectónicos diferentes. Lafachada góticaes la más antigua y la encontrarás en la parte de atrás de la iglesia; la lateral esrenacentistay la principal esneoclásicay es la última en construirse. Laimagen de San Ildefonsocorona la portada, además de dos torres asimétricas en la fachada princi
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Basílica de San Ildefonso"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Lugar: Pubs de Jaén. Descripción: Los pubs en Jaén se concentran en el centro de Jaén en su mayoría. En la plaza San Ildefonso, Dean mazas o el pósito.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Pubs de Jaén"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Plaza de la Constitución. Descripción: Caminando por el centro de Jaén, encontrarás plazas como la de la Constitución de la que salen calles que no te puedes perder, como la calle Bernabé Soriano, San Clemente, entre otras. Además de descubrir algunos de los monumentos más importantes de Jaén también podrás hacer una parada para comprar.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Plaza de la Constitución"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Monumento leyenda del lagarto de Jaén. Descripción: Se encuentra en el Jaén antiguo, en el barrio de “La Magdalena” en la calle Santo Domingo. La leyenda más famosa de la ciudad.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Monumento leyenda del lagarto de Jaén"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Lugar: Eventos culturales. Descripción: Destacamos el premio Jaén piano, un festival internacional que reúne a los mejores pianistas en la ciudad, donde poder escuchar conciertos en la calle, y en el teatro que sirve para otorgar uno de los premios más prestigiosos. El festival de otoño cuenta con una programación cultural muy variada que hará las veladas muy entretenidas. Por otro lado, elcarnaval de Jaén, en febrero, desarrolla el concurso provincial de agrupaciones y actividades en la calle durante el fin de semana de carnaval.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Eventos culturales"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Lugar: Visitar la Iglesia de San Andrés. Descripción: En el corazón del histórico barrio de la Magdalena en Jaén, la Iglesia de San Andrés se levanta como un testimonio del esplendor renacentista andaluz y la rica historia de la ciudad. Una visita a esta iglesia es un viaje al pasado, una oportunidad de experimentar la tradición y la espiritualidad que han formado parte integral de Jaén durante siglos. La Iglesia de San Andrésfue construida originalmente en el siglo XIII, pero fue durante el siglo XVI cuando se llevó a cabo su importante remodelación en estilo renacentista. Este período de renovación dejó su huella en la arquitectura de la iglesia, con una impresionante fachada renacentista flanqueada por una robusta torre de tres cuerpos. Una vez dentro de la iglesia, te darás cuenta de lo especial que es este lugar. El interior, aunque sencillo, irradia una atmósfera de paz y serenidad
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Visitar la Iglesia de San Andrés"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Lugar: Plaza del Pósito. Descripción: A pocos metros de la anterior, una pequeña plaza, con bares, y vistas a la catedral y palacio de Diputación provincial de Jaén.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Plaza del Pósito"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Castillo de Santa Catalina. Descripción: Un lugar que no puedes dejar de conocer en tu visita a Jaén es elCastillo de Santa Catalina, que desde 1965 alberga elParador Nacional de Turismo. Se encuentra ubicado sobre elCerro de Santa Catalinaa 800 m de altitud, desde el que se puede ver toda la ciudad de Jaén rodeada de olivares. Originariamente fue una fortaleza árabe también llamada elAlcázar Viejo, y es a partir de laReconquistade la ciudad porFernando III el Santocuando comienza su construcción comocastillo cristianooAlcázar Nuevo. Su nombre se debe a lacapilla de estilo góticoconstruida en el siglo XV por elCondestable Miguel Lucas de Iranzo, la cual se dedicó aSanta Catalina de Alejandría, y actualmente es la patrona de la ciudad. Cuenta la leyenda quela Santase apareció en sueños aFernando III el Santoinduciéndole a conquistar la ciudad gobernada por los árabes. El 25 de novi
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Castillo de Santa Catalina"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Lugar: Iglesia de San Juan. Descripción:  Construida a mediados del siglo XVI por el arquitecto Juan de Ostiaga, laiglesia de San Juantiene elementos renacentistas, barrocos y manieristas.Se trata de una iglesia muy pequeña pero bastante bonita y con mucho encanto, sobre todo por el paraje en el que se encuentra, una plaza en la que después de la subida agradecerás sentarte y recuperar el aliento. Si tienes ocasión de visitarla por la noche, está bien iluminada y le da un toque muy chulo.Si estás visitando la ciudad en época de Semana Santa y te gusta, una de lascosas más importantes que hacer en Jaénes ver la salida y entrada de sus tallas por la dificultad y esfuerzo que conlleva ¡Un auténtico espectáculo!   
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Iglesia de San Juan"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Lugar: Judería de Jaén. Descripción: Pasear por callejones y rincones con historia es posible en Jaén, desde la Catedral hasta los baños árabes, pasando por la plaza de San Francisco donde se ubica el refugio antiaéreo y el arco de San Lorenzo, puede ser una de las rutas. La antigua judería de Jaén se encontraba en un entramado de pequeñas callejuelas estrechas con todo el encanto de un barrio medieval y que, de hecho, actualmente mantienen el trazado de lo que fue la aljama. En el interior de la zona puedes visitar el Monasterio de Santa Clara, donde estaba la sinagoga que luego fue iglesia de la Santa Cruz, de la que aún se conserva un muro como único vestigio. También podrás descubrir la Santa Capilla de San Andrés, una pequeña joya que con sus bonitos arcos recuerda a antiguas sinagogas. En uno de los extremos del barrio, una gran menorá rinde homenaje “a las familias españolas de la
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Judería de Jaén"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Museo Íbero. Descripción: Nuestra última recomendación de esta lista delugares que ver en Jaén imprescindibleses la visita al Museo Íbero, que alberga la mayor colección de arte ibérico del mundo.En este espacio de 11.000 m2 se pone en valor a una civilización que pobló la península durante más de seis siglos hasta la llegada de los romanos y que tuvo un gran desarrollo en la provincia de Jaén.La mayoría de sus objetos provienen de yacimientos íberos de la región como los de Cástulo, Puente Tablas, Atalayuelas, la cámara sepulcral de Toya y sobre todo el Cerro del Pajarillo, en el que se encontró el monumento El Santuario Heroico del siglo IV a.C., y el Cerrillo Blanco, del que provienen las esculturas de Porcuna, que datan de la primera mitad del siglo V a.C..Aunque la entrada es gratuita, es interesantereservar esta visita guiadapara conocer mejor la historia de estos pueblos y 
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Museo Íbero"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Arco de San Lorenzo. Descripción: ElArco de San Lorenzoes parte de la extinta Iglesia de San Lorenzo, erigida entre los siglos XIII y XIV. Está situado en la confluencia de las calles Almendros Aguilar y Madre de Dios. Su interior atesora azulejos y artesonados moriscos, así como una pequeña capilla.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Arco de San Lorenzo"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Tour privado por Jaén. Descripción: Conoce el gran patrimonio que alberga el centro histórico de Jaén con estetour en exclusiva. Tendrás un guía sólo para ti y tus acompañantes.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Tour privado por Jaén"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Lugar: Free tour de los misterios y leyendas de Jaén. Descripción: Enigmáticas historiasos aguardan en estefree tour de los misterios y leyendas de Jaén. Pasearemos por el casco antiguo descubriendo secretos y curiosidades.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Free tour de los misterios y leyendas de Jaén"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante de la UJA (presupuesto bajo, busca ofertas y tapas)
+### DOCUMENTO: Lugar: Visitar el Parque del Seminario. Descripción: Visitar el Parque del Seminario: Un Oasis de Tranquilidad en el Corazón de Jaén, si buscas un respiro del bullicio de la ciudad durante tu visita a Jaén, no hay mejor lugar que el Parque del Seminario. Ubicado en el corazón de la ciudad, este parque es un oasis verde de tranquilidad, ideal para relajarse, disfrutar de un paseo tranquilo o simplemente admirar la belleza natural de la zona. El Parque del Seminario, también conocido como el Jardín del Seminario, se encuentra al lado del Seminario Diocesano, un edificio religioso que aporta al parque una sensación de calma y serenidad. En realidad, el parque era originalmente parte de los terrenos del Seminario, y aún hoy se puede apreciar la influencia de esta herencia en su diseño y ambiente. El parque es especialmente conocido por sus exuberantes jardines, que albergan una amplia varied
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Visitar el Parque del Seminario"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Lugar: Museo de Artes y Costumbres Populares. Descripción: Estemuseo etnológicoestá repartido por distintas salas delPalacio de Villardompardo, y en él se muestra la forma de vida, cultura y tradiciones de las gentes de la provincia de Jaén antes de la industrialización. Oficios que en algunos casos se han ido perdiendo a lo largo de la historia, trajes típicos, juguetes, mobiliario, aperos de labranza y piezas de cerámica son algunos de los objetos que podrás conocer en este museo tan curioso como instructivo.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Museo de Artes y Costumbres Populares"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Lugar: Plaza de la Merced. Descripción:  Esta es una de las plazas más populares que visitar en Jaén, localizada en uno de los barrios más conocidos de la ciudad, cuya denominación le viene dada por la iglesia del mismo nombre.La plaza está diseñada como la puedes ver actualmente desde finales del siglo XVI, cuando fue construida, allá por el año 1580.El Convento de la Merced, bajo la Orden de los Padres Mercenarios, sirvió de hogar a los frailes hasta 1836. La Iglesia fue levantada a principios del siglo XVIII con fachada de estilo barroco.A un lado de la iglesia verás laFuente Nueva, construida en el siglo XVI para abastecer a los habitantes del barrio de San Lorenzo y de Santa María.Por Último, frente a la fuente, se encuentra elPalacio de los Quesada Ulloaque ha sido sede de Colegios Carmelitas y posteriormente Caja de Reclutamiento militar. Actualmente alberga la Gerencia Municipal 
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Plaza de la Merced"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Lugar: Iglesia de la Magdalena. Descripción:  LaIglesia de la Magdalenaes una de las iglesias más importantesque ver en Jaén.Fue construida en el siglo XVII para los católicos y destaca su torre de remate octogonal que es originaria de la época musulmana.Es muy sencilla por dentro, con un bonito patio restaurado hace unos años, con un estanque en medio. En su interior posee la curiosidad de tener 4 naves. Además, alberga algunas imágenes de interés entre las que destaca, un increíble Calvario renacentista.  Su horario de visita es de martes a viernes de 11 a 13h y de 17.30 a 19.30h, los sábados de 11 a 13h y de 18.30 a 20h y domingos de 9 a 13h. Los lunes permanece cerrada.   
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Iglesia de la Magdalena"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Descripción: Martin Hostal es una magnífica elección para los viajeros que visiten Jaén, ya que ofrece un ambiente económico, además de numerosos servicios diseñados para mejorar tu estancia.
+Durante su estancia en Martin Hostal, los huéspedes pueden visitar Fuente de los Caños (0,4 km) y Iglesia de San Bartolomé (0,5 km), que son algunas de las principales atracciones de Jaén.
+Se ofrece wifi gratuito a los huéspedes y las habitaciones de Martin Hostal incluyen televisor de pantalla plana, aire acondicionado y mesa de escritorio.
+Durante la estancia, disfruta de algunos de los servicios que ofrecen, como recepción abierta 24 horas.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Martin Hostal"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Descripción: Esta es la versión de nuestra página web dirigida a los hablantes de Español en España. Si resides en otro país u otra región, selecciona la versión correspondiente de Tripadvisor en el menú desplegable.
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Apartamentos Turisticos Pilaria"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Hotel: La magnolia. Servicios: []. Descripción: La magnolia tiene salón de uso común, terraza, bar y pista de tenis en La Puerta de Segura. Este alojamiento ofrece servicio de conserjería y mostrador de información turística, además de wifi gratis en todo el alojamiento. El cafetería es ideal para...
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "La magnolia"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante de la UJA (presupuesto bajo, busca ofertas y tapas)
+### DOCUMENTO: Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Descripción: Ubicado en lo alto del cerro de Santa Catalina, junto al castillo del mismo nombre, el Parador de Jaén corona la ciudad 
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Parador de Jaen"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Hotel: Royar Apartamentos. Servicios: []. Descripción: Royar Apartamentos se encuentra en Jaén, cerca de Museo Provincial de Jaén, Estación de tren de Jaén, y Catedral de Jaén, y ofrece wifi gratis. Todas las unidades tienen aire acondicionado y disponen de baño privado, TV y cocina totalmente equipada....
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Royar Apartamentos"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante de la UJA (presupuesto bajo, busca ofertas y tapas)
+### DOCUMENTO: Hotel: Vega De La Reina. Servicios: []. Descripción: Vega de la Reina se encuentra en Jaén y ofrece wifi gratis, jardín, salón de uso común y terraza. Cada unidad dispone de baño privado, ducha, aire acondicionado, TV de pantalla plana y nevera. Estación de tren de Jaén está a 5,7 km del alojamiento,...
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Vega De La Reina"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Hotel: Casa San Jose. Servicios: []. Descripción: Casa San José está en Palma del Río y tiene piscina al aire libre, jardín, terraza y wifi gratis en todo el alojamiento. El alojamiento dispone de servicio de habitaciones, recepción 24 horas y servicio de organización de tours. En el hostal o pensi...
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Casa San Jose"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Descripción: Albergue Inturjoven & Spa Jaen es una magnífica elección para los viajeros que visiten Jaén, ya que ofrece un ambiente para familias, además de numerosos servicios diseñados para mejorar tu estancia.
+Al contar con muchos conocidos puntos de referencia en las inmediaciones, como Iglesia de la Magdalena (0,2 km) y Santa Capilla de San Andres (0,3 km), los huéspedes de Jaen Inturjoven Youth Hostel & Spa tienen la oportunidad de visitar con facilidad algunas de las atracciones más populares de Jaén.
+Las habitaciones de los huéspedes ofrecen servicios como aire acondicionado, y los huéspedes puede
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Albergue Inturjoven & Spa Jaen"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Descripción: Si buscas un hotel para familias en Jaén, no te pierdas Hotel Europa.
+Los puntos de referencia que hay por los alrededores, como Fuente de los Caños (0,2 km) y Iglesia de San Ildefonso (0,3 km) hacen de Hotel Husa Europa un magnífico sitio donde alojarse en Jaén.
+Las habitaciones de Hotel Europa incluyen aire acondicionado para una comodidad mucho mayor, y los huéspedes pueden permanecer conectad
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Hotel Europa Jaen"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Descripción: El histórico Hotel Condestable Iranzo es uno de los establecimientos más representativos del centro de Jaén, punto de encuentro en la capital. Con una localización estratégica, el hotel combina a la perfección espacios clásicos con las más modernas prestaciones y una oferta de servicios inmejorable. Disfruta de una deliciosa cena en nuestro restaurante ‘La Terraza’, toma una copa con los amigos en la discoteca Mambo o en "La Novena".
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Hotel Condestable Iranzo"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Descripción: Descubre por qué tantos viajeros ven Hotel Juleca como el hotel ideal cuando visitan Jaén. Además de aportar la combinación ideal de calidad, comodidad y ubicación, ofrece un ambiente para familias con una amplia variedad de servicios diseñados para viajeros como tú.
+Para que te sientas como en casa, las habit
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Hotel Juleca"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Descripción: HO Ciudad de Jaén es un hotel de 4 estrellas muy bien situado a la entrada de Jaén, junto a la autovía Bailén-Motril, posee unas excelentes vistas panorámicas de la ciudad y de las montañas de Sierra Mágina. Ofrece habitaciones de lujo, todas cuentan con aire acondicionado y terraza privada. También disponen de WiFi gratuito, caja fuerte, minibar, TV de pantalla plana y baño privado. Asimismo, el hotel alberga 5 pistas de pádel, campo de fútbol, dos pistas de tenis y un gimnasio totalmente equipado. Úbeda y Baeza, dos ciudades con encanto, se hallan a menos de 30 minutos en coche. El hotel proporciona apa
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Hotel Ho Ciudad de Jaen"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante de la UJA (presupuesto bajo, busca ofertas y tapas)
+### DOCUMENTO: Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Descripción: La búsqueda del hotel para familias ideal en Jaén no tiene por qué ser complicada. Bienvenido a Hotel Xauen, una fantástica opción para viajeros como tú.
+Al estar cerca de los puntos de referencia más conocidos de Jaén, como Iglesia de San Bartolomé (0,3 km) y Arco de San Lorenzo (0,3 km), Hotel Xauen Jaen es un magnífico destino para turistas.
+Hotel Xauen es un hotel para familias con aire acondicionado en las habitaciones, y es fácil permanecer conectado durante la estancia, ya que ofrece wifi gratuito para los huéspedes.
+El hotel tiene recepción abierta 24 horas, conserje y tienda de regalos. Ade
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Hotel Xauen"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Foodie Gastrónomo (busca Estrellas Michelin y el mejor AOVE)
+### DOCUMENTO: Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Descripción: Situada a escasos diez kilómetros de la autovía de Andalucía y el Parque natural de Despeñaperros, la Finca “El Cotillo” está en pleno Paraíso interior de Jaén, desde donde, en cortos desplazamientos podrán disfrutar de lugares como: Úbeda y Baeza (Ciudades Patrimonio de la Humanidad), el Museo Manolete y Plaza de toros de Linares o el Campo de Golf de “La Garza”. En nuestra dehesa pastan las reses bravas de los hierros Hnos. Collado Ruiz y El Cotillo. Su entorno de fauna y flora les seducirá. Las instalaciones del Cotillo son fruto de la rehabilitación de unos edificios de mediados del siglo XVIII los cuales conformaban l
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Finca El Cotillo"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Descripción: Descubre por qué tantos viajeros ven Hotel Infanta Cristina como el hotel ideal cuando visitan Jaén. Además de aportar la combinación ideal de calidad, comodidad y ubicación, ofrece un ambiente para f
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Hotel Infanta Cristina"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Restaurante: Tentacion. Puntuación: . Características: ['Café', '$', 'Acceso para silla de ruedas', 'Asiento', 'Asientos al aire libre', 'Comida para llevar']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Tentacion"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Restaurante: Gastrobar Al Cielo. Puntuación: 4,0. Características: ['Tipos de cocina', 'Japonesa, Mediterránea, Española, Saludable, Alimentos medicinales', '€€ - €€€']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Gastrobar Al Cielo"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Restaurante: Asador El Mirador. Puntuación: 4.3. Características: ['Mediterránea, Europea, Española, Parrilla, Vasca', 'Desayuno, Almuerzo, Bebidas', '$$ - $$$', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Asientos al aire libre', 'Bar completo', 'Comida para llevar', 'Estacionamiento disponible', 'Estacionamiento privado gratis', 'Estilo familiar', 'Mastercard', 'Pagos digitales', 'Reservaciones', 'Servicio de mesa', 'Sillitas altas disponibles', 'Sirve alcohol', 'Vino y cerveza', 'Visa', 'Wi-Fi gratis']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Asador El Mirador"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Restaurante: Bagá. Puntuación: 4.7. Características: ['Mediterránea, Española', 'Almuerzo, Cena', 'Dietas especiales', 'Apto para vegetarianos, Opciones sin gluten', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Bagá"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Restaurante: Restaurante Plaza Vieja. Puntuación: 4.1. Características: ['Mediterránea, Europea, Española', '$$$$', 'Asiento', 'Asientos al aire libre', 'Reservaciones', 'Servicio de mesa']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Restaurante Plaza Vieja"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Restaurante: El Triángulo. Puntuación: . Características: ['Mediterránea, Española', 'Almuerzo, Cena, Bebidas', '$$ - $$$', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Bar completo', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "El Triángulo"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Senior/Jubilado (busca accesibilidad, ascensor y tranquilidad)
+### DOCUMENTO: Restaurante: Restaurante Capilla21. Puntuación: . Características: ['Mediterránea, Española', 'Almuerzo, Cena', '$$ - $$$', 'Acepta tarjetas de crédito', 'Asiento', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Restaurante Capilla21"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante de la UJA (presupuesto bajo, busca ofertas y tapas)
+### DOCUMENTO: Restaurante: Dama Juana. Puntuación: . Características: ['Mediterránea, Española, Saludable', 'Almuerzo, Cena', '$$$$', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Pagos digitales', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol', 'Vino y cerveza']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Dama Juana"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Restaurante: La Manchega. Puntuación: 3,4. Características: ['Tipos de cocina', 'Española', 'Tipos de comidas', 'Comidas, Cenas, Abierto hasta tarde', '€', 'VENTAJAS', 'Bar completo', 'Capacidad', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "La Manchega"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Restaurante: Panaceite. Puntuación: 4.1. Características: ['Bar, Mediterránea, Europea, Española', 'Desayuno, Almuerzo, Cena, Brunch, Abierto hasta tarde', 'Dietas especiales', 'Apto para vegetarianos, Opciones veganas, Opciones sin gluten', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Asientos al aire libre', 'Bar completo', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Panaceite"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante Erasmus (busca fiesta, pubs, música y WiFi)
+### DOCUMENTO: Restaurante: BULÉ Bar Genuino & Café. Puntuación: . Características: ['Mediterránea, Española, Saludable', 'Almuerzo, Cena, Brunch, Abierto hasta tarde, Bebidas', 'Dietas especiales', 'Apto para vegetarianos, Opciones veganas, Opciones sin gluten', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Asientos al aire libre', 'Bar completo', 'Comida para llevar', 'Pagos digitales', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol', 'Vino y cerveza', 'Wi-Fi gratis']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "BULÉ Bar Genuino & Café"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Estudiante de la UJA (presupuesto bajo, busca ofertas y tapas)
+### DOCUMENTO: Restaurante: Kasler. Puntuación: 4,2. Características: ['Tipos de cocina', 'Alemana, Mediterránea, Europea, Española, Centroeuropea', 'Tipos de comidas', 'Comidas, Cenas, Abierto hasta tarde, Bebidas', 'Dietas especiales', 'Opciones sin gluten', 'VENTAJAS', 'Acceso para discapacitados', 'Acepta tarjetas de crédito', 'Bar completo', 'Capacidad', 'Reservas', 'Servicio de mesa', 'Sirve alcohol', 'Terraza exterior', 'Tronas disponibles']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Kasler"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Foodie Gastrónomo (busca Estrellas Michelin y el mejor AOVE)
+### DOCUMENTO: Restaurante: Los Caballos. Puntuación: 4,3. Características: ['Tipos de cocina', 'Española', 'Tipos de comidas', 'Comidas, Cenas', '€€ - €€€', 'VENTAJAS', 'Acceso para discapacitados', 'Capacidad', 'Reservas', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "Los Caballos"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Investigador/Historiador (busca detalles de Vandelvira y arte renacentista)
+### DOCUMENTO: Restaurante: CAFE BAR Bigote. Puntuación: 3,0. Características: []
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "CAFE BAR Bigote"}
+---
+### TAREA: Generar pregunta de evaluación RAG
+### ROL: Familia con niños (busca tronas, canales infantiles y parking)
+### DOCUMENTO: Restaurante: El Triángulo. Puntuación: 4.3. Características: ['Mediterránea, Española', 'Almuerzo, Cena, Bebidas', '$$ - $$$', 'Acceso para silla de ruedas', 'Acepta tarjetas de crédito', 'Asiento', 'Bar completo', 'Reservaciones', 'Servicio de mesa', 'Sirve alcohol']
+### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "id_referencia": "El Triángulo"}
+---
