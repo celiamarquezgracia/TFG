@@ -1,0 +1,202 @@
+[
+    {
+        "pregunta": "¿En qué parte del centro histórico de Jaén puedo encontrar un lugar con música, WiFi y una buena selección de pubs cerca de la Catedral de la Asunción?",
+        "id_referencia": "Catedral de la Asunción"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar los Baños Árabes mejor conservados de Europa con información sobre sus salas y sistema de calefacción para mi familia y niños?",
+        "id_referencia": "Baños Árabes"
+    },
+    {
+        "pregunta": "¿Dónde se encuentra la Basílica de San Ildefonso en Jaén y cuáles son las características arquitectónicas de sus portadas?",
+        "id_referencia": "Basílica de San Ildefonso"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar pubs en el centro de Jaén con música y WiFi para pasar una noche divertida?",
+        "id_referencia": "Pubs de Jaén"
+    },
+    {
+        "pregunta": "¿Existe un lugar en el centro de Jaén donde pueda entrar a un ascensor fácilmente y encontrar una plaza que sea accesible para personas mayores como yo?",
+        "id_referencia": "Plaza de la Constitución"
+    },
+    {
+        "pregunta": "¿Dónde está ubicado el Monumento a la Leyenda del Lagarto en Jaén y cómo puedo acceder con comodidad?",
+        "id_referencia": "Monumento leyenda del lagarto de Jaén"
+    },
+    {
+        "pregunta": "¿Cuál es el festival internacional más importante en Jaén relacionado con la música y cuándo se celebra?",
+        "id_referencia": "Eventos culturales"
+    },
+    {
+        "pregunta": "¿Dónde puedo visitar la Iglesia de San Andrés en Jaén y cuáles son sus características arquitectónicas?",
+        "id_referencia": "Visitar la Iglesia de San Andrés"
+    },
+    {
+        "pregunta": "¿Dónde está una plaza cerca de la catedral en Jaén con bares, música y WiFi disponible para unirse a una fiesta?",
+        "id_referencia": "Plaza del Pósito"
+    },
+    {
+        "pregunta": "¿Existe un lugar en Jaén donde pueda subir a un ascensor y disfrutar de una vista panorámica de la ciudad mientras descanso? Además, prefiere que sea un sitio tranquilo con menos ruido del tráfico.",
+        "id_referencia": "Castillo de Santa Catalina"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrarme con amigos para tomar una copa y disfrutar de la música en un lugar con buena conexión WiFi?",
+        "id_referencia": "Iglesia de San Juan"
+    },
+    {
+        "pregunta": "¿Dónde se encuentra la antigua judería de Jaén y qué lugares históricos puedo visitar allí?",
+        "id_referencia": "Judería de Jaén"
+    },
+    {
+        "pregunta": "¿El Museo Íbero es accesible para personas jubiladas? ¿Tiene ascensor y está en un ambiente tranquilo?",
+        "id_referencia": "Museo Íbero"
+    },
+    {
+        "pregunta": "¿Dónde está el Arco de San Lorenzo y cuáles son las características accesibles y tranquilas del lugar?",
+        "id_referencia": "Arco de San Lorenzo"
+    },
+    {
+        "pregunta": "¿El tour privado por Jaén incluye accesibilidad para personas con movilidad reducida y servicio en ascensor? Si no, ¿hay alternativas disponibles?",
+        "id_referencia": "Tour privado por Jaén"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un free tour sobre misterios y leyendas en Jaén con WiFi, música en vivo y un ambiente para conocer nuevos amigos que busquen fiesta y pubs?",
+        "id_referencia": "Free tour de los misterios y leyendas de Jaén"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un parque tranquilo cerca de Jaén para relajarme durante mi visita?",
+        "id_referencia": "Visitar el Parque del Seminario"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar información sobre oficios tradicionales y arte renacentista relacionado con la provincia de Jaén?",
+        "id_referencia": "Museo de Artes y Costumbres Populares"
+    },
+    {
+        "pregunta": "¿Dónde se encuentra el Palacio de los Quesada Ulloa en Jaén y para qué usos ha sido destinado a lo largo de su historia?",
+        "id_referencia": "Plaza de la Merced"
+    },
+    {
+        "pregunta": "¿Hay algún lugar en Jaén con una torre octogonal y acceso fácil para personas mayores, donde pueda visitar un Calvario renacentista sin problemas?",
+        "id_referencia": "Iglesia de la Magdalena"
+    },
+    {
+        "pregunta": "¿El Martin Hostal ofrece conexión WiFi gratuita y tiene recepción abierta las 24 horas?",
+        "id_referencia": "Martin Hostal"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar información sobre apartamentos turísticos en el lugar de Vandelvira relacionado con el arte renacentista?",
+        "id_referencia": "Apartamentos Turisticos Pilaria"
+    },
+    {
+        "pregunta": "¿El Hotel La Magnolia tiene tronas disponibles para niños y qué servicios infantiles ofrece?",
+        "id_referencia": "La magnolia"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un hotel con desayuno bufé y servicio de tapas en Jaén?",
+        "id_referencia": "Parador de Jaen"
+    },
+    {
+        "pregunta": "¿Hay un hotel cerca de la estación de tren y la catedral en Jaén que ofrezca ascensor para personas con movilidad reducida y wifi gratis?",
+        "id_referencia": "Royar Apartamentos"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un alojamiento en Jaén con wifi gratis, jardín y terraza cerca de la estación de tren?",
+        "id_referencia": "Vega De La Reina"
+    },
+    {
+        "pregunta": "¿El Hotel Casa San José tiene ascensor accesible y un ambiente tranquilo para jubilados?",
+        "id_referencia": "Casa San Jose"
+    },
+    {
+        "pregunta": "¿El Albergue Inturjoven & Spa Jaen tiene conexión WiFi gratuita y algún lugar para tomarme una copa o escuchar música después de la fiesta?",
+        "id_referencia": "Albergue Inturjoven & Spa Jaen"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un hotel con canales infantiles y parking en Jaén?",
+        "id_referencia": "Hotel Europa Jaen"
+    },
+    {
+        "pregunta": "¿El Hotel Condestable Iranzo tiene opción para aparcar mi coche de manera gratuita y seguro? También necesito canales infantiles para mi hijo mientras ve TV y si tienen un lugar con parking disponible para tronas.",
+        "id_referencia": "Hotel Condestable Iranzo"
+    },
+    {
+        "pregunta": "¿El Hotel Juleca tiene ascensor accesible y un lugar tranquilo para jubilados como yo?",
+        "id_referencia": "Hotel Juleca"
+    },
+    {
+        "pregunta": "¿El Hotel Ho Ciudad de Jaén tiene aparcamiento gratuito y opciones para niños como tronas o canales infantiles? Además, ¿ofrece parking para mi coche y dónde puedo dejar a los niños mientras esté en la ciudad?",
+        "id_referencia": "Hotel Ho Ciudad de Jaen"
+    },
+    {
+        "pregunta": "¿Cuál es un hotel familiar en Jaén con internet gratuito y cerca de la Iglesia de San Bartolomé?",
+        "id_referencia": "Hotel Xauen"
+    },
+    {
+        "pregunta": "¿La Finca El Cotillo ofrece servicios para aparcar bicicletas y cuenta con instalaciones para disfrutar de golf cerca?",
+        "id_referencia": "Finca El Cotillo"
+    },
+    {
+        "pregunta": "¿Qué servicios y instalaciones ofrece el Hotel Infanta Cristina que lo hacen una opción ideal para los viajeros en Jaén?",
+        "id_referencia": "Hotel Infanta Cristina"
+    },
+    {
+        "pregunta": "¿El restaurante Tentación tiene tronas disponibles y opciones de canales infantiles? Además, ¿tiene parking para clientes?",
+        "id_referencia": "Tentacion"
+    },
+    {
+        "pregunta": "¿Cuál es un buen restaurante para comer cocina japonesa y española en Vandelvira con un presupuesto de €€ - €€€?",
+        "id_referencia": "Gastrobar Al Cielo"
+    },
+    {
+        "pregunta": "¿El Asador El Mirador cuenta con acceso para silla de ruedas y tiene opciones de asiento al aire libre en un ambiente familiar y tranquilo?",
+        "id_referencia": "Asador El Mirador"
+    },
+    {
+        "pregunta": "¿El restaurante Bagá es adecuado para personas en silla de ruedas y ofrece opciones sin gluten? Además, ¿tiene servicio de mesero y puede hacer reservaciones?",
+        "id_referencia": "Bagá"
+    },
+    {
+        "pregunta": "¿El Restaurante Plaza Vieja tiene servicio de WiFi, asientos al aire libre y es adecuado para reservar una mesa? También me gustaría saber si ofrecen música en vivo y pubs cercanos.",
+        "id_referencia": "Restaurante Plaza Vieja"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un restaurante con cocina Mediterránea y Española que sirva almuerzo y cena, acepte tarjetas de crédito y tenga servicio de mesa en Vandelvira?",
+        "id_referencia": "El Triángulo"
+    },
+    {
+        "pregunta": "¿El restaurante Capilla21 ofrece servicio de mesa y puede hacer reservaciones? Además, ¿es accesible para personas con movilidad reducida y tiene un ambiente tranquilo?",
+        "id_referencia": "Restaurante Capilla21"
+    },
+    {
+        "pregunta": "¿Hay algún restaurante en la UJA que sirva comida mediterránea y española, tenga opciones saludables, acepte tarjetas de crédito y sea accesible para silla de ruedas?",
+        "id_referencia": "Dama Juana"
+    },
+    {
+        "pregunta": "¿El restaurante La Manchega sirve hasta tarde y tiene WiFi? También quiero saber si hay música en vivo y si es adecuado para encontrar un pub cercano después.",
+        "id_referencia": "La Manchega"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un restaurante que sirva comida mediterránea y europea, ofrezca opciones veganas y sin gluten, y además tenga bar completo y se abra hasta tarde?",
+        "id_referencia": "Panaceite"
+    },
+    {
+        "pregunta": "¿Hay algún lugar cercano que ofrezca comida mediterránea y española saludable, con opciones veganas y sin gluten, donde pueda conectarme a internet gratis y disfrutar de una bebida en un bar con asientos al aire libre?",
+        "id_referencia": "BULÉ Bar Genuino & Café"
+    },
+    {
+        "pregunta": "¿El restaurante Kasler sirve tapas y ofertas para estudiantes de la UJA con pocos recursos?",
+        "id_referencia": "Kasler"
+    },
+    {
+        "pregunta": "¿El restaurante Los Caballos sirve AOVE de calidad y tiene alguna chance de obtener una Estrella Michelin?",
+        "id_referencia": "Los Caballos"
+    },
+    {
+        "pregunta": "¿Cuál es la puntuación del CAFE BAR Bigote?",
+        "id_referencia": "CAFE BAR Bigote"
+    },
+    {
+        "pregunta": "¿Dónde puedo encontrar un restaurante con servicio de asiento y acceso para silla de ruedas cerca de donde hay canales infantiles y donde también pueda aparcar mi coche?",
+        "id_referencia": "El Triángulo"
+    }
+]
