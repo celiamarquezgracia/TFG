@@ -81,7 +81,7 @@ with open('prompts.txt', 'w', encoding='utf-8') as f:
                     f"### ROL: {rol}\n"
                     f"### DOCUMENTO: {chunk}\n"
                     f"### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.\n"
-                    f"### FORMATO REQUERIDO: JSON {{\"pregunta\": \"...\", \"id_referencia\": \"{nombre}\"}}\n"
+                    f"### FORMATO REQUERIDO: JSON {{\"pregunta\": \"...\", \"chunck\": \"{chunk}\"}}\n"
                     f"---"
                 )
                 f.write(prompt_final + "\n")
