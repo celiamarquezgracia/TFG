@@ -1,0 +1,133 @@
+{
+    "object": "list",
+    "data": [
+        {
+            "id": "alias-apertus",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "1 - GPT-OSS-120b - an open model released by OpenAI in August 2025",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "alias-fast",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "01 - MiniMax-M2.7 - our best model as of April, 2026",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "alias-huge",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "02 - Qwen3.5-122B-A10B-FP8, general purpose large model",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "alias-large",
+            "object": "model",
+            "created": 1776163886,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "alias-code",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "09 - Qwen3-Coder-Next-FP8 from Feb 2026",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "alias-embeddings",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "gpt-3.5-turbo",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "text-davinci-003",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "text-embedding-ada-002",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "alias-qwen3-8b-embeddings",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        },
+        {
+            "id": "07 - Qwen3.5-35B-A3B - Multimodal model from Feb 2026",
+            "object": "model",
+            "created": 1776163887,
+            "owned_by": "vllm",
+            "root": null,
+            "parent": null
+        }
+    ]
+}
