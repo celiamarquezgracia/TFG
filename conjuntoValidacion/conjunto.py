@@ -37,7 +37,7 @@ def procesar_con_ollama():
             data_json = json.loads(contenido_raw)
             
             resultados_evaluacion.append(data_json)
-            print(f"[{i+1}] Generada pregunta para: {data_json.get('chunck')}")
+            print(f"[{i+1}] Generada pregunta para: {data_json.get('chunk')}")
 
         except Exception as e:
             print(f"Error en bloque {i+1}: {e}")
