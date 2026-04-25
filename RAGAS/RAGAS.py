@@ -1,9 +1,13 @@
 import json
 import asyncio
 import os
+import math
+from dotenv import load_dotenv
 from openai import AsyncOpenAI
 from ragas.llms import llm_factory
 from ragas.metrics.collections import ContextPrecisionWithReference, ContextRecall
+
+load_dotenv()
 
 async def ejecutar_evaluacion():
     archivo_input = 'conjunto_evaluacion_final.json'
@@ -14,18 +18,36 @@ async def ejecutar_evaluacion():
     with open(archivo_input, 'r', encoding='utf-8') as f:
         dataset = json.load(f)
 
-    jueces = ["15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025", 
-              "1 - GPT-OSS-120b - an open model released by OpenAI in August 2025"] #"gpt-oss:20b-cloud", "llama3.2:3b", "mistral:7b", 
+    jueces = [
+        { 
+            "nombre": "Apertus",
+            "modelo": "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025",
+            "base_url": os.getenv('URL_ALEMANIA'),
+            "api_key": os.getenv('TOKEN')
+        },
+        {
+            "nombre": "GPT",
+            "modelo": "1 - GPT-OSS-120b - an open model released by OpenAI in August 2025",
+            "base_url": os.getenv('URL_ALEMANIA'),
+            "api_key": os.getenv('TOKEN')
+            },
+        {
+            "nombre": "Gemma",
+            "modelo": "gemma-4-E4B-it",
+            "base_url": os.getenv('URL_UJA'),
+            "api_key": os.getenv('TOKEN_UJA')
+            }, 
+    ] #"gpt-oss:20b-cloud" "llama3.2:3b" "mistral:7b" 
     
-    for modelo_juez in jueces:
-        print(f"⚖️ Evaluando con el Juez: {modelo_juez}...")
-        # Timeout muy largo y cliente simple
+    for juez in jueces:
+        print(f"Evaluando con el Juez: {juez['nombre']}")
         client = AsyncOpenAI(
-            base_url="https://api.helmholtz-blablador.fz-juelich.de/v1",
-            api_key="glpat-xK63O4YWPthC8_W9mfTX6W86MQp1OnBydAk.01.0z0uutb1l"
+            base_url=juez["base_url"],
+            api_key=juez["api_key"], # anterior token anulado
+            timeout=300.0 
         )
 
-        evaluador_llm = llm_factory(modelo_juez, client=client)
+        evaluador_llm = llm_factory(juez["modelo"], client=client)
         context_precision = ContextPrecisionWithReference(llm=evaluador_llm)
         context_recall = ContextRecall(llm=evaluador_llm)
 
@@ -38,47 +60,64 @@ async def ejecutar_evaluacion():
                 precision_result = await context_precision.ascore(
                     user_input=str(pregunta),
                     reference=str(ground_truth),
-                    retrieved_contexts=[str(ground_truth), "Dato de relleno."]
+                    retrieved_contexts=[str(ground_truth)]
                 )
 
                 recall_result = await context_recall.ascore(
                     user_input=str(pregunta),
-                    retrieved_contexts=[str(ground_truth)], ### NUEVO ###
-                    reference=str(ground_truth) ### NUEVO ###
+                    reference=str(ground_truth),
+                    retrieved_contexts=[str(ground_truth)]
                 )
 
+                razon_p = getattr(precision_result, 'reason', "Sin explicación")
+                razon_r = getattr(recall_result, 'reason', "Sin explicación")
+
                 print(f"[{i+1}/{len(dataset)}] Precision: {precision_result.value:.8f} | Recall: {recall_result.value:.8f}")
-                
+
                 resultados.append({
                     "id": i + 1,
                     "pregunta": pregunta,
                     "precision": precision_result.value,
-                    "recall": recall_result.value
+                    "recall": recall_result.value,
+                    "razonamiento_precision": razon_p,
+                    "razonamiento_recall": razon_r
                 })
                 
             except Exception as e:
-                print(f"❌ Error en muestra {i+1}: {e}")
+                print(f"Error en muestra {i+1}: {e}")
+                resultados.append({
+                    "id": i + 1,
+                    "pregunta": pregunta,
+                    "precision": None,
+                    "recall": None,
+                    "error_log": str(e)
+                })
 
-            await asyncio.sleep(1.5)
+            await asyncio.sleep(1.0)
 
-        nombre_limpio = modelo_juez.split('-')[1].strip().replace(" ", "_")
+        nombre_limpio = juez["nombre"].strip().replace(" ", "_")
         nombre_archivo = f"reporte_{nombre_limpio}.json"
+
+        p_vals = [r['precision'] for r in resultados if isinstance(r['precision'], (int, float)) and not math.isnan(r['precision'])]
+        r_vals = [r['recall'] for r in resultados if isinstance(r['recall'], (int, float)) and not math.isnan(r['recall'])]
 
         reporte_final = {
             "metadatos": {
-                "juez": modelo_juez,
+                "juez": juez["modelo"],
                 "fecha": "2026-04-14",
-                "total_muestras": len(resultados)
+                "total_muestras": len(resultados),
+                "exitosas": len(p_vals)
             },
             "promedios": {
-                "precision_media": sum(r['precision'] for r in resultados) / len(resultados) if resultados else 0,
-                "recall_media": sum(r['recall'] for r in resultados) / len(resultados) if resultados else 0
+                "precision_media": sum(p_vals) / len(p_vals) if p_vals else 0,
+                "recall_media": sum(r_vals) / len(r_vals) if r_vals else 0
             },
             "detalles": resultados
         }
 
         with open(nombre_archivo, 'w', encoding='utf-8') as f:
             json.dump(reporte_final, f, indent=4, ensure_ascii=False)
+        print(f"Archivo guardado: {nombre_archivo} \n")
 
 if __name__ == "__main__":
     asyncio.run(ejecutar_evaluacion())
