@@ -6290,19 +6290,19 @@
     },
     {
         "pregunta": "¿El Hotel Apartamentos La Catedral de Jaén cuenta con servicio de parking?",
-        "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Apartamentos La Catedral de Jaén ofrece servicio de parking?",
-        "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Apartamentos La Catedral de Jaén cuenta con servicios incluidos y cuál es la disponibilidad para el parking?",
-        "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Apartamentos La Catedral de Jaén ofrece servicio de parking?",
-        "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicado el Martin Hostal según sus coordenadas?",
@@ -6354,19 +6354,19 @@
     },
     {
         "pregunta": "¿El Hotel Martin Hostal ofrece servicio de parking?",
-        "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Martin Hostal tiene servicio de parking?",
-        "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Martin Hostal ofrece servicios de internet y atención las 24 horas? Necesito saber si hay disponibilidad para estacionar el auto.",
-        "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Martin Hostal tiene disponibilidad de parking?",
-        "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicada la Casa San Jose según sus coordenadas geográficas?",
@@ -6418,19 +6418,19 @@
     },
     {
         "pregunta": "¿El Hotel Casa San José tiene disponibilidad para estacionamiento?",
-        "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Casa San José ofrece servicios o disponibilidades como aparcamiento para los clientes?",
-        "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Casa San José cuenta con servicio de parking?",
-        "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Casa San José cuenta con servicios de estacionamiento?",
-        "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Juleca?",
@@ -6483,19 +6483,19 @@
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece aparcamiento gratuito y conexión Wi-Fi en las instalaciones?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece servicios como internet gratis y parking gratuito para los huéspedes?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece aparcamiento gratuito y conexión Wi-Fi en todas las habitaciones?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece aparcamiento gratuito y conexión Wi-Fi gratis en todo el establecimiento?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿Dónde se encuentra el Parador de Jaén y qué coordenadas tiene?",
@@ -6547,19 +6547,19 @@
     },
     {
         "pregunta": "¿El Parador de Jaén ofrece servicios adecuados para viajes con niños y aparcamiento免费吗？",
-        "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Parador de Jaén ofrece aparcamiento gratuito?",
-        "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Parador de Jaén ofrece servicios como aparcamiento gratuito y desayuno bufé?",
-        "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Parador de Jaén ofrece aparcamiento gratuito?",
-        "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Europa en Jaén?",
@@ -6611,19 +6611,19 @@
     },
     {
         "pregunta": "¿El Hotel Europa Jaén tiene servicio de aparcamiento gratuito o cuál es el tipo de aparcamiento disponible?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Europa Jaén tiene alguna opción gratuita o económica para aparcar el coche?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿Ofrece el Hotel Europa Jaén servicio de aparcamiento público y cuál es la disponibilidad?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Europa Jaen ofrece parking público pagado dentro del recinto?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿Dónde está ubicada la Vega De La Reina según sus coordenadas?",
@@ -6675,19 +6675,19 @@
     },
     {
         "pregunta": "¿El Hotel Vega De La Reina ofrece servicio de estacionamiento?",
-        "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Vega De La Reina tiene servicio de estacionamiento?",
-        "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Vega De La Reina ofrece servicios o disponibilidades para el estacionamiento de coches?",
-        "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Vega De La Reina ofrece servicios especiales y tiene disponibilidad para parking?",
-        "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Sierra de Huesa en un mapa?",
@@ -6739,19 +6739,19 @@
     },
     {
         "pregunta": "¿El Hotel Sierra de Huesa ofrece aparcamiento gratuito y conexión Wi-Fi en todo el establecimiento?",
-        "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Sierra de Huesa ofrece aparcamiento gratuito y conexión a Internet gratuita?",
-        "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Sierra de Huesa ofrece servicios como internet gratis y aparcamiento gratuito? Además, ¿tiene piscina y desayuno incluido?",
-        "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Sierra de Huesa ofrece aparcamiento gratuito y conexión Wi-Fi gratis?",
-        "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Infanta Cristina?",
@@ -6803,19 +6803,19 @@
     },
     {
         "pregunta": "¿El Hotel Infanta Cristina ofrece aparcamiento privado para los huéspedes?",
-        "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Infanta Cristina dispone de aparcamiento privado de pago dentro del recinto y cuáles son sus servicios?",
-        "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿Ofrece el Hotel Infanta Cristina algún tipo de aparcamiento gratuito o si es con costo y dónde está ubicado?",
-        "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Infanta Cristina cuenta con aparcamiento privado de pago dentro del recinto y qué otros servicios ofrece?",
-        "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿Dónde está ubicada la Finca El Cotillo?",
@@ -6867,19 +6867,19 @@
     },
     {
         "pregunta": "¿El Hotel Finca El Cotillo tiene aparcamiento gratuito y actividades para niños?",
-        "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Finca El Cotillo tiene servicios para niños y aparcamiento免费吗？",
-        "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Finca El Cotillo ofrece servicios para niños y dispone de aparcamiento gratuito?",
-        "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Finca El Cotillo ofrece servicios como aparcamiento gratuito y WiFi, además de contar con piscina y alquiler de bicicletas?",
-        "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿Dónde está ubicado el Albergue Inturjoven & Spa Jaen?",
@@ -6931,19 +6931,19 @@
     },
     {
         "pregunta": "¿Este hotel tiene disponibilidad de parking?",
-        "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Albergue Inturjoven & Spa Jaen cuenta con servicio de estacionamiento para los huéspedes?",
-        "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Albergue Inturjoven & Spa Jaén tiene disponibilidad de parking?",
-        "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Albergue Inturjoven & Spa Jaen tiene opción para estacionar autos?",
-        "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Europa en Jaén?",
@@ -6995,19 +6995,19 @@
     },
     {
         "pregunta": "¿El Hotel Europa Jaen tiene aparcamiento público gratuito dentro del recinto?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Europa Jaén ofrece aparcamiento público de pago dentro del recinto?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Europa Jaén tiene servicio de aparcamiento y conexión WiFi gratuita?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Europa de Jaén tiene servicios de aparcamiento y cómo es el servicio de internet?",
-        "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "pregunta": "¿Dónde están ubicados los Apartamentos Turísticos Pilaria?",
@@ -7059,19 +7059,19 @@
     },
     {
         "pregunta": "¿El Hotel Apartamentos Turísticos Pilaria ofrece servicio de parking?",
-        "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Apartamentos Turísticos Pilaria cuenta con servicios de estacionamiento?",
-        "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Apartamentos Turísticos Pilaria ofrece servicio de parking?",
-        "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Apartamentos Turísticos Pilaria ofrece servicio de parking?",
-        "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Ho en Jaén?",
@@ -7119,19 +7119,19 @@
     },
     {
         "pregunta": "¿El Hotel Ho Ciudad de Jaén ofrece servicios como internet gratuito y un gimnasio? También me gustaría saber si hay disponibilidad gratuita de aparcamiento.",
-        "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Ho Ciudad de Jaén ofrece servicios como gimnasio, piscina y conexión Wi-Fi gratuita? También necesito saber si hay disponibilidad para aparcamiento.",
-        "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Ho Ciudad de Jaén ofrece aparcamiento gratuito y piscina infantil para mis hijos?",
-        "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Ho Ciudad de Jaén ofrece aparcamiento gratuito y servicios como internet gratis y gimnasio?",
-        "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Condestable Iranzo?",
@@ -7183,19 +7183,19 @@
     },
     {
         "pregunta": "¿El Hotel Condestable Iranzo ofrece aparcamiento privado y cuánto cuesta?",
-        "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Condestable Iranzo ofrece aparcamiento privado y cuánto cuesta?",
-        "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Condestable Iranzo ofrece servicios como piscina y aparcamiento privado de pago? También me interesaría saber si hay WiFi gratuito y si cuentan con un bar.",
-        "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿El Hotel Condestable Iranzo ofrece servicios como wifi gratis y una piscina exterior? Además, ¿el aparcamiento es gratuito o hay un coste asociado?",
-        "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Juleca en un mapa?",
@@ -7247,19 +7247,19 @@
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece servicios como aparcamiento gratuito y conexión wifi? Además, ¿tiene piscina, bar y actividades para niños?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece aparcamiento gratuito y conexión Wi-Fi? También me interesaría saber si tienen actividades para niños y una piscina.",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Juleca ofrece servicios como internet gratuito y parking gratuito además de piscina y un bar/salón?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿El Hotel Juleca cuenta con actividades para niños y aparcamiento gratuito?",
-        "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "pregunta": "¿Dónde se encuentra el Royar Apartamentos según sus coordenadas geográficas?",
@@ -7311,19 +7311,19 @@
     },
     {
         "pregunta": "¿El Hotel Royar Apartamentos tiene parking disponible?",
-        "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Royar Apartamentos ofrece servicios o parking?",
-        "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Royar Apartamentos tiene servicio de estacionamiento?",
-        "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel Royal Apartamentos cuenta con servicios o disponibilidad para el parking?",
-        "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde está ubicado el Hotel Xauen?",
@@ -7375,19 +7375,19 @@
     },
     {
         "pregunta": "¿El Hotel Xauen tiene servicios para niños y ¿cómo es la disponibilidad del aparcamiento?",
-        "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
+        "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
     },
     {
         "pregunta": "¿El hotel Xauen tiene servicio de aparcamiento y acceso a internet gratis para los clientes?",
-        "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
+        "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
     },
     {
         "pregunta": "¿El Hotel Xauen ofrece desayuno gratuito y parkings a un coste adicional?",
-        "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
+        "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
     },
     {
         "pregunta": "¿El Hotel Xauen ofrece aparcamiento público de pago cerca?",
-        "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
+        "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
     },
     {
         "pregunta": "¿Dónde se encuentra el lugar conocido como La Magnolia según sus coordenadas?",
@@ -7439,19 +7439,19 @@
     },
     {
         "pregunta": "¿El Hotel Magnolia ofrece servicio de estacionamiento?",
-        "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel La Magnolia tiene servicios para estacionar autos?",
-        "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El hotel La Magnolia cuenta con servicio de parking?",
-        "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿El Hotel la Magnolia cuenta con servicio de estacionamiento?",
-        "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
+        "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "pregunta": "¿Dónde puedo encontrar un restaurante con una excelente puntuación de 4.9 y un rango de precios $$$$",

@@ -70,7 +70,7 @@ with open('prompts.txt', 'w', encoding='utf-8') as f:
             chunks.append(f"Lugar: {nombre}. Coordenadas: {dato.get('coordenadas')}")
             chunks.append(f"Lugar: {nombre}. Puntuación: {dato.get('puntuacion')}. Categoria: {dato.get('categoria')}. Descripción: {dato.get('descripcion')} Idiomas: {dato.get('idiomas')}")
             chunks.append(f"Lugar: {nombre}. Detalles de habitación: {dato.get('servicios_habitacion')}. Tipos disponibles: {dato.get('tipos_habitacion')}")
-            chunks.append(f"Lugar: {nombre}. Servicios: {dato.get('servicios_propiedad')}. Disponibilidad de parking: {dato.get('parking')}")
+            chunks.append(f"Hotel: {nombre}. Servicios: {dato.get('servicios_propiedad')}. Disponibilidad de parking: {dato.get('parking')}")
 
         
         for chunk in chunks:
