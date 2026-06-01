@@ -16,7 +16,7 @@ def extraer_desde_prompts():
         chunks_unicos = set()
         base_conocimiento = []
         
-        prefijos_validos = ("Lugar:", "Hotel:", "Restaurante:")
+        prefijos_validos = ("Lugar:", "Restaurante:")
 
         print(f"Procesando {len(bloques)} bloques de prompts...")
 
