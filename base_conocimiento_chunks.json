@@ -1549,7 +1549,7 @@
     },
     {
         "id": 388,
-        "contenido": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "id": 389,
@@ -1565,7 +1565,7 @@
     },
     {
         "id": 392,
-        "contenido": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"
     },
     {
         "id": 393,
@@ -1581,7 +1581,7 @@
     },
     {
         "id": 396,
-        "contenido": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "id": 397,
@@ -1597,7 +1597,7 @@
     },
     {
         "id": 400,
-        "contenido": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
+        "contenido": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "id": 401,
@@ -1613,7 +1613,7 @@
     },
     {
         "id": 404,
-        "contenido": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
+        "contenido": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "id": 405,
@@ -1629,7 +1629,7 @@
     },
     {
         "id": 408,
-        "contenido": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "contenido": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "id": 409,
@@ -1645,7 +1645,7 @@
     },
     {
         "id": 412,
-        "contenido": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "id": 413,
@@ -1661,7 +1661,7 @@
     },
     {
         "id": 416,
-        "contenido": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
+        "contenido": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "id": 417,
@@ -1677,7 +1677,7 @@
     },
     {
         "id": 420,
-        "contenido": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "contenido": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "id": 421,
@@ -1693,7 +1693,7 @@
     },
     {
         "id": 424,
-        "contenido": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
+        "contenido": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "id": 425,
@@ -1709,7 +1709,7 @@
     },
     {
         "id": 428,
-        "contenido": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"
     },
     {
         "id": 429,
@@ -1717,7 +1717,7 @@
     },
     {
         "id": 430,
-        "contenido": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
+        "contenido": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"
     },
     {
         "id": 431,
@@ -1733,7 +1733,7 @@
     },
     {
         "id": 434,
-        "contenido": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "id": 435,
@@ -1749,7 +1749,7 @@
     },
     {
         "id": 438,
-        "contenido": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "contenido": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "id": 439,
@@ -1765,7 +1765,7 @@
     },
     {
         "id": 442,
-        "contenido": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
+        "contenido": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"
     },
     {
         "id": 443,
@@ -1773,7 +1773,7 @@
     },
     {
         "id": 444,
-        "contenido": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
+        "contenido": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"
     },
     {
         "id": 445,
@@ -1789,7 +1789,7 @@
     },
     {
         "id": 448,
-        "contenido": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "id": 449,
@@ -1805,7 +1805,7 @@
     },
     {
         "id": 452,
-        "contenido": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
+        "contenido": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"
     },
     {
         "id": 453,
@@ -1821,7 +1821,7 @@
     },
     {
         "id": 456,
-        "contenido": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
+        "contenido": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"
     },
     {
         "id": 457,

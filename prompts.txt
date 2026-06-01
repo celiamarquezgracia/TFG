@@ -9528,27 +9528,27 @@
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos La Catedral De Jaen. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
@@ -9648,27 +9648,27 @@ Durante la estancia, disfruta de algunos de los servicios que ofrecen, como rece
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Martin Hostal. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Recepción 24 horas', 'Registro privado de entrada y salida']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
@@ -9744,27 +9744,27 @@ Durante la estancia, disfruta de algunos de los servicios que ofrecen, como rece
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Casa San Jose. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
@@ -9856,27 +9856,27 @@ Los huéspedes tienen acceso a recepción abierta 24 horas, servicio de habitaci
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Aparcamiento en la calle', 'Wi-Fi', 'Piscina exterior', 'Restaurante', 'Desayuno disponible', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Recepción 24 horas', 'Servicio de lavandería']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
@@ -9952,27 +9952,27 @@ Los huéspedes tienen acceso a recepción abierta 24 horas, servicio de habitaci
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Parador de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet gratuito', 'Piscina exterior', 'Cafetería', 'Senderismo', 'Visitas guiadas a pie', 'Canales de televisión infantiles', 'Tronas disponibles', 'Wi-Fi', 'Restaurante', 'Desayuno disponible', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Menús infantiles', 'Bar de tapas', 'Menús de dietas especiales', 'Servicio de taxi', 'Instalaciones para conferencias', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Conserje', 'Cambio de divisas', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Kit de primeros auxilios', 'Registro de entrada 24 horas', 'Recepción 24 horas', 'Servicio de lavandería', 'Servicio de planchado']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
@@ -10072,27 +10072,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje', 'Garaje', 'Wi-Fi', 'Desayuno bufé', 'Prensa', 'Hotel de no fumadores', 'Salón compartido/sala de televisión', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
@@ -10168,27 +10168,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Vega De La Reina. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
@@ -10264,27 +10264,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Sierra de Huesa. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Wi-Fi', 'Piscina', 'Desayuno gratuito', 'Bar/salón', 'Restaurante']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
@@ -10376,27 +10376,27 @@ El hotel tiene recepción abierta 24 horas, servicio de habitaciones y conserje.
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Infanta Cristina. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Sala de banquetes', 'Salas de reuniones', 'Espacio para guardar el equipaje', 'Garaje', 'Wi-Fi', 'Piscina exterior', 'Cafetería', 'Restaurante', 'Desayuno bufé', 'Servicio de desayuno en la habitación', 'Bar de tapas', 'Menús de dietas especiales', 'Conserje', 'Prensa', 'Hotel de no fumadores', 'Terraza/solario', 'Recepción 24 horas', 'Registro de entrada y salida exprés', 'Registro privado de entrada y salida', 'Servicio de lavandería', 'Servicio de planchado', 'Lavado en seco']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
@@ -10472,27 +10472,27 @@ El hotel tiene recepción abierta 24 horas, servicio de habitaciones y conserje.
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Finca El Cotillo. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Alquiler de bicicletas', 'Campo de golf', 'Actividades para niños (acondicionado para familias / niños)', 'Zona infantil']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
@@ -10584,27 +10584,27 @@ Las habitaciones de los huéspedes ofrecen servicios como aire acondicionado, y 
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Albergue Inturjoven & Spa Jaen. Servicios: ['Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Actividades para niños (acondicionado para familias / niños)', 'Salas de reuniones', 'Balneario', 'Espacio para guardar el equipaje', 'Conserje', 'Recepción 24 horas']. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
@@ -10704,27 +10704,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Europa Jaen. Servicios: ['Aparcamiento público de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno disponible', 'Canales de televisión infantiles', 'Centro de negocios con acceso a Internet', 'Solario', 'Espacio para guardar el equipaje', 'Conserje']. Disponibilidad de parking: Aparcamiento público de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
@@ -10800,27 +10800,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Apartamentos Turisticos Pilaria. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
@@ -10896,27 +10896,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Ho Ciudad de Jaen. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Gimnasio / Sala de entrenamiento', 'Piscina', 'Bar/salón', 'Piscina infantil', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
@@ -10992,27 +10992,27 @@ Recepción abierta 24 horas, prensa y registro de entrada y salida exprés son a
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
+### DOCUMENTO: Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Condestable Iranzo. Servicios: ['Aparcamiento privado de pago dentro del recinto', 'Internet de alta velocidad gratuito (wifi)', 'Piscina exterior', 'Bar/salón', 'Pub/DJ', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias', 'Espacio para guardar el equipaje']. Disponibilidad de parking: Aparcamiento privado de pago dentro del recinto"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
@@ -11104,27 +11104,27 @@ Los huéspedes tienen acceso a recepción abierta 24 horas, servicio de habitaci
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
+### DOCUMENTO: Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Juleca. Servicios: ['Aparcamiento gratuito', 'Internet de alta velocidad gratuito (wifi)', 'Piscina', 'Bar/salón', 'Actividades para niños (acondicionado para familias / niños)', 'Servicio de traslado en autobús', 'Centro de negocios con acceso a Internet', 'Instalaciones para conferencias']. Disponibilidad de parking: Aparcamiento gratuito"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
@@ -11200,27 +11200,27 @@ Los huéspedes tienen acceso a recepción abierta 24 horas, servicio de habitaci
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante Erasmus
-### DOCUMENTO: Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Royar Apartamentos. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
@@ -11320,27 +11320,27 @@ El hotel tiene recepción abierta 24 horas, conserje y tienda de regalos. Ademá
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Familia con niños
-### DOCUMENTO: Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
+### DOCUMENTO: Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Senior/Jubilado
-### DOCUMENTO: Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
+### DOCUMENTO: Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
+### DOCUMENTO: Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
+### DOCUMENTO: Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: Hotel Xauen. Servicios: ['Aparcamiento público de pago cerca', 'Internet de alta velocidad gratuito (wifi)', 'Desayuno gratuito', 'Canales de televisión infantiles', 'Alquiler de coches', 'Centro de negocios con acceso a Internet', 'Masaje de pies', 'Terraza en el ático']. Disponibilidad de parking: Aparcamiento público de pago cerca"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
@@ -11416,27 +11416,27 @@ El hotel tiene recepción abierta 24 horas, conserje y tienda de regalos. Ademá
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Turista extranjero
-### DOCUMENTO: Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Foodie Gastrónomo
-### DOCUMENTO: Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
-### DOCUMENTO: Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Investigador/Historiador
-### DOCUMENTO: Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
+### DOCUMENTO: Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado
 ### INSTRUCCIÓN: Crea una pregunta natural que este perfil haría para encontrar este sitio.
-### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Hotel: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
+### FORMATO REQUERIDO: JSON {"pregunta": "...", "chunk": "Lugar: La magnolia. Servicios: []. Disponibilidad de parking: No especificado"}
 ---
 ### TAREA: Generar pregunta de evaluación RAG
 ### ROL: Estudiante de la UJA
