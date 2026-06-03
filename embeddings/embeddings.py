@@ -1,153 +1,303 @@
-import asyncio
-import json
-import chromadb
-import os
-from openai import AsyncOpenAI
-from dotenv import load_dotenv
+"""
+embeddings2.py
+==============
+Crea una base de datos vectorial ChromaDB indexando los chunks de
+base_conocimiento_chunks.json.
 
+Reglas de procesamiento:
+- Los chunks cuyo contenido contiene "Coordenadas:" NO se indexan como documentos.
+  En su lugar, la latitud y longitud se añaden como metadatos a todos los chunks
+  del mismo "Lugar:" o "Restaurante:".
+- Para restaurantes, el campo Coordenadas está incrustado en el chunk de Dirección,
+  por lo que dicho chunk se limpia (se elimina la parte de Coordenadas) antes de
+  indexarlo, y las coordenadas se propagan como metadatos al grupo.
+"""
+
+import json
+import os
+import re
+import time
+
+import chromadb
+from chromadb.utils import embedding_functions
+from dotenv import load_dotenv
+from openai import OpenAI
+
+# ---------------------------------------------------------------------------
+# Configuración
+# ---------------------------------------------------------------------------
 load_dotenv()
 
-URL = os.getenv('URL_ALEMANIA')
-TOKEN = os.getenv('TOKEN')
+URL   = os.getenv("URL_ALEMANIA")
+TOKEN = os.getenv("TOKEN")
 MODEL_EMB = "alias-qwen3-8b-embeddings"
 
-client = AsyncOpenAI(
-            base_url=URL,
-            api_key=TOKEN,
-            timeout=300.0 
+CHUNKS_FILE   = "base_conocimiento_chunks.json"
+CHROMA_DIR    = "./chroma_db2"
+COLLECTION_NAME = "jaen_conocimiento"
+
+# Pausa entre llamadas al servidor de embeddings (segundos)
+SLEEP_BETWEEN_CALLS = 0.1
+# Número de chunks por lote
+BATCH_SIZE = 32
+
+# ---------------------------------------------------------------------------
+# Cliente de embeddings (servidor alemán via OpenAI-compatible API)
+# ---------------------------------------------------------------------------
+client_emb = OpenAI(
+    base_url=URL,
+    api_key=TOKEN,
+)
+
+
+def get_embeddings(texts: list[str]) -> list[list[float]]:
+    """Llama al servidor alemán para obtener embeddings de una lista de textos."""
+    response = client_emb.embeddings.create(
+        model=MODEL_EMB,
+        input=texts,
+    )
+    # Ordenar por índice por si la API no devuelve en orden
+    embeddings = [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
+    return embeddings
+
+
+# ---------------------------------------------------------------------------
+# Utilidades de parseo
+# ---------------------------------------------------------------------------
+
+# Regex para extraer latitud y longitud desde el texto de coordenadas
+COORD_PATTERN = re.compile(
+    r"[Cc]oordenadas:\s*\{['\"]?latitud['\"]?\s*:\s*([^\s,}]+),\s*['\"]?longitud['\"]?\s*:\s*([^\s}]+)\}"
+)
+
+
+def parse_coordenadas(texto: str) -> tuple[float | None, float | None]:
+    """Extrae (latitud, longitud) del texto. Devuelve (None, None) si no hay coords válidas."""
+    match = COORD_PATTERN.search(texto)
+    if not match:
+        return None, None
+    try:
+        lat_str = match.group(1).strip().rstrip("'\"")
+        lon_str = match.group(2).strip().rstrip("'\"}")
+        lat = float(lat_str) if lat_str.lower() != "none" else None
+        lon = float(lon_str) if lon_str.lower() != "none" else None
+        return lat, lon
+    except (ValueError, AttributeError):
+        return None, None
+
+
+def strip_coordenadas(texto: str) -> str:
+    """Elimina la parte 'Coordenadas: {...}' del texto de un chunk."""
+    # Elimina desde '. Coordenadas:' o ' Coordenadas:' hasta el final del bloque
+    cleaned = re.sub(
+        r"\.?\s*[Cc]oordenadas:\s*\{[^}]+\}",
+        "",
+        texto,
+    ).strip()
+    return cleaned
+
+
+def get_entity_prefix(contenido: str) -> str | None:
+    """
+    Devuelve el prefijo de entidad (p.ej. 'Lugar: Catedral de la Asunción',
+    'Hotel: Hotel Condestable Iranzo' o 'Restaurante: El Balcón') que identifica
+    el grupo al que pertenece el chunk. Devuelve None si no se puede determinar.
+    """
+    match = re.match(r"^((?:Lugar|Hotel|Restaurante):\s*[^.]+)", contenido)
+    if match:
+        return match.group(1).strip()
+    return None
+
+
+def es_chunk_coordenadas_standalone(contenido: str) -> bool:
+    """
+    Devuelve True si el chunk es exclusivamente un registro de coordenadas
+    (p.ej. "Lugar: X. Coordenadas: {...}" o "Hotel: X. Coordenadas: {...}")
+    que debe omitirse como documento.
+
+    Los restaurantes mezclan dirección + coordenadas en un mismo chunk,
+    por lo que esos NO son standalone — se limpian y se indexan.
+    """
+    if re.match(r"^(?:Lugar|Hotel):\s*[^.]+\.\s*[Cc]oordenadas:\s*\{", contenido):
+        return True
+    return False
+
+
+def es_chunk_restaurante_con_coordenadas(contenido: str) -> bool:
+    """True si es el chunk de dirección de un restaurante, que incluye coordenadas."""
+    return contenido.startswith("Restaurante:") and "Coordenadas:" in contenido
+
+
+# ---------------------------------------------------------------------------
+# Paso 1 – Construir mapa de coordenadas por entidad
+# ---------------------------------------------------------------------------
+
+def construir_mapa_coordenadas(chunks: list[dict]) -> dict[str, tuple[float | None, float | None]]:
+    """
+    Recorre todos los chunks y construye un dict:
+        prefijo_entidad -> (latitud, longitud)
+
+    Para lugares: usa los chunks standalone de coordenadas.
+    Para restaurantes: extrae las coords del chunk de dirección.
+    """
+    mapa: dict[str, tuple[float | None, float | None]] = {}
+
+    for chunk in chunks:
+        contenido = chunk["contenido"]
+
+        if es_chunk_coordenadas_standalone(contenido):
+            prefijo = get_entity_prefix(contenido)
+            if prefijo:
+                lat, lon = parse_coordenadas(contenido)
+                mapa[prefijo] = (lat, lon)
+
+        elif es_chunk_restaurante_con_coordenadas(contenido):
+            prefijo = get_entity_prefix(contenido)
+            if prefijo:
+                lat, lon = parse_coordenadas(contenido)
+                mapa[prefijo] = (lat, lon)
+
+    return mapa
+
+
+# ---------------------------------------------------------------------------
+# Paso 2 – Filtrar y preparar chunks para indexación
+# ---------------------------------------------------------------------------
+
+def preparar_chunks(
+    chunks: list[dict],
+    mapa_coords: dict[str, tuple[float | None, float | None]],
+) -> list[dict]:
+    """
+    Devuelve la lista de chunks listos para indexar con sus metadatos.
+    Cada elemento tiene: id, documento, metadatos.
+
+    - Se omiten los chunks standalone de coordenadas.
+    - Los chunks de restaurante con coordenadas se limpian (se quita la parte coords).
+    - Se añaden latitud/longitud como metadatos cuando estén disponibles.
+    """
+    resultado = []
+
+    for chunk in chunks:
+        chunk_id  = str(chunk["id"])
+        contenido = chunk["contenido"]
+
+        # --- Omitir chunks standalone de coordenadas (Lugar) ---
+        if es_chunk_coordenadas_standalone(contenido):
+            continue
+
+        # --- Limpiar chunk de restaurante con coordenadas ---
+        if es_chunk_restaurante_con_coordenadas(contenido):
+            documento = strip_coordenadas(contenido)
+        else:
+            documento = contenido
+
+        # --- Construir metadatos ---
+        metadatos: dict = {"chunk_id": chunk["id"]}
+
+        prefijo = get_entity_prefix(contenido)
+        if prefijo and prefijo in mapa_coords:
+            lat, lon = mapa_coords[prefijo]
+            if lat is not None:
+                metadatos["latitud"]  = lat
+                metadatos["longitud"] = lon
+
+        # Añadir tipo de entidad como metadato extra
+        if contenido.startswith("Restaurante:"):
+            metadatos["tipo"] = "restaurante"
+            nombre = re.match(r"^Restaurante:\s*([^.]+)", contenido)
+            if nombre:
+                metadatos["nombre_entidad"] = nombre.group(1).strip()
+        elif contenido.startswith("Hotel:"):
+            metadatos["tipo"] = "hotel"
+            nombre = re.match(r"^Hotel:\s*([^.]+)", contenido)
+            if nombre:
+                metadatos["nombre_entidad"] = nombre.group(1).strip()
+        elif contenido.startswith("Lugar:"):
+            metadatos["tipo"] = "lugar"
+            nombre = re.match(r"^Lugar:\s*([^.]+)", contenido)
+            if nombre:
+                metadatos["nombre_entidad"] = nombre.group(1).strip()
+
+        resultado.append({
+            "id":        chunk_id,
+            "documento": documento,
+            "metadatos": metadatos,
+        })
+
+    return resultado
+
+
+# ---------------------------------------------------------------------------
+# Paso 3 – Indexar en ChromaDB
+# ---------------------------------------------------------------------------
+
+def indexar_en_chroma(chunks_preparados: list[dict]) -> None:
+    """Genera embeddings en lotes e inserta en ChromaDB."""
+
+    # Inicializar ChromaDB persistente
+    chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
+
+    # Eliminar colección si ya existe para empezar desde cero
+    existing = [c.name for c in chroma_client.list_collections()]
+    if COLLECTION_NAME in existing:
+        print(f"[INFO] Eliminando colección existente '{COLLECTION_NAME}'...")
+        chroma_client.delete_collection(COLLECTION_NAME)
+
+    collection = chroma_client.create_collection(
+        name=COLLECTION_NAME,
+        metadata={"hnsw:space": "cosine"},
+    )
+
+    total = len(chunks_preparados)
+    print(f"[INFO] Indexando {total} chunks en '{COLLECTION_NAME}'...")
+
+    for inicio in range(0, total, BATCH_SIZE):
+        lote = chunks_preparados[inicio : inicio + BATCH_SIZE]
+        textos    = [c["documento"] for c in lote]
+        ids       = [c["id"]        for c in lote]
+        metadatos = [c["metadatos"] for c in lote]
+
+        print(f"  → Lote {inicio // BATCH_SIZE + 1}: chunks {inicio + 1}–{min(inicio + BATCH_SIZE, total)}", end="", flush=True)
+
+        embeddings = get_embeddings(textos)
+
+        collection.add(
+            ids        = ids,
+            documents  = textos,
+            embeddings = embeddings,
+            metadatas  = metadatos,
         )
 
-chroma_client = chromadb.PersistentClient(path="./db_jaen_estructurada")
-try:
-    chroma_client.delete_collection(name="planificador_jaen")
-except:
-    pass
-collection = chroma_client.create_collection(name="planificador_jaen")
+        print(f"  ✓")
+        time.sleep(SLEEP_BETWEEN_CALLS)
 
-def limpiar_lista(lista):
-    """Convierte listas de metadatos en un string plano separado por comas para ChromaDB."""
-    if isinstance(lista, list):
-        return ", ".join([str(x) for x in lista if x])
-    return "N/A"
-
-async def cargar_y_procesar_datos():
-    repositorio_unico = {}
-
-    # 1. Lugares
-    print("Cargando lugares.json...")
-    if os.path.exists("lugares.json"):
-        with open("lugares.json", "r", encoding="utf-8") as f:
-            lugares = json.load(f)
-            for item in lugares:
-                nombre = item.get("titulo", "").strip()
-                if not nombre: continue
-                
-                nombre_norm = nombre.lower()
-                lat = item.get("coordenadas", {}).get("latitud")
-                
-                if nombre_norm in repositorio_unico:
-                    lat_existente = repositorio_unico[nombre_norm][0].get("coordenadas", {}).get("latitud")
-                    if lat is not None and lat_existente is None:
-                        repositorio_unico[nombre_norm] = (item, "monumento")
-                else:
-                    repositorio_unico[nombre_norm] = (item, "monumento")
-
-    # 2. Hoteles
-    print("Cargando hoteles_jaen.json...")
-    if os.path.exists("hoteles_jaen.json"):
-        with open("hoteles_jaen.json", "r", encoding="utf-8") as f:
-            hoteles = json.load(f)
-            for item in hoteles:
-                nombre = item.get("nombre", "").strip()
-                if not nombre: continue
-                # Guardamos o pisamos (la info de hotel suele venir unificada por su scraper)
-                repositorio_unico[nombre.lower()] = (item, "alojamiento")
-
-    # 3. Restaurantes
-    print("Cargando restaurantes_jaen.json...")
-    if os.path.exists("restaurantes_jaen.json"):
-        with open("restaurantes_jaen.json", "r", encoding="utf-8") as f:
-            restaurantes = json.load(f)
-            for item in restaurantes:
-                nombre = item.get("nombre", "").strip()
-                if not nombre: continue
-                repositorio_unico[nombre.lower()] = (item, "gastronomia")
-
-    print(f"Control de duplicados finalizado. Total entidades únicas: {len(repositorio_unico)}")
+    print(f"\n[OK] Indexación completa. Total documentos en colección: {collection.count()}")
 
 
-    documents = []
-    metadatas = []
-    ids = []
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
 
-    for idx, (nombre_norm, (data, tipo)) in enumerate(repositorio_unico.items()):  
-        # metadatos
-        meta = {
-            "nombre": data.get("titulo" if tipo == "monumento" else "nombre", ""),
-            "tipo": tipo,
-            "puntuacion": str(data.get("puntuacion", "N/A"))
-        }
+def main() -> None:
+    # Cargar chunks
+    print(f"[INFO] Cargando chunks desde '{CHUNKS_FILE}'...")
+    with open(CHUNKS_FILE, encoding="utf-8") as f:
+        chunks = json.load(f)
+    print(f"[INFO] Total chunks en archivo: {len(chunks)}")
 
-        # coordenadas
-        lat = data.get("coordenadas", {}).get("latitud")
-        lon = data.get("coordenadas", {}).get("longitud")
-        if lat is not None and lon is not None:
-            meta["latitud"] = float(lat)
-            meta["longitud"] = float(lon)
+    # Construir mapa de coordenadas
+    mapa_coords = construir_mapa_coordenadas(chunks)
+    print(f"[INFO] Entidades con coordenadas encontradas: {len(mapa_coords)}")
 
-        # metadatos específicos
-        if tipo == "monumento":
-            if data.get("horario") and data.get("horario") != "No disponible":
-                meta["horario"] = data["horario"]
-            if data.get("duracion"):
-                meta["duracion"] = data["duracion"]
-            if data.get("precio"):
-                meta["precio"] = data["precio"]
+    # Preparar chunks (filtrar coords standalone, limpiar restaurantes, añadir metadatos)
+    chunks_preparados = preparar_chunks(chunks, mapa_coords)
+    print(f"[INFO] Chunks a indexar (tras filtrado): {len(chunks_preparados)}")
+    print(f"[INFO] Chunks omitidos (coordenadas standalone): {len(chunks) - len(chunks_preparados)}")
 
-        elif tipo == "alojamiento":
-            meta["categoria"] = data.get("categoria", "N/A")
-            meta["parking"] = data.get("parking", "No especificado")
-            meta["servicios_propiedad"] = limpiar_lista(data.get("servicios_propiedad", []))
-            meta["servicios_habitacion"] = limpiar_lista(data.get("servicios_habitacion", []))
+    # Indexar
+    indexar_en_chroma(chunks_preparados)
 
-        elif tipo == "gastronomia":
-            meta["rango_precio"] = data.get("rango_precio", "N/A")
-            meta["direccion"] = data.get("direccion", "N/A")
-            meta["caracteristicas"] = limpiar_lista(data.get("caracteristicas", []))
-
-        if tipo == "gastronomia":
-            # descripcion para restaurantes
-            texto_vectorizar = f"Restaurante {meta['nombre']} en Jaén. Dirección: {meta['direccion']}. Especialidades culinarias, servicios y características: {meta['caracteristicas']}"
-        else:
-            texto_vectorizar = data.get("descripcion", "Sin descripción disponible.")
-        
-        documents.append(texto_vectorizar)
-        metadatas.append(meta)
-        ids.append(f"entidad_{idx}")
-
-    print("Solicitando Embeddings al servidor e inyectando en ChromaDB...")
-    
-    batch_size = 10
-    for i in range(0, len(documents), batch_size):
-        docs_batch = documents[i:i+batch_size]
-        meta_batch = metadatas[i:i+batch_size]
-        ids_batch = ids[i:i+batch_size]
-        
-        try:
-            res_emb = await client.embeddings.create(input=docs_batch, model=MODEL_EMB)
-            vectores_batch = [d.embedding for d in res_emb.data]
-            
-            collection.add(
-                documents=docs_batch,
-                embeddings=vectores_batch,
-                metadatas=meta_batch,
-                ids=ids_batch
-            )
-            print(f"Progreso: {min(i + batch_size, len(documents))}/{len(documents)} entidades indexadas.")
-        except Exception as e:
-            print(f"Error procesando el lote de {i} a {i+batch_size}: {e}")
-
-    print("\nIndexación completa")
 
 if __name__ == "__main__":
-    asyncio.run(cargar_y_procesar_datos())
+    main()
