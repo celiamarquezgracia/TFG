@@ -1,35 +1,13 @@
-"""
-recuperacion_final.py
-=====================
-Evalúa la base de datos vectorial ChromaDB comprobando si, para cada
-pregunta del conjunto de evaluación, el chunk esperado aparece entre
-los k resultados más similares recuperados.
-
-Métricas calculadas:
-  - Hit@1  : el chunk esperado es el 1º resultado
-  - Hit@3  : el chunk esperado está entre los 3 primeros resultados
-  - Hit@5  : el chunk esperado está entre los 5 primeros resultados
-  - MRR    : Mean Reciprocal Rank (posición media inversa del chunk esperado)
-
-Casos especiales gestionados:
-  - Entradas sin campo "chunk" → se omiten.
-  - Chunks de coordenadas standalone (no indexados) → se omiten y se avisa.
-  - Chunks de restaurante con coordenadas → se comparan sin la parte de coords,
-    igual que como se almacenaron en la bbdd.
-"""
-
 import json
 import os
 import re
 import sys
 
 import chromadb
+import requests
 from dotenv import load_dotenv
 from openai import OpenAI
 
-# ---------------------------------------------------------------------------
-# Configuración  (mismos valores que en embeddings2.py)
-# ---------------------------------------------------------------------------
 load_dotenv()
 
 URL       = os.getenv("URL_ALEMANIA")
@@ -41,25 +19,77 @@ COLLECTION_NAME = "jaen_conocimiento"
 
 EVAL_FILE = "conjunto_evaluacion_final.json"
 
-# Número de resultados a recuperar por consulta
 TOP_K = 5
 
-# ---------------------------------------------------------------------------
-# Cliente de embeddings
-# ---------------------------------------------------------------------------
+USE_RERANKER    = True
+
+URL_UJA         = os.getenv("URL_UJA")
+TOKEN_UJA       = os.getenv("TOKEN_UJA")
+RERANKER_MODEL  = "/mnt/beegfs/sinai-data/Qwen/Qwen3-Reranker-0.6B"
+
+TOP_K_INICIAL   = 10
+
+DEBUG_RERANKER  = 5
+
+
 client_emb = OpenAI(base_url=URL, api_key=TOKEN)
 
 
-def get_embedding(text: str) -> list[float]:
-    """Obtiene el embedding de un texto desde el servidor alemán."""
+def get_embedding(text):
     response = client_emb.embeddings.create(model=MODEL_EMB, input=[text])
     return response.data[0].embedding
 
 
-# ---------------------------------------------------------------------------
-# Utilidades de normalización de chunks
-# (misma lógica que embeddings2.py para comparar correctamente)
-# ---------------------------------------------------------------------------
+SYSTEM_RERANKER = (
+    "Judge whether the Document meets the needs of the User based on the "
+    "given Query and the Candidate Document, output yes or no, do not explain."
+)
+
+
+TASK_INSTRUCTION = (
+    "Given a tourism question about the city of Jaén (Spain), "
+    "retrieve relevant passages that answer the question."
+)
+
+
+def get_rerank_score(query, document):
+    try:
+        url_score = URL_UJA.rstrip("/") + "/score"
+        prompt = (
+            f"{SYSTEM_RERANKER}\n"
+            f"<Instruct>: {TASK_INSTRUCTION}\n"
+            f"<Query>: {query}\n"
+            f"<Document>: {document}"
+        )
+        payload = {
+            "model": RERANKER_MODEL,
+            "text_1": prompt,
+            "text_2": "yes",
+        }
+        headers = {
+            "Authorization": f"Bearer {TOKEN_UJA}",
+            "Content-Type": "application/json",
+        }
+        resp = requests.post(url_score, json=payload, headers=headers, timeout=60)
+        resp.raise_for_status()
+        return resp.json()["data"][0]["score"]
+    except Exception as e:
+        print(f"\n[WARN] Error en reranker: {e}")
+        return 0.0
+
+
+def rerank(query, documentos, debug):
+    scores = [get_rerank_score(query, doc) for doc in documentos]
+
+    if debug:
+        print(f"\n  [DEBUG reranker] Query: {query[:80]}")
+        for doc, sc in zip(documentos, scores):
+            print(f"    score={sc:.4f} | {doc[:80]}")
+
+    pares = sorted(zip(documentos, scores), key=lambda x: x[1], reverse=True)
+    return [doc for doc, _ in pares]
+
+
 
 COORD_STANDALONE_RE = re.compile(
     r"^(?:Lugar|Hotel):\s*[^.]+\.\s*[Cc]oordenadas:\s*\{"
@@ -72,40 +102,22 @@ def es_coordenada_standalone(chunk: str) -> bool:
     return bool(COORD_STANDALONE_RE.match(chunk))
 
 
-def normalizar_texto(texto: str) -> str:
-    """
-    Normalización para comparar chunks del JSON de evaluación con los
-    documentos indexados en ChromaDB:
-      1. Colapsa espacios múltiples y saltos de línea.
-      2. Elimina '. ' que aparece justo después de un separador de campo
-         (p.ej. 'Descripción: . Es la única' → 'Descripción: Es la única').
-    """
+def normalizar_texto(texto): # Junta espacios múltiples y elimina algunos puntos que hay al principio de la descripción
     t = " ".join(texto.split())
     t = re.sub(r":\s*\.\s+", ": ", t)   # ': . Texto' → ': Texto'
     return t
 
 
-def similitud_jaccard(a: str, b: str) -> float:
-    """Similitud de Jaccard sobre conjuntos de tokens (palabras)."""
+def similitud_jaccard(a, b):
     tokens_a = set(a.split())
     tokens_b = set(b.split())
     if not tokens_a or not tokens_b:
         return 0.0
     return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
 
-
-# Umbral mínimo de Jaccard para considerar que dos chunks son el mismo
 JACCARD_THRESHOLD = 0.85
 
-
-def chunks_coinciden(esperado: str, recuperado: str) -> bool:
-    """
-    Devuelve True si el chunk esperado y el recuperado se consideran iguales.
-    Criterios (en orden):
-      1. Igualdad exacta tras normalización.
-      2. Uno contiene al otro (el JSON puede omitir el prefijo 'Lugar: X.').
-      3. Similitud Jaccard >= JACCARD_THRESHOLD (variaciones menores de texto).
-    """
+def chunks_coinciden(esperado, recuperado): # True si ambos chunks son considerados iguales
     e = normalizar_texto(esperado)
     r = normalizar_texto(recuperado)
     if e == r:
@@ -117,42 +129,32 @@ def chunks_coinciden(esperado: str, recuperado: str) -> bool:
     return False
 
 
-# ---------------------------------------------------------------------------
-# Evaluación
-# ---------------------------------------------------------------------------
-
-def evaluar() -> None:
-    # --- Cargar conjunto de evaluación ---
+def evaluar():
     print(f"[INFO] Cargando evaluación desde '{EVAL_FILE}'...")
     with open(EVAL_FILE, encoding="utf-8") as f:
         evaluacion = json.load(f)
     print(f"[INFO] Total entradas en el conjunto: {len(evaluacion)}")
 
-    # --- Conectar a ChromaDB ---
     chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
     collection    = chroma_client.get_collection(name=COLLECTION_NAME)
     print(f"[INFO] Colección '{COLLECTION_NAME}' cargada. "
           f"Documentos indexados: {collection.count()}\n")
 
-    # --- Filtrar entradas válidas ---
     entradas_validas     = []
     omitidas_sin_chunk   = 0
     omitidas_coordenadas = 0
 
     for entrada in evaluacion:
-        # Sin campo chunk
         if "chunk" not in entrada:
             omitidas_sin_chunk += 1
             continue
 
         chunk_esperado = entrada["chunk"]
 
-        # Chunk de coordenadas standalone → no indexado
         if es_coordenada_standalone(chunk_esperado):
             omitidas_coordenadas += 1
             continue
 
-        # Para restaurantes con coordenadas, limpiar igual que en embeddings2.py
         if chunk_esperado.startswith("Restaurante:") and "Coordenadas:" in chunk_esperado:
             chunk_esperado = RESTAURANTE_COORD_RE.sub("", chunk_esperado).strip().rstrip(".")
 
@@ -169,12 +171,14 @@ def evaluar() -> None:
         print("[ERROR] No hay entradas válidas para evaluar.")
         sys.exit(1)
 
-    # --- Bucle de evaluación ---
     hits_1  = 0
     hits_3  = 0
     hits_5  = 0
     rr_sum  = 0.0
     fallos  = []  # guardamos los primeros fallos para mostrarlos
+
+    modo = f"reranker ON  (top{TOP_K_INICIAL}→top{TOP_K})" if USE_RERANKER else f"reranker OFF (top{TOP_K})"
+    print(f"[INFO] Modo de recuperación: {modo}\n")
 
     total = len(entradas_validas)
 
@@ -185,16 +189,19 @@ def evaluar() -> None:
         # Obtener embedding de la pregunta
         query_embedding = get_embedding(pregunta)
 
-        # Recuperar top-k de ChromaDB
+        # Recuperar candidatos de ChromaDB
+        n_candidatos = TOP_K_INICIAL if USE_RERANKER else TOP_K
         resultados = collection.query(
             query_embeddings=[query_embedding],
-            n_results=TOP_K,
+            n_results=n_candidatos,
             include=["documents"],
         )
-        documentos_recuperados = resultados["documents"][0]  # lista de strings
+        documentos_recuperados = resultados["documents"][0]
 
-        # Comprobar si el chunk esperado coincide con algún resultado recuperado.
-        # chunks_coinciden() maneja: igualdad exacta, substring y similitud Jaccard.
+        if USE_RERANKER:
+            debug_this = (DEBUG_RERANKER > 0 and i <= DEBUG_RERANKER)
+            documentos_recuperados = rerank(pregunta, documentos_recuperados, debug=debug_this)[:TOP_K]
+
         rank = None
         for pos, doc in enumerate(documentos_recuperados, start=1):
             if chunks_coinciden(chunk_esperado, doc):
@@ -223,7 +230,7 @@ def evaluar() -> None:
             print(f"  [{i}/{total}] Hit@1={hits_1/i:.3f}  Hit@3={hits_3/i:.3f}  "
                   f"Hit@5={hits_5/i:.3f}  MRR={rr_sum/i:.3f}", flush=True)
 
-    # --- Resultados finales ---
+    # Resultados finales
     print("\n" + "=" * 60)
     print("RESULTADOS FINALES")
     print("=" * 60)
@@ -234,7 +241,7 @@ def evaluar() -> None:
     print(f"  MRR                       : {rr_sum/total:.4f}")
     print("=" * 60)
 
-    # --- Mostrar ejemplos de fallos ---
+    # Fallos
     if fallos:
         print(f"\nEjemplos de fallos (primeros {len(fallos)}):")
         for j, fallo in enumerate(fallos, start=1):
