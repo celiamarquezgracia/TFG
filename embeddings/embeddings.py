@@ -14,7 +14,7 @@ URL   = os.getenv("URL_ALEMANIA")
 TOKEN = os.getenv("TOKEN")
 MODEL_EMB = "alias-qwen3-8b-embeddings"
 
-CHUNKS_FILE   = "base_conocimiento_chunks.json"
+CHUNKS_FILE   = "JSON/base_conocimiento_chunks.json"
 CHROMA_DIR    = "./chroma_db2"
 COLLECTION_NAME = "jaen_conocimiento"
 

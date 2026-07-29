@@ -51,7 +51,7 @@ def _formatear_contexto(chunks):
     bloques = []
     for i, chunk in enumerate(chunks, start=1):
         bloques.append(
-            f"[Fragmento {i} — {chunk['nombre_entidad']}]\n{chunk['texto']}"
+            f"[Fragmento {i} — {chunk['nombre']}]\n{chunk['texto']}"
         )
     return "\n\n".join(bloques)
 
@@ -78,7 +78,7 @@ def agente_knowledge(state):
             query_texto   = pregunta_usuario,
             lat_origen    = lat_ref,
             lon_origen    = lon_ref,
-            tipo_entidad  = None,
+            tipo_entidad  = _TIPO_ENTIDAD_DEFAULT,
             top_n         = _TOP_N_CHUNKS,
             # Modo semántico: para preguntas culturales/históricas la
             # cercanía al punto de referencia NO es un criterio de

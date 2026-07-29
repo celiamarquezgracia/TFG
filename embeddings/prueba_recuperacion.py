@@ -1,40 +1,48 @@
 """
 prueba_recuperacion.py
 ======================
-Script de diagnóstico para inspeccionar el contenido de la base de datos
-vectorial ChromaDB: qué hay indexado, cómo son los metadatos, y cómo
-responde a consultas de prueba.
+Diagnóstico y prueba de recuperación ChromaDB con filtros por tipo.
 
-Ejecutar desde la raíz del proyecto:
+Ejecutar:
     python embeddings/prueba_recuperacion.py
 """
 
 import os
 import sys
+import json
 
 os.environ["PYTHONUTF8"] = "1"
 sys.stdout.reconfigure(encoding="utf-8")
 
-import json
 from collections import Counter
 
 import chromadb
 from dotenv import load_dotenv
 from openai import OpenAI
 
+
 load_dotenv()
 
+
 # ---------------------------------------------------------------------------
-# Configuración (misma que el agente)
+# CONFIGURACIÓN
 # ---------------------------------------------------------------------------
-CHROMA_DIR      = "./chroma_db2"
+
+CHROMA_DIR = "./chroma_db2"
 COLLECTION_NAME = "jaen_conocimiento"
-URL_ALEMANIA    = os.getenv("URL_ALEMANIA")
-TOKEN           = os.getenv("TOKEN")
-MODEL_EMB       = "alias-qwen3-8b-embeddings"
+
+URL_ALEMANIA = os.getenv("URL_ALEMANIA")
+TOKEN = os.getenv("TOKEN")
+
+MODEL_EMB = "alias-qwen3-8b-embeddings"
 
 
-def separador(titulo: str = "", ancho: int = 60) -> None:
+# ---------------------------------------------------------------------------
+# UTILIDADES
+# ---------------------------------------------------------------------------
+
+def separador(titulo="", ancho=60):
+
     if titulo:
         lado = (ancho - len(titulo) - 2) // 2
         print("\n" + "═" * lado + f" {titulo} " + "═" * lado)
@@ -42,148 +50,481 @@ def separador(titulo: str = "", ancho: int = 60) -> None:
         print("\n" + "─" * ancho)
 
 
+
 # ---------------------------------------------------------------------------
-# 1. RESUMEN GENERAL
+# DETECCIÓN AUTOMÁTICA DEL TIPO DE CONSULTA
 # ---------------------------------------------------------------------------
-def resumen_general(col) -> list[dict]:
+
+def detectar_tipo_consulta(query):
+
+    q = query.lower()
+
+
+    restaurantes = [
+        "restaurante",
+        "comer",
+        "comida",
+        "cenar",
+        "cena",
+        "almuerzo",
+        "tapas",
+        "bar",
+        "gastronomía",
+        "cocina",
+        "menú"
+    ]
+
+
+    hoteles = [
+        "hotel",
+        "alojamiento",
+        "dormir",
+        "hospedar",
+        "habitación",
+        "apartamento"
+    ]
+
+
+    lugares = [
+        "catedral",
+        "castillo",
+        "museo",
+        "iglesia",
+        "palacio",
+        "monumento",
+        "visitar",
+        "visita",
+        "turismo",
+        "lugar",
+        "ver",
+        "hacer",
+        "qué hacer"
+    ]
+
+
+    if any(p in q for p in restaurantes):
+        return {"tipo": "restaurante"}
+
+
+    if any(p in q for p in hoteles):
+        return {"tipo": "hotel"}
+
+
+    if any(p in q for p in lugares):
+        return {"tipo": "lugar"}
+
+
+    return None
+
+
+
+# ---------------------------------------------------------------------------
+# RESUMEN GENERAL
+# ---------------------------------------------------------------------------
+
+def resumen_general(col):
+
     separador("RESUMEN GENERAL")
+
+
     total = col.count()
-    print(f"  Total de chunks indexados : {total}")
 
-    # Obtener todos los metadatos (sin documentos ni embeddings para ser rápido)
-    datos = col.get(limit=total, include=["metadatas", "documents"])
-    metas = datos["metadatas"]
-    docs  = datos["documents"]
-    ids   = datos["ids"]
-    return metas, docs, ids
-
-
-# ---------------------------------------------------------------------------
-# 2. DISTRIBUCIÓN POR TIPO
-# ---------------------------------------------------------------------------
-def distribucion_tipos(metas: list[dict]) -> None:
-    separador("DISTRIBUCIÓN POR TIPO")
-    tipos = Counter(m.get("tipo", "sin_tipo") for m in metas)
-    for tipo, n in tipos.most_common():
-        barra = "█" * (n // 2)
-        print(f"  {tipo:<15} {n:>4} chunks  {barra}")
-
-
-# ---------------------------------------------------------------------------
-# 3. ANÁLISIS DE COORDENADAS
-# ---------------------------------------------------------------------------
-def analisis_coordenadas(metas: list[dict]) -> None:
-    separador("COORDENADAS")
-    con_coords = sum(1 for m in metas if m.get("latitud"))
-    sin_coords = len(metas) - con_coords
-    print(f"  Con coordenadas  : {con_coords} ({con_coords/len(metas)*100:.1f}%)")
-    print(f"  Sin coordenadas  : {sin_coords} ({sin_coords/len(metas)*100:.1f}%)")
-
-    # Rango de coordenadas (para detectar datos fuera de Jaén)
-    lats = [m["latitud"]  for m in metas if m.get("latitud")]
-    lons = [m["longitud"] for m in metas if m.get("longitud")]
-    if lats:
-        print(f"\n  Latitud  → min: {min(lats):.4f}  max: {max(lats):.4f}  (Jaén ≈ 37.76)")
-        print(f"  Longitud → min: {min(lons):.4f}  max: {max(lons):.4f}  (Jaén ≈ -3.79)")
-
-
-# ---------------------------------------------------------------------------
-# 4. LISTADO DE ENTIDADES
-# ---------------------------------------------------------------------------
-def listado_entidades(metas: list[dict]) -> None:
-    separador("ENTIDADES INDEXADAS")
-
-    por_tipo: dict[str, list[str]] = {}
-    for m in metas:
-        tipo   = m.get("tipo", "sin_tipo")
-        nombre = m.get("nombre_entidad", None)
-        if nombre:
-            por_tipo.setdefault(tipo, [])
-            if nombre not in por_tipo[tipo]:
-                por_tipo[tipo].append(nombre)
-
-    for tipo, nombres in sorted(por_tipo.items()):
-        print(f"\n  [{tipo.upper()}] — {len(nombres)} entidades:")
-        for n in sorted(nombres):
-            print(f"    · {n}")
-
-
-# ---------------------------------------------------------------------------
-# 5. MUESTRA DE METADATOS REALES
-# ---------------------------------------------------------------------------
-def muestra_metadatos(metas: list[dict], docs: list[str], ids: list[str], n: int = 5) -> None:
-    separador(f"EJEMPLO DE {n} CHUNKS CON SUS METADATOS")
-    for i in range(min(n, len(metas))):
-        print(f"\n  ── Chunk #{ids[i]} ──")
-        print(f"  Metadatos : {json.dumps(metas[i], ensure_ascii=False)}")
-        texto_preview = docs[i][:120].replace("\n", " ")
-        print(f"  Texto     : {texto_preview}...")
-
-
-# ---------------------------------------------------------------------------
-# 6. PRUEBA DE RECUPERACIÓN CON EMBEDDING REAL
-# ---------------------------------------------------------------------------
-def prueba_recuperacion(col, query: str) -> None:
-    separador(f"PRUEBA DE RECUPERACIÓN")
-    print(f"  Query: \"{query}\"")
-
-    client_emb = OpenAI(base_url=URL_ALEMANIA, api_key=TOKEN)
-    print("  Generando embedding... ", end="", flush=True)
-    resp = client_emb.embeddings.create(model=MODEL_EMB, input=[query])
-    embedding = resp.data[0].embedding
-    print(f"OK (dimensión: {len(embedding)})")
-
-    resultados = col.query(
-        query_embeddings=[embedding],
-        n_results=3,
-        include=["documents", "metadatas", "distances"],
+    print(
+        f"  Total de chunks indexados : {total}"
     )
 
-    print("\n  Top-3 resultados más similares:\n")
-    for i, (doc, meta, dist) in enumerate(zip(
-        resultados["documents"][0],
-        resultados["metadatas"][0],
-        resultados["distances"][0],
-    )):
-        score = 1 - dist  # distancia coseno → similitud
-        print(f"  [{i+1}] similitud={score:.4f}")
-        print(f"       tipo={meta.get('tipo','?')}  entidad={meta.get('nombre_entidad','?')}")
-        lat = meta.get("latitud", "—")
-        lon = meta.get("longitud", "—")
-        print(f"       coords=({lat}, {lon})")
-        print(f"       texto: {doc[:100].replace(chr(10),' ')}...")
+
+    datos = col.get(
+        limit=total,
+        include=[
+            "metadatas",
+            "documents"
+        ]
+    )
+
+
+    return (
+        datos["metadatas"],
+        datos["documents"],
+        datos["ids"]
+    )
+
+
+
+# ---------------------------------------------------------------------------
+# DISTRIBUCIÓN POR TIPO
+# ---------------------------------------------------------------------------
+
+def distribucion_tipos(metas):
+
+    separador("DISTRIBUCIÓN POR TIPO")
+
+
+    tipos = Counter(
+        m.get("tipo", "sin_tipo")
+        for m in metas
+    )
+
+
+    for tipo, cantidad in tipos.most_common():
+
+        barra = "█" * (cantidad // 2)
+
+        print(
+            f"  {tipo:<15} "
+            f"{cantidad:>4} chunks  "
+            f"{barra}"
+        )
+
+
+
+# ---------------------------------------------------------------------------
+# COORDENADAS
+# ---------------------------------------------------------------------------
+
+def analisis_coordenadas(metas):
+
+    separador("COORDENADAS")
+
+
+    con_coords = sum(
+        1 for m in metas
+        if m.get("latitud")
+    )
+
+
+    sin_coords = len(metas) - con_coords
+
+
+    print(
+        f"  Con coordenadas  : {con_coords}"
+    )
+
+    print(
+        f"  Sin coordenadas  : {sin_coords}"
+    )
+
+
+    lats = [
+        m["latitud"]
+        for m in metas
+        if m.get("latitud")
+    ]
+
+
+    lons = [
+        m["longitud"]
+        for m in metas
+        if m.get("longitud")
+    ]
+
+
+    if lats:
+
+        print(
+            f"\n  Latitud  min:{min(lats):.4f} "
+            f"max:{max(lats):.4f}"
+        )
+
+        print(
+            f"  Longitud min:{min(lons):.4f} "
+            f"max:{max(lons):.4f}"
+        )
+
+
+
+# ---------------------------------------------------------------------------
+# ENTIDADES
+# ---------------------------------------------------------------------------
+
+def listado_entidades(metas):
+
+    separador("ENTIDADES INDEXADAS")
+
+
+    entidades = {}
+
+
+    for m in metas:
+
+        tipo = m.get("tipo")
+
+        nombre = m.get(
+            "nombre_entidad"
+        )
+
+
+        if nombre:
+
+            entidades.setdefault(
+                tipo,
+                []
+            )
+
+
+            if nombre not in entidades[tipo]:
+
+                entidades[tipo].append(nombre)
+
+
+
+    for tipo, nombres in sorted(entidades.items()):
+
+        print(
+            f"\n [{tipo.upper()}] "
+            f"{len(nombres)} entidades"
+        )
+
+
+        for n in sorted(nombres):
+
+            print(
+                f"   · {n}"
+            )
+
+
+
+# ---------------------------------------------------------------------------
+# EJEMPLOS DE DOCUMENTOS
+# ---------------------------------------------------------------------------
+
+def muestra_chunks(metas, docs, ids, cantidad=10):
+
+    separador(
+        f"EJEMPLO DE {cantidad} CHUNKS"
+    )
+
+
+    for i in range(min(cantidad, len(docs))):
+
+        print(
+            f"\nChunk {ids[i]}"
+        )
+
+
+        print(
+            json.dumps(
+                metas[i],
+                ensure_ascii=False
+            )
+        )
+
+
+        print(
+            docs[i][:150]
+            .replace("\n"," ")
+            + "..."
+        )
+
+
+
+# ---------------------------------------------------------------------------
+# RECUPERACIÓN CON FILTRO
+# ---------------------------------------------------------------------------
+
+def prueba_recuperacion(col, query):
+
+
+    separador(
+        "PRUEBA DE RECUPERACIÓN"
+    )
+
+
+    print(
+        f' Query: "{query}"'
+    )
+
+
+    filtro = detectar_tipo_consulta(query)
+
+
+    if filtro:
+
+        print(
+            f" Filtro aplicado: {filtro}"
+        )
+
+    else:
+
+        print(
+            " Filtro aplicado: ninguno"
+        )
+
+
+
+    cliente = OpenAI(
+        base_url=URL_ALEMANIA,
+        api_key=TOKEN
+    )
+
+
+    print(
+        " Generando embedding...",
+        end=""
+    )
+
+
+    respuesta = cliente.embeddings.create(
+        model=MODEL_EMB,
+        input=[query]
+    )
+
+
+    embedding = respuesta.data[0].embedding
+
+
+    print(
+        f" OK dimensión={len(embedding)}"
+    )
+
+
+
+    parametros = {
+
+        "query_embeddings": [
+            embedding
+        ],
+
+        "n_results": 5,
+
+        "include": [
+            "documents",
+            "metadatas",
+            "distances"
+        ]
+    }
+
+
+
+    if filtro:
+
+        parametros["where"] = filtro
+
+
+
+    resultados = col.query(
+        **parametros
+    )
+
+
+
+    print(
+        "\n Resultados:\n"
+    )
+
+
+    for i, (doc, meta, dist) in enumerate(
+        zip(
+            resultados["documents"][0],
+            resultados["metadatas"][0],
+            resultados["distances"][0]
+        )
+    ):
+
+
+        similitud = 1 - dist
+
+
+        print(
+            f"[{i+1}] "
+            f"similitud={similitud:.4f}"
+        )
+
+
+        print(
+            " tipo=",
+            meta.get("tipo")
+        )
+
+
+        print(
+            " entidad=",
+            meta.get(
+                "nombre_entidad"
+            )
+        )
+
+
+        print(
+            " texto:",
+            doc[:200]
+            .replace("\n"," ")
+        )
+
+
         print()
+
 
 
 # ---------------------------------------------------------------------------
 # MAIN
 # ---------------------------------------------------------------------------
-def main() -> None:
-    print("\n" + "═" * 60)
-    print("   Diagnóstico de la Base de Datos Vectorial — Jaén RAG")
-    print("═" * 60)
 
-    chroma_client = chromadb.PersistentClient(path=CHROMA_DIR)
-    col = chroma_client.get_collection(name=COLLECTION_NAME)
+def main():
+
+    print(
+        "\nDiagnóstico Jaén RAG"
+    )
+
+
+    cliente = chromadb.PersistentClient(
+        path=CHROMA_DIR
+    )
+
+
+    col = cliente.get_collection(
+        name=COLLECTION_NAME
+    )
+
+
 
     metas, docs, ids = resumen_general(col)
+
+
     distribucion_tipos(metas)
+
     analisis_coordenadas(metas)
+
     listado_entidades(metas)
-    muestra_metadatos(metas, docs, ids, n=22)
+
+    muestra_chunks(
+        metas,
+        docs,
+        ids,
+        10
+    )
+
+
 
     separador()
-    print("\n  ¿Quieres probar una consulta de recuperación real? (s/n): ", end="")
-    resp = input().strip().lower()
-    if resp == "s":
-        print("  Escribe tu consulta: ", end="")
-        query = input().strip()
-        if query:
-            prueba_recuperacion(col, query)
 
-    separador()
-    print("\n  Diagnóstico completado.\n")
+
+    respuesta = input(
+        "\n¿Quieres probar una consulta? (s/n): "
+    )
+
+
+    if respuesta.lower() == "s":
+
+        query = input(
+            "Consulta: "
+        )
+
+
+        if query.strip():
+
+            prueba_recuperacion(
+                col,
+                query
+            )
+
+
+    print(
+        "\nDiagnóstico terminado."
+    )
+
 
 
 if __name__ == "__main__":
+
     main()

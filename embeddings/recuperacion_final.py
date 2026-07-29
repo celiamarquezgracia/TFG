@@ -17,7 +17,7 @@ MODEL_EMB = "alias-qwen3-8b-embeddings"
 CHROMA_DIR      = "./chroma_db2"
 COLLECTION_NAME = "jaen_conocimiento"
 
-EVAL_FILE = "conjunto_evaluacion_final.json"
+EVAL_FILE = "JSON/conjunto_evaluacion_final.json"
 
 TOP_K = 5
 
