@@ -39,7 +39,7 @@ logger = logging.getLogger(__name__)
 # Configuración
 # ---------------------------------------------------------------------------
 
-CHROMA_DIR      = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chroma_db2")
+CHROMA_DIR       = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "chroma_db2")
 COLLECTION_NAME = "jaen_conocimiento"
 MODEL_EMB       = "alias-qwen3-8b-embeddings"
 
@@ -51,7 +51,7 @@ DISTANCIA_SIN_COORDS = 999.0 # km asignados cuando el chunk no tiene lat/lon
 # Convertimos a similitud con: similitud = max(0.0, 1.0 - distancia).
 # Por debajo de este umbral el candidato se descarta antes de llegar al LLM.
 # En modo geográfico se suele pasar umbral=0.0 desde el agente llamador.
-UMBRAL_SIMILITUD_DEFAULT = 0.22
+UMBRAL_SIMILITUD_DEFAULT = 0.35
 
 
 # ---------------------------------------------------------------------------
@@ -130,36 +130,17 @@ def get_embedding(texto: str) -> list[float]:
 # Construcción del filtro where
 # ---------------------------------------------------------------------------
 
-def _construir_where(tipo_entidad: str | None, filtro_metadata: dict | None = None) -> dict | None:
+def _construir_where(tipo_entidad: str, filtro_metadata: dict | None) -> dict:
     """
     Construye la cláusula 'where' de Chroma.
-
-    Devuelve None cuando no hay restricciones de tipo ni de metadatos, lo que
-    permite buscar en toda la colección sin filtro (útil para el knowledge_agent
-    que no quiere restringir por tipo de entidad).
-
     Para un solo filtro usa la forma simple {campo: valor} (más compatible
-    con distintas versiones de ChromaDB 0.4.x).
+    con distintas versiones de ChromaDB).
     """
-    tiene_tipo    = bool(tipo_entidad)
-    tiene_filtros = bool(filtro_metadata)
-
-    if not tiene_tipo and not tiene_filtros:
-        return None  # sin filtros: buscar en toda la colección
-
-    if tiene_tipo and not tiene_filtros:
+    if not filtro_metadata:
         # Forma simple: más compatible con ChromaDB 0.4.x
         return {"tipo": tipo_entidad}
 
-    if not tiene_tipo and tiene_filtros:
-        # Solo filtros adicionales sin restricción de tipo
-        if len(filtro_metadata) == 1:
-            campo, valor = next(iter(filtro_metadata.items()))
-            return {campo: valor}
-        condiciones = [{campo: valor} for campo, valor in filtro_metadata.items()]
-        return {"$and": condiciones}
-
-    # Tiene tipo Y filtros adicionales: combinar con $and
+    # Varios filtros: combinar con $and
     condiciones = [{"tipo": tipo_entidad}]
     for campo, valor in filtro_metadata.items():
         condiciones.append({campo: valor})
@@ -174,7 +155,7 @@ def buscar_por_cercania(
     query_texto: str,
     lat_origen: float,
     lon_origen: float,
-    tipo_entidad: str | None,
+    tipo_entidad: str,
     top_n: int,
     modo: str = "geografico",
     umbral_similitud: float = UMBRAL_SIMILITUD_DEFAULT,
@@ -186,14 +167,11 @@ def buscar_por_cercania(
 
     Parámetros
     ----------
-    query_texto      : str         Texto de la consulta del usuario.
-    lat_origen       : float       Latitud del punto de referencia.
-    lon_origen       : float       Longitud del punto de referencia.
-    tipo_entidad     : str | None  "lugar", "restaurante", "hotel" o None.
-                                   Si es None, busca en toda la colección
-                                   sin restricción de tipo (útil para RAG
-                                   cultural del knowledge_agent).
-    top_n            : int         Número máximo de resultados a devolver.
+    query_texto      : str    Texto de la consulta del usuario.
+    lat_origen       : float  Latitud del punto de referencia.
+    lon_origen       : float  Longitud del punto de referencia.
+    tipo_entidad     : str    "lugar", "restaurante" u "hotel".
+    top_n            : int    Número máximo de resultados a devolver.
     modo             : str
         "geografico" (por defecto): entre los resultados relevantes ordena
             por distancia física. Usar para recomendaciones de proximidad.
@@ -201,8 +179,8 @@ def buscar_por_cercania(
             Usar para preguntas culturales donde la cercanía no importa.
     umbral_similitud : float  Similitud coseno mínima (0-1).
         En modo geográfico pasar 0.0 para no descartar ningún candidato.
-        En modo semántico el valor por defecto (0.22) filtra ruido sin ser
-        demasiado restrictivo.
+        En modo semántico mantener el valor por defecto (0.35) para evitar
+        que chunks poco relevantes lleguen al LLM y provoquen alucinaciones.
     filtro_metadata  : dict | None  Filtros adicionales de metadatos.
 
     Retorna
@@ -214,50 +192,37 @@ def buscar_por_cercania(
     # 1. Obtener embedding de la consulta
     embedding = get_embedding(query_texto)
 
-    # 2. Construir cláusula where (puede ser None si no hay restricciones)
-    where_clause = _construir_where(tipo_entidad, filtro_metadata)
-
-    # 3. Consultar ChromaDB — only include 'where' if it is not None
-    query_kwargs: dict = {
-        "query_embeddings": [embedding],
-        "n_results":        TOP_K_SEMANTICO,
-        "include":          ["documents", "metadatas", "distances"],
-    }
-    if where_clause is not None:
-        query_kwargs["where"] = where_clause
-
-    resultados = coleccion.query(**query_kwargs)
+    # 2. Consultar ChromaDB
+    resultados = coleccion.query(
+        query_embeddings = [embedding],
+        n_results        = TOP_K_SEMANTICO,
+        where            = _construir_where(tipo_entidad, filtro_metadata),
+        include          = ["documents", "metadatas", "distances"],
+    )
 
     documentos            = resultados["documents"][0]
     metadatos             = resultados["metadatas"][0]
     distancias_semanticas = resultados["distances"][0]
 
-    # 4. Deduplicar, filtrar por umbral y calcular distancia física
+    # 3. Deduplicar, filtrar por umbral y calcular distancia física
     candidatos: list[dict] = []
     vistos: set[str] = set()
 
     for documento, meta, dist_semantica in zip(documentos, metadatos, distancias_semanticas):
         nombre_original = meta.get("nombre_entidad", "Desconocido")
 
-        if modo == "semantico":
-            # En modo semántico deduplicamos por CONTENIDO del chunk:
-            # así varios chunks de un mismo lugar (ej. historia + horarios)
-            # pueden llegar al LLM si aportan información diferente.
-            clave_dedup = documento
-        else:
-            # En modo geográfico deduplicamos por nombre normalizado para
-            # evitar que el mismo restaurante ocupe varias posiciones.
-            nombre_limpio = nombre_original.lower()
-            for prefijo in ["visitar ", "admirar ", "almorzar en ", "cenar en "]:
-                if nombre_limpio.startswith(prefijo):
-                    nombre_limpio = nombre_limpio[len(prefijo):]
-            if "catedral" in nombre_limpio:
-                nombre_limpio = "catedral de jaen"
-            clave_dedup = nombre_limpio.strip()
+        # Normalización del nombre para deduplicar
+        nombre_limpio = nombre_original.lower()
+        for prefijo in ["visitar ", "admirar ", "almorzar en ", "cenar en "]:
+            if nombre_limpio.startswith(prefijo):
+                nombre_limpio = nombre_limpio[len(prefijo):]
+        if "catedral" in nombre_limpio:
+            nombre_limpio = "catedral de jaen"
+        nombre_limpio = nombre_limpio.strip()
 
-        if clave_dedup in vistos:
+        if nombre_limpio in vistos:
             continue
-        vistos.add(clave_dedup)
+        vistos.add(nombre_limpio)
 
         # Similitud coseno normalizada: 0=opuesto, 1=idéntico
         similitud = max(0.0, 1.0 - dist_semantica)
