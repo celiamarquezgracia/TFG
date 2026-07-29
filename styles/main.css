@@ -1,0 +1,397 @@
+/* ================================================================
+   main.css — Tema visual: Noche Andaluza
+   Asistente Turístico de Jaén · TFG
+   ================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+/* ── Variables de color ─────────────────────────────────────── */
+:root {
+  --bg-deep:       #1a1a2e;
+  --bg-surface:    #16213e;
+  --bg-panel:      #0f3460;
+  --bg-card:       #1e2a4a;
+  --gold:          #d4a853;
+  --gold-light:    #e8c87a;
+  --gold-dark:     #a8832e;
+  --terracotta:    #c1440e;
+  --cream:         #f0e6d3;
+  --cream-muted:   #b8a898;
+  --user-bubble:   #d4a853;
+  --bot-bubble:    #1e2a4a;
+  --border:        rgba(212, 168, 83, 0.25);
+  --shadow:        rgba(0, 0, 0, 0.4);
+  --radius:        12px;
+  --radius-lg:     20px;
+}
+/* ── Reset y base ────────────────────────────────────────────── */
+.stApp {
+  background: linear-gradient(135deg, var(--bg-deep) 0%, var(--bg-surface) 60%, #0d1b3e 100%) !important;
+  font-family: 'Inter', sans-serif;
+  color: var(--cream);
+}
+/* Ocultar elementos de Streamlit que no necesitamos */
+#MainMenu, footer, header { visibility: hidden; }
+.stDeployButton { display: none; }
+/* ── Header de la app ────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.app-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--gold);
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+.app-header .subtitle {
+  font-size: 0.8rem;
+  color: var(--cream-muted);
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+/* ── Pantalla de bienvenida ───────────────────────────────────── */
+.welcome-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  text-align: center;
+  padding: 40px 20px;
+}
+.welcome-badge {
+  display: inline-block;
+  background: rgba(212, 168, 83, 0.15);
+  border: 1px solid var(--border);
+  color: var(--gold-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+.welcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--cream);
+  margin: 0 0 8px;
+  line-height: 1.1;
+}
+.welcome-title span {
+  color: var(--gold);
+}
+.welcome-subtitle {
+  font-size: 1.1rem;
+  color: var(--cream-muted);
+  max-width: 520px;
+  line-height: 1.6;
+  margin: 12px auto 40px;
+}
+.welcome-features {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.feature-chip {
+  background: rgba(15, 52, 96, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 10px 20px;
+  font-size: 0.85rem;
+  color: var(--cream);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+.feature-chip:hover {
+  border-color: var(--gold);
+  background: rgba(212, 168, 83, 0.1);
+}
+/* ── Burbujas de chat ────────────────────────────────────────── */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 4px 16px;
+  overflow-y: auto;
+}
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  animation: fadeSlideIn 0.3s ease;
+}
+.message-row.user {
+  flex-direction: row-reverse;
+}
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.avatar.bot  { background: var(--bg-panel); border: 1px solid var(--border); }
+.avatar.user { background: var(--gold-dark); }
+.bubble {
+  max-width: 78%;
+  padding: 12px 16px;
+  border-radius: var(--radius-lg);
+  line-height: 1.55;
+  font-size: 0.92rem;
+  box-shadow: 0 2px 12px var(--shadow);
+}
+.bubble.bot {
+  background: var(--bot-bubble);
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  color: var(--cream);
+}
+.bubble.user {
+  background: var(--user-bubble);
+  border-bottom-right-radius: 4px;
+  color: #1a1a2e;
+  font-weight: 500;
+
+  width: fit-content;      
+  max-width: 80%;          
+  word-break: break-word;
+}
+/* Badge de intención */
+.intent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border-radius: 50px;
+  margin-top: 6px;
+  opacity: 0.8;
+}
+.intent-badge.conversacion   { background: rgba(100,100,200,0.2); color: #a0a0ff; border: 1px solid rgba(100,100,200,0.3); }
+.intent-badge.pregunta_libre { background: rgba(60,180,120,0.2);  color: #7de8b0; border: 1px solid rgba(60,180,120,0.3); }
+.intent-badge.recomendacion  { background: rgba(220,120,60,0.2);  color: #f0a070; border: 1px solid rgba(220,120,60,0.3); }
+.intent-badge.itinerario     { background: rgba(212,168,83,0.2);  color: var(--gold-light); border: 1px solid var(--border); }
+/* Timestamp */
+.msg-time {
+  font-size: 0.67rem;
+  color: var(--cream-muted);
+  margin-top: 4px;
+  opacity: 0.6;
+}
+/* ── Panel de itinerario ─────────────────────────────────────── */
+.itinerary-panel {
+  background: rgba(15, 52, 96, 0.5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  height: 100%;
+  overflow-y: auto;
+  animation: slideInRight 0.4s ease;
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.itinerary-panel h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1.15rem;
+  margin: 0 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 12px;
+}
+.itinerary-day {
+  margin-bottom: 18px;
+}
+.itinerary-day-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.itinerary-day-title::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.activity-item {
+  background: rgba(30, 42, 74, 0.7);
+  border: 1px solid rgba(212, 168, 83, 0.1);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--cream);
+  transition: border-color 0.2s ease;
+}
+.activity-item:hover {
+  border-color: rgba(212, 168, 83, 0.3);
+}
+.activity-name {
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 2px;
+}
+.activity-detail {
+  font-size: 0.78rem;
+  color: var(--cream-muted);
+}
+/* ── Sidebar ─────────────────────────────────────────────────── */
+[data-testid="stSidebar"] {
+  background: linear-gradient(180deg, var(--bg-surface) 0%, #0d1630 100%) !important;
+  border-right: 1px solid var(--border);
+}
+[data-testid="stSidebar"] .sidebar-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.sidebar-stat {
+  background: rgba(212, 168, 83, 0.08);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+}
+.sidebar-stat .label {
+  color: var(--cream-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 3px;
+}
+.sidebar-stat .value {
+  color: var(--gold-light);
+  font-weight: 600;
+}
+/* ── Input de chat ───────────────────────────────────────────── */
+[data-testid="stChatInput"] {
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid var(--border) !important;
+  background: rgba(30, 42, 74, 0.8) !important;
+}
+[data-testid="stChatInput"] textarea {
+  color: var(--cream) !important;
+}
+/* ── Botones ─────────────────────────────────────────────────── */
+.stButton > button {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: #1a1a2e;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 15px rgba(212, 168, 83, 0.3);
+  letter-spacing: 0.3px;
+}
+.stButton > button:hover {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+  box-shadow: 0 6px 20px rgba(212, 168, 83, 0.45);
+  transform: translateY(-1px);
+}
+.stButton > button:active {
+  transform: translateY(0);
+}
+/* Botón secundario (outline) */
+.btn-secondary > button {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--cream-muted) !important;
+  box-shadow: none !important;
+}
+.btn-secondary > button:hover {
+  border-color: var(--gold) !important;
+  color: var(--gold-light) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+/* ── Spinners y dividers ─────────────────────────────────────── */
+.thinking-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  color: var(--cream-muted);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+.dot-pulse {
+  display: flex;
+  gap: 5px;
+}
+.dot-pulse span {
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: dotPulse 1.2s infinite;
+}
+.dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
+.dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1; }
+}
+/* ── Divisor dorado ──────────────────────────────────────────── */
+.gold-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 16px 0;
+  opacity: 0.4;
+}
+/* ── Scrollbar personalizada ─────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold); }
+/* ── Responsividad ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .welcome-features { flex-direction: column; align-items: center; }
+  .bubble { max-width: 90%; }
+}
