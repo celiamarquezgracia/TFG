@@ -1,106 +1,129 @@
 """
 components/sidebar.py
-======================
-Renderizado del sidebar lateral de Streamlit.
-Muestra:
-  - Branding del asistente
-  - Estado actual: destino, intención del último turno, latencia
-  - Botón de reset de conversación
+=====================
+Barra lateral: identidad, estado de la sesión y acciones.
+
+Hace de panel de instrumentos del sistema multi-agente. Más allá de lo
+estético, sirve para defender el proyecto: muestra qué ruta del grafo se ha
+activado en el último turno y cuánto ha tardado, que es justo lo que
+interesa observar al probar el asistente.
 """
+
 from __future__ import annotations
+
+import html
+
 import streamlit as st
-_INTENT_LABELS: dict[str, str] = {
-    "conversacion":          "💬 Conversación general",
-    "pregunta_libre":        "📚 Base de conocimiento",
-    "recomendacion_geo":     "📍 Recomendaciones geo",
-    "planificar_itinerario": "📋 Planificación de itinerario",
-    "":                      "—",
+
+# Intención del router → texto legible
+_INTENCION: dict[str, str] = {
+    "conversacion":          "Conversación",
+    "pregunta_libre":        "Base de conocimiento",
+    "recomendacion_geo":     "Búsqueda por cercanía",
+    "planificar_itinerario": "Planificación",
 }
-def render_sidebar(estado: dict, ultima_latencia: float | None = None) -> None:
+
+
+def _esc(texto) -> str:
+    """Escapa el texto insertado en el HTML de la barra lateral."""
+    return html.escape(str(texto), quote=False)
+
+
+def _fila(clave: str, valor: str) -> str:
+    """Devuelve el HTML de una fila clave/valor."""
+    return (
+        f'<div class="jn-stat"><span class="jn-stat-k">{_esc(clave)}</span>'
+        f'<span class="jn-stat-v">{_esc(valor)}</span></div>'
+    )
+
+
+def render_sidebar(
+    estado: dict,
+    ultima_latencia: float | None = None,
+    n_documentos: int | None = None,
+) -> None:
     """
-    Renderiza el sidebar con la información de estado del asistente.
+    Dibuja la barra lateral completa.
+
     Parámetros
     ----------
     estado : dict
-        El AgentState actual (st.session_state.estado).
+        AgentState actual de la sesión.
     ultima_latencia : float | None
-        Tiempo en segundos de la última invocación al grafo.
+        Segundos que tardó la última invocación del grafo.
+    n_documentos : int | None
+        Documentos indexados en ChromaDB.
     """
     with st.sidebar:
-        # ── Branding ──────────────────────────────────────────────
-        st.markdown("""
-        <div style="text-align:center; padding: 16px 0 8px;">
-            <div style="font-size: 2.5rem;">🏛️</div>
-            <div class="sidebar-title" style="text-align:center; margin-top:6px;">
-                Jaén Assistant
+        # -- Identidad -------------------------------------------------------
+        st.markdown(
+            """
+            <div class="jn-side-brand">Guía de <em>Jaén</em></div>
+            <div class="jn-side-tag">
+              Asistente conversacional sobre el patrimonio, la mesa y el
+              callejero de la ciudad.
             </div>
-            <div style="font-size: 0.72rem; color: var(--cream-muted); text-align:center;">
-                Asistente turístico inteligente
-            </div>
-        </div>
-        <hr class="gold-divider">
-        """, unsafe_allow_html=True)
-        st.markdown("**Estado de la sesión**")
-        # ── Destino ───────────────────────────────────────────────
-        destino = estado.get("destino", "Jaén")
-        st.markdown(f"""
-        <div class="sidebar-stat">
-            <div class="label">Destino activo</div>
-            <div class="value">🗺️ {destino}</div>
-        </div>
-        """, unsafe_allow_html=True)
-        # ── Última intención ──────────────────────────────────────
+            """,
+            unsafe_allow_html=True,
+        )
+
+        # -- Estado de la sesión ---------------------------------------------
+        st.markdown('<div class="jn-side-h">Sesión</div>', unsafe_allow_html=True)
+
+        filas: list[str] = [_fila("Destino", estado.get("destino", "Jaén"))]
+
         intencion = estado.get("intencion_detectada", "")
-        label_intent = _INTENT_LABELS.get(intencion, intencion or "—")
-        st.markdown(f"""
-        <div class="sidebar-stat">
-            <div class="label">Última intención</div>
-            <div class="value">{label_intent}</div>
-        </div>
-        """, unsafe_allow_html=True)
-        # ── Nº de mensajes ────────────────────────────────────────
-        n_msgs = len(estado.get("messages", []))
-        st.markdown(f"""
-        <div class="sidebar-stat">
-            <div class="label">Mensajes en sesión</div>
-            <div class="value">📩 {n_msgs}</div>
-        </div>
-        """, unsafe_allow_html=True)
-        # ── Última latencia ───────────────────────────────────────
+        filas.append(_fila("Última ruta", _INTENCION.get(intencion, "—")))
+
+        # Cada turno son dos mensajes (pregunta y respuesta)
+        n_mensajes = len(estado.get("messages", []))
+        filas.append(_fila("Turnos", str(n_mensajes // 2)))
+
         if ultima_latencia is not None:
-            latencia_str = f"{ultima_latencia:.2f}s"
-            st.markdown(f"""
-            <div class="sidebar-stat">
-                <div class="label">Tiempo de respuesta</div>
-                <div class="value">⏱️ {latencia_str}</div>
-            </div>
-            """, unsafe_allow_html=True)
-        # ── Itinerario activo ─────────────────────────────────────
-        dias = estado.get("itinerario_actual", {}).get("dias", {})
+            filas.append(_fila("Última respuesta", f"{ultima_latencia:.1f} s"))
+
+        dias = (estado.get("itinerario_actual") or {}).get("dias", {})
         if dias:
-            n_dias = len(dias)
-            st.markdown(f"""
-            <div class="sidebar-stat">
-                <div class="label">Itinerario activo</div>
-                <div class="value">📋 {n_dias} día{"s" if n_dias != 1 else ""} planificado{"s" if n_dias != 1 else ""}</div>
-            </div>
-            """, unsafe_allow_html=True)
-        st.markdown('<hr class="gold-divider">', unsafe_allow_html=True)
-        # ── Reset ─────────────────────────────────────────────────
-        st.markdown("**Acciones**")
-        if st.button("🔄 Nueva conversación", key="btn_reset", use_container_width=True):
-            _reset_session()
+            filas.append(
+                _fila("Itinerario", f"{len(dias)} día{'s' if len(dias) != 1 else ''}")
+            )
+
+        st.markdown("".join(filas), unsafe_allow_html=True)
+
+        # -- Fuente de los datos ---------------------------------------------
+        if n_documentos:
+            st.markdown(
+                '<div class="jn-side-h">Base documental</div>', unsafe_allow_html=True
+            )
+            st.markdown(
+                _fila("Fragmentos", f"{n_documentos:,}".replace(",", ".")),
+                unsafe_allow_html=True,
+            )
+
+        # -- Acciones ---------------------------------------------------------
+        st.markdown('<div class="jn-side-h">Acciones</div>', unsafe_allow_html=True)
+        if st.button("Nueva conversación", key="jn-reset", use_container_width=True):
+            _reiniciar_sesion()
             st.rerun()
-        st.markdown("""
-        <div style="margin-top: 32px; font-size: 0.7rem; color: var(--cream-muted); text-align:center; line-height:1.5;">
-            TFG · Universidad de Jaén<br>
-            Sistema multi-agente con LangGraph
-        </div>
-        """, unsafe_allow_html=True)
-def _reset_session() -> None:
-    """Reinicia el estado completo de la sesión."""
+
+        # -- Pie ---------------------------------------------------------------
+        st.markdown(
+            """
+            <div class="jn-side-foot">
+              Trabajo Fin de Grado · Universidad de Jaén<br>
+              Sistema multi-agente con LangGraph sobre recuperación
+              geo-semántica.
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+
+def _reiniciar_sesion() -> None:
+    """Devuelve la sesión a su estado inicial."""
     from agents.state import estado_inicial
-    st.session_state.estado             = estado_inicial()
-    st.session_state.messages_display   = []
-    st.session_state.ultima_latencia    = None
-    st.session_state.bienvenida_vista   = False
+
+    st.session_state.estado = estado_inicial()
+    st.session_state.mensajes = []
+    st.session_state.ultima_latencia = None
+    st.session_state.pendiente = None

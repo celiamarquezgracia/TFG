@@ -1,110 +1,279 @@
+"""
+components/chat.py
+==================
+Renderizado de la conversación.
+
+Decisión de diseño importante
+-----------------------------
+El texto del asistente se pinta con 'st.markdown(...)' SIN 'unsafe_allow_html'.
+La versión anterior lo incrustaba dentro de un <div> propio, y eso tenía dos
+consecuencias malas: el Markdown que genera el LLM (negritas, listas, títulos)
+se veía literal — con los asteriscos a la vista — y cualquier '<' del texto
+podía romper la maqueta. Al delegar en Markdown se resuelven ambas y además
+se escapa el HTML por defecto, así que el contenido del modelo no puede
+inyectar marcado en la página.
+
+El "envoltorio" visual de cada mensaje se consigue con 'st.container(key=...)',
+que Streamlit traduce a una clase '.st-key-<key>' sobre la que engancha el CSS.
+Es más estable que depender de las clases internas de Streamlit.
+"""
+
 from __future__ import annotations
-import streamlit as st
+
+import html
 from datetime import datetime
 
+import streamlit as st
 
-_INTENT_CONFIG: dict[str, tuple[str, str]] = {
-    "conversacion":          ("💬", "Conversación general"),
-    "pregunta_libre":        ("📚", "Base de conocimiento"),
-    "recomendacion_geo":     ("📍", "Recomendaciones cercanas"),
-    "planificar_itinerario": ("📋", "Planificando itinerario"),
+# ---------------------------------------------------------------------------
+# Etiquetas de presentación
+# ---------------------------------------------------------------------------
+
+# Intención detectada por el router → (clase CSS, texto legible)
+_INTENCION: dict[str, tuple[str, str]] = {
+    "conversacion":          ("conversacion",   "Conversación"),
+    "pregunta_libre":        ("pregunta_libre", "Base de conocimiento"),
+    "recomendacion_geo":     ("recomendacion",  "Búsqueda por cercanía"),
+    "planificar_itinerario": ("itinerario",     "Planificación"),
 }
-_INTENT_CSS_CLASS: dict[str, str] = {
-    "conversacion":          "conversacion",
-    "pregunta_libre":        "pregunta_libre",
-    "recomendacion_geo":     "recomendacion",
-    "planificar_itinerario": "itinerario",
+
+# Nodo del grafo en ejecución → (paso, matiz). Se muestra mientras se espera.
+_PASOS_NODO: dict[str, tuple[str, str]] = {
+    "router":    ("Interpretando tu mensaje",        "decidiendo qué agente responde"),
+    "knowledge": ("Consultando la base de conocimiento", "buscando entre los textos sobre Jaén"),
+    "geo":       ("Buscando lugares cercanos",       "ordenando por distancia real"),
+    "itinerary": ("Diseñando el itinerario",         "encajando visitas, comidas y horarios"),
+    "validator": ("Revisando el plan",               "comprobando horarios y duraciones"),
 }
-def render_welcome() -> None:
-    """
-    Muestra la pantalla de bienvenida.
-    Incluye título, descripción, chips de funcionalidades y botón de inicio.
-    """
-    st.markdown("""
-    <div class="welcome-container">
-        <div class="welcome-badge">✦ Asistente Turístico · TFG</div>
-        <h1 class="welcome-title">
-            Descubre<br><span>Jaén</span>
-        </h1>
-        <p class="welcome-subtitle">
-            Tu guía turístico inteligente. Pregúntame sobre monumentos,
-            gastronomía, historia o pídeme un plan de viaje a medida.
-        </p>
-        <div class="welcome-features">
-            <div class="feature-chip">📚 Base de conocimiento local</div>
-            <div class="feature-chip">📍 Recomendaciones por ubicación</div>
-            <div class="feature-chip">📋 Itinerarios personalizados</div>
-            <div class="feature-chip">💬 Conversación natural</div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-    # Botón centrado
-    col_l, col_c, col_r = st.columns([2, 1, 2])
-    with col_c:
-        if st.button("Comenzar →", key="btn_start", use_container_width=True):
-            st.session_state.bienvenida_vista = True
-            st.rerun()
-def _badge_intencion(intencion: str) -> str:
-    """Devuelve el HTML del badge de intención detectada."""
-    icono, label = _INTENT_CONFIG.get(intencion, ("🤖", intencion))
-    css_class = _INTENT_CSS_CLASS.get(intencion, "conversacion")
-    return (
-        f'<span class="intent-badge {css_class}">'
-        f'{icono} {label}'
-        f'</span>'
-    )
-def render_messages(messages_display: list[dict]) -> None:
-    """
-    Renderiza todas las burbujas de conversación.
-    Parámetros
-    ----------
-    messages_display : list[dict]
-        Lista de diccionarios con las claves:
-          - role: "user" | "assistant"
-          - content: str (texto del mensaje)
-          - intencion: str (opcional, solo en mensajes del asistente)
-          - timestamp: str (hora HH:MM)
-    """
-    for msg in messages_display:
-        role = msg["role"]
-        content = msg.get("content", "")
-        intencion = msg.get("intencion", "")
-        timestamp = msg.get("timestamp", "")
-        if role == "user":
-            st.markdown(f"""
-            <div class="message-row user">
-                <div>
-                    <div class="bubble user">{content}</div>
-                    <div class="msg-time" style="text-align:right">{timestamp}</div>
-                </div>
-                <div class="avatar user">👤</div>
-            </div>
-            """, unsafe_allow_html=True)
-        else:
-            badge_html = _badge_intencion(intencion) if intencion else ""
-            st.markdown(f"""
-            <div class="message-row bot">
-                <div class="avatar bot">🏛️</div>
-                <div>
-                    <div class="bubble bot">{content}</div>
-                    {badge_html}
-                    <div class="msg-time">{timestamp}</div>
-                </div>
-            </div>
-            """, unsafe_allow_html=True)
-def render_thinking() -> None:
-    """Muestra el indicador animado de 'Pensando...' mientras el grafo procesa."""
-    st.markdown("""
-    <div class="message-row bot">
-        <div class="avatar bot">🏛️</div>
-        <div class="thinking-indicator">
-            <div class="dot-pulse">
-                <span></span><span></span><span></span>
-            </div>
-            Pensando&hellip;
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-def get_timestamp() -> str:
+
+_PASO_INICIAL = ("Pensando", "preparando la consulta")
+
+# Preguntas de arranque. Cubren a propósito las cuatro rutas del grafo.
+SUGERENCIAS: list[str] = [
+    "¿Qué historia tiene la Catedral de Jaén?",
+    "Recomiéndame un sitio para cenar cerca del centro",
+    "Organízame un fin de semana en Jaén",
+    "¿Qué son los Baños Árabes?",
+]
+
+
+# ---------------------------------------------------------------------------
+# Utilidades
+# ---------------------------------------------------------------------------
+
+def marca_temporal() -> str:
     """Devuelve la hora actual en formato HH:MM."""
     return datetime.now().strftime("%H:%M")
+
+
+def _esc(texto: str) -> str:
+    """Escapa el texto que se inserta en bloques HTML propios."""
+    return html.escape(str(texto), quote=False)
+
+
+def _resumir(texto: str, limite: int = 260) -> str:
+    """Recorta un fragmento largo por el último espacio antes del límite."""
+    texto = " ".join(str(texto).split())
+    if len(texto) <= limite:
+        return texto
+    corte = texto[:limite].rsplit(" ", 1)[0]
+    return f"{corte}…"
+
+
+# ---------------------------------------------------------------------------
+# Cabecera y estado vacío
+# ---------------------------------------------------------------------------
+
+def render_topbar(n_documentos: int | None = None) -> None:
+    """
+    Dibuja la cabecera fija de la aplicación.
+
+    Parámetros
+    ----------
+    n_documentos : int | None
+        Número de documentos indexados en ChromaDB. Si se indica, se muestra
+        como sello de procedencia de las respuestas.
+    """
+    sello = (
+        f"{n_documentos} documentos sobre la ciudad"
+        if n_documentos
+        else "Guía conversacional"
+    )
+    st.markdown(
+        f"""
+        <div class="jn-topbar">
+          <div class="jn-wordmark">
+            <span class="jn-rule"><i></i><i></i><i></i></span>Guía de <em>Jaén</em>
+          </div>
+          <div class="jn-topbar-sub">{_esc(sello)}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_estado_vacio() -> str | None:
+    """
+    Pantalla inicial: presentación breve y preguntas de ejemplo.
+
+    Sustituye a la antigua pantalla de bienvenida con botón "Comenzar":
+    aquella obligaba a un clic que no aportaba nada. Aquí el propio estado
+    vacío del chat hace de portada y las sugerencias arrancan la conversación.
+
+    Retorna
+    -------
+    str | None
+        Texto de la sugerencia pulsada, o None si no se ha pulsado ninguna.
+    """
+    st.markdown(
+        """
+        <div class="jn-empty">
+          <div class="jn-empty-kicker">Asistente turístico</div>
+          <h1>Jaén, contada<br>por quien la <em>conoce</em>.</h1>
+          <p>
+            Pregúntame por la historia de un monumento, pídeme dónde comer cerca
+            de donde estés o deja que te organice el viaje día a día. Respondo
+            con una base documental de la ciudad, no de memoria.
+          </p>
+          <div class="jn-empty-label">Para empezar</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    # Las sugerencias se envuelven en un contenedor con el mismo ancho y
+    # centrado que el bloque de texto, para que compartan el eje izquierdo.
+    elegida: str | None = None
+
+    with st.container(key="jn-sug-wrap"):
+        izquierda, derecha = st.columns(2, gap="small")
+        for i, sugerencia in enumerate(SUGERENCIAS):
+            columna = izquierda if i % 2 == 0 else derecha
+            with columna:
+                if st.button(sugerencia, key=f"jn-sug-{i}", use_container_width=True):
+                    elegida = sugerencia
+
+    return elegida
+
+
+# ---------------------------------------------------------------------------
+# Mensajes
+# ---------------------------------------------------------------------------
+
+def render_mensaje_usuario(texto: str, indice: int | str) -> None:
+    """Dibuja un mensaje del usuario alineado a la derecha."""
+    with st.container(key=f"jn-user-{indice}"):
+        st.markdown(
+            f'<div class="jn-said">{_esc(texto)}</div>',
+            unsafe_allow_html=True,
+        )
+
+
+def _render_fuentes(fuentes: list[str], indice: int | str) -> None:
+    """
+    Muestra los fragmentos recuperados que han fundamentado la respuesta.
+
+    Es el gesto de transparencia del sistema: permite comprobar de un vistazo
+    que lo que dice el asistente sale de la base documental y no del modelo.
+    """
+    if not fuentes:
+        return
+
+    total = len(fuentes)
+    etiqueta = (
+        "Ver el fragmento consultado"
+        if total == 1
+        else f"Ver los {total} fragmentos consultados"
+    )
+
+    with st.expander(etiqueta, expanded=False):
+        bloques = [
+            f'<div class="jn-source"><span class="jn-source-n">{i}</span>'
+            f"{_esc(_resumir(fragmento))}</div>"
+            for i, fragmento in enumerate(fuentes, start=1)
+        ]
+        st.markdown("".join(bloques), unsafe_allow_html=True)
+
+
+def render_mensaje_asistente(mensaje: dict, indice: int | str) -> None:
+    """
+    Dibuja una respuesta del asistente: texto, metadatos y fuentes.
+
+    Parámetros
+    ----------
+    mensaje : dict
+        Claves usadas: 'content', 'intencion', 'timestamp', 'latencia', 'fuentes'.
+    indice : int | str
+        Identificador para la clave del contenedor (ancla del CSS).
+    """
+    with st.container(key=f"jn-bot-{indice}"):
+        st.markdown(mensaje.get("content", ""))
+
+        # -- Pie de metadatos ------------------------------------------------
+        piezas: list[str] = []
+
+        intencion = mensaje.get("intencion", "")
+        if intencion in _INTENCION:
+            clase, etiqueta = _INTENCION[intencion]
+            piezas.append(f'<span class="jn-chip {clase}">{etiqueta}</span>')
+
+        fuentes = mensaje.get("fuentes") or []
+        if fuentes:
+            piezas.append(
+                f"{len(fuentes)} fragmento{'s' if len(fuentes) != 1 else ''}"
+            )
+
+        latencia = mensaje.get("latencia")
+        if latencia:
+            piezas.append(f"{latencia:.1f} s")
+
+        marca = mensaje.get("timestamp", "")
+        if marca:
+            piezas.append(marca)
+
+        if piezas:
+            separador = '<span class="jn-meta-dot">·</span>'
+            st.markdown(
+                f'<div class="jn-meta">{separador.join(piezas)}</div>',
+                unsafe_allow_html=True,
+            )
+
+        _render_fuentes(fuentes, indice)
+
+
+def render_historial(mensajes: list[dict]) -> None:
+    """Recorre el historial de la sesión y dibuja cada mensaje."""
+    for i, mensaje in enumerate(mensajes):
+        if mensaje.get("role") == "user":
+            render_mensaje_usuario(mensaje.get("content", ""), i)
+        else:
+            render_mensaje_asistente(mensaje, i)
+
+
+# ---------------------------------------------------------------------------
+# Indicador de trabajo en curso
+# ---------------------------------------------------------------------------
+
+def html_trabajando(nodo: str | None = None) -> str:
+    """
+    Devuelve el HTML del indicador de progreso para un nodo del grafo.
+
+    Se actualiza conforme LangGraph va emitiendo los nodos que ejecuta, de modo
+    que la espera cuenta lo que está pasando por dentro en vez de mostrar un
+    "cargando" opaco.
+
+    Parámetros
+    ----------
+    nodo : str | None
+        Nombre del nodo en ejecución ('router', 'geo', ...). None para el
+        estado inicial, antes de que el grafo emita nada.
+    """
+    paso, matiz = _PASOS_NODO.get(nodo or "", _PASO_INICIAL)
+    return (
+        '<div class="jn-working">'
+        '<span class="jn-pulse"><i></i><i></i><i></i></span>'
+        '<span class="jn-working-label">'
+        f'<span class="jn-working-step">{_esc(paso)}</span>'
+        f'<span class="jn-working-hint">{_esc(matiz)}</span>'
+        "</span></div>"
+    )

@@ -1,10 +1,16 @@
 [theme]
-base              = "dark"
-backgroundColor   = "#1a1a2e"
-secondaryBackgroundColor = "#16213e"
-textColor         = "#f0e6d3"
-primaryColor      = "#d4a853"
-font              = "sans serif"
+# Paleta "Piedra y Olivar" — debe ir en sintonía con styles/main.css.
+# Estos valores los usan los widgets nativos de Streamlit (menús, tooltips,
+# selecciones); el resto de la interfaz se estiliza desde la hoja de estilos.
+base                     = "light"
+primaryColor             = "#4c5d33"
+backgroundColor          = "#fbf8f3"
+secondaryBackgroundColor = "#f4efe6"
+textColor                = "#221f1a"
+font                     = "sans serif"
 
 [server]
 headless = true
+
+[browser]
+gatherUsageStats = false
