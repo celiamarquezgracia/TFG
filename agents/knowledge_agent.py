@@ -80,11 +80,6 @@ def agente_knowledge(state):
             lon_origen    = lon_ref,
             tipo_entidad  = _TIPO_ENTIDAD_DEFAULT,
             top_n         = _TOP_N_CHUNKS,
-            # Modo semántico: para preguntas culturales/históricas la
-            # cercanía al punto de referencia NO es un criterio de
-            # relevancia. Ordenar por distancia aquí (como se hacía antes)
-            # podía descartar el chunk correcto en favor de uno simplemente
-            # más cercano al centro histórico por defecto.
             modo          = "semantico",
         )
         logger.info("[KnowledgeAgent] Chunks recuperados: %d", len(chunks))
@@ -97,10 +92,7 @@ def agente_knowledge(state):
         logger.error("[KnowledgeAgent] Error en la recuperación de ChromaDB: %s", exc)
         chunks = []
 
-    # -- Fallback honesto: si nada supera el umbral de relevancia, no ------
-    # -- llamamos al LLM generador con un contexto vacío/irrelevante.     --
-    # -- Es preferible admitir que no tenemos el dato a dejar que el      --
-    # -- modelo "rellene" el hueco con conocimiento propio (alucinación). --
+
     if not chunks:
         logger.warning(
             "[KnowledgeAgent] Ningún chunk superó el umbral de relevancia. "
@@ -135,7 +127,6 @@ def agente_knowledge(state):
         content=_SYSTEM_PROMPT_RAG.format(contexto=contexto_texto)
     )
 
-    # Solo los últimos 6 mensajes para no saturar el contexto
     mensajes_recientes = list(state["messages"])[-6:]
     mensajes_para_llm = [system_message] + mensajes_recientes
 
