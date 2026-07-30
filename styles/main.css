@@ -681,6 +681,21 @@
   border-color: var(--jn-olive) !important;
   box-shadow: 0 0 0 3px rgba(76, 93, 51, .10) !important;
 }
+/* Al enfocar se solapaban tres cercos: el del contenedor (este), el borde
+   que BaseWeb pinta en su envoltorio interno con el primaryColor, y el
+   outline de la regla global :focus-visible sobre el textarea. Se anulan los
+   dos últimos; el foco sigue siendo bien visible por el borde y el halo del
+   contenedor, así que no se pierde accesibilidad. */
+[data-testid="stChatInput"] > div {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+[data-testid="stChatInput"] textarea:focus,
+[data-testid="stChatInput"] textarea:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
 [data-testid="stChatInput"] textarea {
   color: var(--jn-ink) !important;
   font-family: var(--jn-sans) !important;
