@@ -39,10 +39,8 @@ Dependencias:
 import json
 import logging
 import os
-import sqlite3
 from typing import Literal
 
-import chromadb
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
@@ -51,10 +49,8 @@ from pydantic import BaseModel, Field
 from agents.state import AgentState
 from services.geo_utils import calcular_distancia_haversine
 from services.motor_busqueda_geo import (
-    CHROMA_DIR,
-    COLLECTION_NAME,
     buscar_por_cercania,
-    _asegurar_columna_topic,
+    _get_coleccion,
 )
 
 load_dotenv()
@@ -271,10 +267,12 @@ def _construir_mapa_coordenadas() -> dict[str, tuple[float, float]]:
     dict[str, tuple[float, float]]
         Mapa de nombres a coordenadas. Vacío si la consulta falla.
     """
+    # Se reutiliza la colección singleton del motor de búsqueda en lugar de
+    # abrir un segundo PersistentClient: además de ser más rápido, evita
+    # duplicar el cliente de ChromaDB, algo desaconsejado en la 0.4.x porque
+    # el índice HNSW vive en memoria.
     try:
-        _asegurar_columna_topic(CHROMA_DIR)
-        client     = chromadb.PersistentClient(path=CHROMA_DIR)
-        coleccion  = client.get_collection(name=COLLECTION_NAME)
+        coleccion  = _get_coleccion()
         resultados = coleccion.get(include=["metadatas"])
 
         mapa: dict[str, tuple[float, float]] = {}
