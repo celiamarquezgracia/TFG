@@ -22,6 +22,13 @@ Diseño del estado:
                             motor de recuperación geo-semántica (ChromaDB),
                             que sirven de base de conocimiento local para
                             que los agentes generen respuestas fundamentadas.
+  - 'candidatos_itinerario': las mismas entidades recuperadas por el
+                            planificador pero en forma estructurada
+                            ({nombre, tipo, texto}). El validador las usa para
+                            COMPLETAR los días que el LLM deja a medias: el
+                            modelo solo aprovecha 2 de los 15 lugares que se
+                            le ofrecen, así que sin esto un plan de 3 días
+                            acababa con días de una sola visita.
 
 """
 
@@ -39,6 +46,7 @@ class AgentState(TypedDict):
     ubicacion_actual: dict
     itinerario_actual: dict
     contexto_recuperado: list[str]
+    candidatos_itinerario: list[dict]
 
 
 def estado_inicial():
@@ -55,4 +63,5 @@ def estado_inicial():
             "dias":    {},
         },
         "contexto_recuperado":  [],
+        "candidatos_itinerario": [],
     }

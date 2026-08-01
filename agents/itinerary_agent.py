@@ -9,21 +9,30 @@ estructurado con actividades organizadas por días y horarios.
 
 Características principales:
 ------------------------------
-  - SALIDA ESTRUCTURADA   : usa 'with_structured_output' con esquemas
-    Pydantic para garantizar que el LLM genere SIEMPRE un JSON válido y
-    compatible con el formateador visual de itinerarios.
-
   - PLANIFICACIÓN RAG     : recupera información de ChromaDB sobre lugares,
     restaurantes y hoteles de Jaén para que el plan se base en datos reales
     y no en conocimiento genérico del modelo.
+
+  - CONTEXTO PROPORCIONAL : el número de entidades ofrecidas al LLM escala con
+    los días que pide el turista. Un contexto fijo y pequeño era la causa de
+    que el modelo repitiera sitios o se los inventara: con 4 lugares no se
+    puede construir un plan de 3 días sin alucinar.
 
   - MODO INCREMENTAL      : si ya existe un itinerario en el estado, el
     agente actúa en modo edición (añade, modifica o elimina actividades
     según los comentarios del turista) en lugar de empezar desde cero.
 
-  - DISTANCIAS CALCULADAS : tras la generación del plan, un paso de
-    post-procesado calcula las distancias reales (Haversine) entre paradas
-    consecutivas usando las coordenadas de los metadatos de ChromaDB.
+  - SALIDA JSON           : se pide el plan como JSON en texto plano y se
+    valida con Pydantic. 'with_structured_output' queda solo como repliegue
+    porque Apertus-8B agota los max_tokens con este esquema (ver §7 del nodo).
+
+Lo que este nodo NO hace:
+-------------------------
+Las restricciones de composición (número de comidas, franjas horarias, hotel
+al final, paradas repetidas) y el cálculo de distancias entre paradas los
+impone 'agents/validator_agent.py', que se ejecuta justo después. El modelo
+las ignora de forma sistemática, así que se resuelven con reglas exactas
+sobre la salida ya generada.
 
 Dependencias:
 -------------
@@ -33,12 +42,12 @@ Dependencias:
   - chromadb          == 0.4.14  (versión fijada del proyecto)
   - python-dotenv     >= 0.21.0
   - services.motor_busqueda_geo (módulo propio)
-  - services.geo_utils          (módulo propio)
 """
 
 import json
 import logging
 import os
+import re
 from typing import Literal
 
 from dotenv import load_dotenv
@@ -47,11 +56,7 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from agents.state import AgentState
-from services.geo_utils import calcular_distancia_haversine
-from services.motor_busqueda_geo import (
-    buscar_por_cercania,
-    _get_coleccion,
-)
+from services.motor_busqueda_geo import buscar_por_cercania
 
 load_dotenv()
 
@@ -63,11 +68,43 @@ logger = logging.getLogger(__name__)
 
 _MODEL_CHAT: str = "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025"
 
-# Chunks a recuperar por tipo de entidad para construir el contexto del plan.
-# Valores reducidos para minimizar la carga del LLM y mejorar la latencia.
-_TOP_N_LUGARES:      int = 4
-_TOP_N_RESTAURANTES: int = 6
-_TOP_N_HOTELES:      int = 3
+# Entidades a ofrecer al LLM POR DÍA de itinerario. El planificador necesita
+# suficiente variedad para no repetir sitios ni inventárselos: con 4 lugares en
+# el contexto era imposible construir un plan de 3 días (18 actividades) sin
+# alucinar. Los valores se multiplican por el número de días detectado.
+_LUGARES_POR_DIA:     int = 5
+_RESTAURANTES_POR_DIA: int = 3
+
+# Topes absolutos, para no saturar la ventana de contexto en planes muy largos.
+_MAX_LUGARES:      int = 18
+_MAX_RESTAURANTES: int = 10
+_MAX_HOTELES:      int = 4
+
+# Pool de chunks que se pide a ChromaDB antes de deduplicar por entidad.
+# Es el parámetro crítico: la base guarda varios chunks por entidad, así que un
+# pool pequeño colapsa a muy pocas entidades únicas y, sobre todo, a muy pocas
+# CON coordenadas (las que no las tienen reciben 999 km y el orden geográfico
+# las hunde). Medido sobre la colección actual (tipo 'lugar'):
+#     pool= 15 ->  12 entidades únicas,  2 con coordenadas
+#     pool= 60 ->  35 entidades únicas, 18 con coordenadas
+#     pool=150 ->  ~66 entidades únicas, ~40 con coordenadas
+_POOL_CANDIDATOS: int = 150
+
+# Entradas del tipo 'lugar' que NO son sitios visitables: productos turísticos
+# de Civitatis/GetYourGuide y páginas de logística. Compiten por los primeros
+# puestos porque su texto se parece mucho a una petición de itinerario, y
+# desplazaban a monumentos reales (10 de las 92 entidades de tipo 'lugar').
+_PATRONES_RUIDO_LUGAR: tuple[str, ...] = (
+    "free tour",
+    "tour privado",
+    "tour por",
+    "visita guiada",
+    "mapa:",
+    "cómo llegar",
+    "como llegar",
+    "excursión",
+    "excursion",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -173,6 +210,11 @@ REGLAS OBLIGATORIAS:
 10. VARIEDAD GASTRONÓMICA: No repitas el mismo restaurante más de una vez en todo el fin de semana. Si ya recomendaste un local para una comida, busca otro restaurante diferente en el contexto para la siguiente.
 11. AGRUPACIÓN CONSECUTIVA: Para evitar que el turista pierda el día yendo de un lado a otro, intenta agrupar las actividades que compartan la misma localización o cercanía en bloques consecutivos (por ejemplo, todo lo que sea en el entorno del Castillo junto, y todo lo del centro histórico junto) antes de cambiar radicalmente de zona.
 12. PLANIFICACIÓN COMPLETA: Utiliza los nuevos lugares y restaurantes del contexto para diseñar un itinerario completo. Asegúrate de incluir un almuerzo (14:00h-15:30h) y una cena (21:00h-22:30h) para los días completos, y al menos 2 actividades o monumentos por día distribuidos entre la mañana y la tarde de forma equilibrada. Mantén las descripciones concisas (máximo 15-20 palabras por actividad).
+13. COMIDAS: EXACTAMENTE dos comidas por día, ni una más: un almuerzo (14:00h-15:30h) y una cena (21:00h-22:30h). Está PROHIBIDO añadir una tercera actividad de tipo 'restaurante' en el mismo día. El desayuno no se incluye.
+14. PROPORCIÓN VISITAS/COMIDAS: cada día debe tener MÁS actividades de tipo 'lugar' que de tipo 'restaurante'. Un itinerario turístico es una sucesión de visitas con dos paradas para comer, no una ruta gastronómica. Como mínimo 3 lugares por día completo.
+15. HOTEL: el hotel NO es una actividad turística. Inclúyelo como MUCHO una vez por día, siempre como ÚLTIMA actividad del día y a partir de las 23:00h (después de la cena, nunca pisando su franja). Si el turista no ha pedido alojamiento, omítelo por completo.
+16. NO REPETIR: no repitas ninguna entidad (ni lugar, ni restaurante, ni hotel) a lo largo de TODO el itinerario. Tienes suficientes opciones distintas en el CONTEXTO: úsalas. Si te faltan opciones, deja el día más corto antes que repetir o inventar.
+17. NOMBRES DE LOS DÍAS: usa SIEMPRE nombres de día de la semana en español y con mayúscula inicial ("Lunes", "Martes", "Sábado", "Domingo"). NUNCA uses identificadores como "dia1", "day1" o "Día 1".
 
 CONTEXTO DE LUGARES DISPONIBLES EN JAÉN:
 {contexto}
@@ -193,52 +235,149 @@ def _extraer_ultimo_mensaje_usuario(messages: list) -> str:
     return "Quiero un itinerario por Jaén"
 
 
+_NUMEROS_ESCRITOS: dict[str, int] = {
+    "un": 1, "una": 1, "uno": 1,
+    "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
+}
+
+
+def _detectar_num_dias(mensaje: str) -> int:
+    """
+    Estima cuántos días pide el turista, para dimensionar el contexto.
+
+    Un plan de 3 días necesita muchas más entidades que uno de 1 día; si el
+    contexto no crece con la petición, el LLM repite sitios o los inventa.
+
+    Parámetros
+    ----------
+    mensaje : str  Texto de la petición del turista.
+
+    Retorna
+    -------
+    int  Número de días estimado, acotado al rango 1-5. Por defecto 1.
+    """
+    texto = mensaje.lower()
+
+    # "fin de semana" / "finde" son 2 días aunque no aparezca ningún número.
+    if "fin de semana" in texto or "finde" in texto:
+        return 2
+
+    # Cifras: "3 días", "2 dias".
+    coincidencia = re.search(r"(\d+)\s*d[íi]as?", texto)
+    if coincidencia:
+        return max(1, min(5, int(coincidencia.group(1))))
+
+    # Números escritos: "dos días", "tres jornadas".
+    for palabra, valor in _NUMEROS_ESCRITOS.items():
+        if re.search(rf"\b{palabra}\s+(d[íi]as?|jornadas?)\b", texto):
+            return max(1, min(5, valor))
+
+    return 1
+
+
+def _es_ruido_lugar(nombre: str) -> bool:
+    """
+    Indica si una entidad de tipo 'lugar' no es un sitio visitable.
+
+    Filtra productos turísticos (free tours, visitas guiadas contratadas) y
+    páginas de logística que están indexadas como 'lugar' pero no pueden ser
+    una parada de un itinerario.
+
+    Parámetros
+    ----------
+    nombre : str  Nombre de la entidad tal y como viene en los metadatos.
+
+    Retorna
+    -------
+    bool  True si debe descartarse.
+    """
+    nombre_limpio = nombre.lower()
+    return any(patron in nombre_limpio for patron in _PATRONES_RUIDO_LUGAR)
+
+
 def _construir_contexto_completo(
     query: str,
     lat: float,
     lon: float,
-) -> tuple[str, list[str]]:
+    num_dias: int = 1,
+) -> tuple[str, list[str], list[dict]]:
     """
     Recupera chunks de los tres tipos de entidad (lugar, restaurante, hotel)
     y los combina en un único bloque de contexto para el prompt del LLM.
 
     Parámetros
     ----------
-    query : str   Texto de la petición del turista.
-    lat   : float Latitud del punto de referencia.
-    lon   : float Longitud del punto de referencia.
+    query    : str   Texto de la petición del turista.
+    lat      : float Latitud del punto de referencia.
+    lon      : float Longitud del punto de referencia.
+    num_dias : int   Días del plan; escala cuántas entidades se ofrecen.
 
     Retorna
     -------
-    tuple[str, list[str]]
-        - Texto del contexto formateado.
+    tuple[str, list[str], list[dict]]
+        - Texto del contexto formateado para el prompt.
         - Lista plana con los textos de todos los chunks (para el estado).
+        - Candidatos estructurados {nombre, tipo, texto}, que el validador usa
+          para completar los días que el LLM deje a medias.
     """
-    todos_chunks: list[dict] = []
+    # El contexto crece con la duración del plan: si no, un itinerario de
+    # 3 días se queda sin sitios y el LLM acaba repitiendo o inventando.
+    cupos = {
+        "lugar":       min(_MAX_LUGARES,      _LUGARES_POR_DIA     * num_dias),
+        "restaurante": min(_MAX_RESTAURANTES, _RESTAURANTES_POR_DIA * num_dias),
+        "hotel":       min(_MAX_HOTELES,      2),
+    }
 
-    for tipo, top_n in [
-        ("lugar",       _TOP_N_LUGARES),
-        ("restaurante", _TOP_N_RESTAURANTES),
-        ("hotel",       _TOP_N_HOTELES),
-    ]:
+    todos_chunks: list[dict] = []
+    recuento: dict[str, int] = {}
+
+    for tipo, top_n in cupos.items():
         try:
             chunks = buscar_por_cercania(
                 query_texto      = query,
                 lat_origen       = lat,
                 lon_origen       = lon,
                 tipo_entidad     = tipo,
-                top_n            = top_n,
+                # Se pide de más para poder descartar ruido sin quedarse corto.
+                top_n            = top_n * 2 if tipo == "lugar" else top_n,
                 umbral_similitud = 0.0,   # sin umbral: queremos los más cercanos del tipo
+                top_k_candidatos = _POOL_CANDIDATOS,
             )
+
+            if tipo == "lugar":
+                antes = len(chunks)
+                chunks = [c for c in chunks if not _es_ruido_lugar(c["nombre"])]
+                if antes != len(chunks):
+                    logger.info(
+                        "[ItineraryAgent] Descartadas %d entradas no visitables "
+                        "(tours, visitas guiadas, logística).", antes - len(chunks)
+                    )
+                chunks = chunks[:top_n]
+
+            # 'buscar_por_cercania' no devuelve el tipo: se anota aquí porque
+            # el validador lo necesita para saber qué puede usar de relleno.
+            for chunk in chunks:
+                chunk["tipo"] = tipo
+
+            recuento[tipo] = len(chunks)
             todos_chunks.extend(chunks)
         except Exception as exc:
+            recuento[tipo] = 0
             logger.warning("[ItineraryAgent] Error recuperando '%s': %s", tipo, exc)
 
-    if not todos_chunks:
-        return "No se ha encontrado información en la base de datos.", []
+    logger.info(
+        "[ItineraryAgent] Contexto para %d día(s): %s (%d entidades en total).",
+        num_dias,
+        ", ".join(f"{tipo}={n}" for tipo, n in recuento.items()),
+        len(todos_chunks),
+    )
 
-    bloques: list[str] = []
-    textos:  list[str] = []
+    if not todos_chunks:
+        return "No se ha encontrado información en la base de datos.", [], []
+
+    bloques:    list[str]  = []
+    textos:     list[str]  = []
+    candidatos: list[dict] = []
 
     for chunk in todos_chunks:
         distancia_km = chunk["distancia_km"]
@@ -251,93 +390,13 @@ def _construir_contexto_completo(
             f"• [{chunk['nombre']} | {dist_str}]\n  {chunk['texto']}"
         )
         textos.append(chunk["texto"])
+        candidatos.append({
+            "nombre": chunk["nombre"],
+            "tipo":   chunk["tipo"],
+            "texto":  chunk["texto"],
+        })
 
-    return "\n\n".join(bloques), textos
-
-
-def _construir_mapa_coordenadas() -> dict[str, tuple[float, float]]:
-    """
-    Consulta ChromaDB y devuelve un diccionario {nombre_entidad → (lat, lon)}.
-
-    Se usa para el cálculo post-generación de distancias entre paradas.
-    Las claves se normalizan a minúsculas para facilitar la búsqueda.
-
-    Retorna
-    -------
-    dict[str, tuple[float, float]]
-        Mapa de nombres a coordenadas. Vacío si la consulta falla.
-    """
-    # Se reutiliza la colección singleton del motor de búsqueda en lugar de
-    # abrir un segundo PersistentClient: además de ser más rápido, evita
-    # duplicar el cliente de ChromaDB, algo desaconsejado en la 0.4.x porque
-    # el índice HNSW vive en memoria.
-    try:
-        coleccion  = _get_coleccion()
-        resultados = coleccion.get(include=["metadatas"])
-
-        mapa: dict[str, tuple[float, float]] = {}
-        for meta in resultados.get("metadatas", []):
-            nombre = meta.get("nombre_entidad", "")
-            lat    = meta.get("latitud")
-            lon    = meta.get("longitud")
-            if nombre and lat is not None and lon is not None:
-                mapa[nombre.lower()] = (float(lat), float(lon))
-        return mapa
-
-    except Exception as exc:
-        logger.warning("[ItineraryAgent] No se pudo construir mapa de coords: %s", exc)
-        return {}
-
-
-def _calcular_distancias_inter_paradas(
-    itinerario: ItinerarioEstructurado,
-    mapa_coords: dict[str, tuple[float, float]],
-) -> ItinerarioEstructurado:
-    """
-    Enriquece el itinerario calculando las distancias reales entre paradas
-    consecutivas mediante la fórmula de Haversine.
-
-    Si no se encuentran coordenadas para un lugar en el mapa, la distancia
-    queda a 0.0 y se marca sin advertencia (no bloquea el flujo).
-
-    Parámetros
-    ----------
-    itinerario  : ItinerarioEstructurado  Plan generado por el LLM.
-    mapa_coords : dict                    Lookup de coordenadas de ChromaDB.
-
-    Retorna
-    -------
-    ItinerarioEstructurado  El mismo itinerario con 'distancia_desde_anterior_km'
-                            calculado para cada actividad.
-    """
-    for nombre_dia, actividades in itinerario.dias.items():
-        coords_anterior: tuple[float, float] | None = None
-
-        for actividad in actividades:
-            # Buscar coordenadas normalizando el nombre
-            nombre_key = actividad.nombre.lower()
-            coords = mapa_coords.get(nombre_key)
-
-            # Fallback: buscar por coincidencia parcial si no hay exacta
-            if coords is None:
-                for clave, valor in mapa_coords.items():
-                    if nombre_key in clave or clave in nombre_key:
-                        coords = valor
-                        break
-
-            if coords_anterior is None or coords is None:
-                actividad.distancia_desde_anterior_km = 0.0
-            else:
-                distancia = calcular_distancia_haversine(
-                    coords_anterior[0], coords_anterior[1],
-                    coords[0],         coords[1],
-                )
-                actividad.distancia_desde_anterior_km = round(distancia, 3)
-
-            if coords is not None:
-                coords_anterior = coords
-
-    return itinerario
+    return "\n\n".join(bloques), textos, candidatos
 
 
 def _itinerario_a_dict(itinerario: ItinerarioEstructurado) -> dict:
@@ -419,20 +478,19 @@ def agente_itinerario(state: AgentState) -> dict:
         logger.info("[ItineraryAgent] Modo CREACIÓN — generando itinerario nuevo.")
 
     # -- 3. Recuperación de contexto desde ChromaDB (lugares + rest. + hotel) -
-    logger.info("[ItineraryAgent] Recuperando contexto multi-tipo de ChromaDB...")
-    contexto_texto, textos_chunks = _construir_contexto_completo(
-        query = mensaje_usuario,
-        lat   = lat_ref,
-        lon   = lon_ref,
-    )
-
-    # -- 4. Construir el mapa de coordenadas para distancias post-generación -
-    mapa_coords = _construir_mapa_coordenadas()
+    num_dias = _detectar_num_dias(mensaje_usuario)
     logger.info(
-        "[ItineraryAgent] Mapa de coordenadas cargado: %d entidades.", len(mapa_coords)
+        "[ItineraryAgent] Recuperando contexto multi-tipo de ChromaDB "
+        "(%d día(s) detectado(s))...", num_dias
+    )
+    contexto_texto, textos_chunks, candidatos = _construir_contexto_completo(
+        query    = mensaje_usuario,
+        lat      = lat_ref,
+        lon      = lon_ref,
+        num_dias = num_dias,
     )
 
-    # -- 5. Instanciar el LLM con salida estructurada -----------------------
+    # -- 4. Instanciar el LLM con salida estructurada -----------------------
     # Temperature=0.1 maximiza la adherencia al esquema Pydantic y al contexto,
     # reduciendo al mínimo la probabilidad de alucinaciones o nombres inventados.
     llm = ChatOpenAI(
@@ -440,8 +498,10 @@ def agente_itinerario(state: AgentState) -> dict:
         base_url   = os.getenv("URL_ALEMANIA"),
         api_key    = os.getenv("TOKEN"),
         temperature= 0.1,
-        max_tokens = 3500,
-        timeout    = 120,
+        # Un plan de 3-5 días con más paradas ocupa bastante más JSON que antes;
+        # con 3500 se truncaba la respuesta y fallaba el json.loads.
+        max_tokens = 6000,
+        timeout    = 180,
     )
 
     # -- 6. Construir el prompt con todos los ingredientes ------------------
@@ -460,61 +520,68 @@ def agente_itinerario(state: AgentState) -> dict:
     mensajes_para_llm = [system_message] + mensajes_recientes
 
     # -- 7. Invocar el planificador con doble estrategia --------------------
-    # Intento 1: with_structured_output (Pydantic) — más fiable si el LLM
-    # lo soporta correctamente.
-    # Intento 2 (fallback): petición de JSON en texto plano + parseo manual.
-    # Esto resuelve el error sistemático de Apertus-8B con esquemas complejos.
+    # Intento 1: petición de JSON en texto plano + validación Pydantic manual.
+    # Intento 2 (repliegue): with_structured_output.
+    #
+    # El orden está invertido a propósito. Apertus-8B falla de forma SISTEMÁTICA
+    # con 'with_structured_output' sobre este esquema: agota los max_tokens
+    # generando la gramática restringida y devuelve
+    # "Could not parse response content as the length limit was reached".
+    # Cuando iba primero, cada itinerario costaba dos llamadas al LLM (una de
+    # ellas siempre desperdiciada) y duplicaba la latencia. El parseo manual,
+    # en cambio, acierta de forma consistente. Se conserva el structured output
+    # como red de seguridad por si se cambia a un modelo que sí lo soporte.
     itinerario_generado: ItinerarioEstructurado | None = None
 
-    # --- Intento 1: structured output ---
+    # --- Intento 1: JSON en texto plano + validación Pydantic manual ---
+    prompt_json = SystemMessage(
+        content=(
+            _SYSTEM_PROMPT_PLANIFICADOR.format(
+                modo_operacion   = modo_operacion,
+                contexto         = contexto_texto,
+                itinerario_actual= (
+                    str(itinerario_previo) if hay_itinerario_previo else "(vacío)"
+                ),
+            )
+            + "\n\nRESPONDE ÚNICAMENTE con un bloque JSON válido, "
+            "sin texto adicional antes ni después. "
+            "El JSON debe tener la estructura:\n"
+            '{"destino": "Jaén", "dias": {"NombreDia": [{"hora": "HH:MM - HH:MM", '
+            '"tipo": "lugar|restaurante|hotel", "nombre": "...", '
+            '"descripcion": "...", "distancia_desde_anterior_km": 0.0, '
+            '"advertencia": false, "mensaje_horario": ""}]}}'
+        )
+    )
     try:
-        planificador = llm.with_structured_output(ItinerarioEstructurado)
-        itinerario_generado = planificador.invoke(mensajes_para_llm)
+        respuesta_raw = llm.invoke([prompt_json] + mensajes_recientes)
+        texto_json = respuesta_raw.content.strip()
+
+        # Extraer el bloque JSON aunque venga con texto alrededor
+        inicio = texto_json.find("{")
+        fin    = texto_json.rfind("}") + 1
+        if inicio != -1 and fin > inicio:
+            texto_json = texto_json[inicio:fin]
+
+        datos = json.loads(texto_json)
+        itinerario_generado = ItinerarioEstructurado.model_validate(datos)
         logger.info(
-            "[ItineraryAgent] Itinerario generado (intento 1): %d día(s).",
+            "[ItineraryAgent] Itinerario generado (intento 1 / parseo manual): %d día(s).",
             len(itinerario_generado.dias),
         )
     except Exception as exc_1:
         logger.warning(
-            "[ItineraryAgent] with_structured_output falló: %s. "
-            "Intentando parseo manual de JSON...", exc_1
+            "[ItineraryAgent] Parseo manual de JSON falló: %s. "
+            "Intentando con salida estructurada...", exc_1
         )
 
-    # --- Intento 2: JSON en texto plano + validación Pydantic manual ---
+    # --- Intento 2 (repliegue): salida estructurada con esquema Pydantic ---
     if itinerario_generado is None:
-        prompt_json = SystemMessage(
-            content=(
-                _SYSTEM_PROMPT_PLANIFICADOR.format(
-                    modo_operacion   = modo_operacion,
-                    contexto         = contexto_texto,
-                    itinerario_actual= (
-                        str(itinerario_previo) if hay_itinerario_previo else "(vacío)"
-                    ),
-                )
-                + "\n\nRESPONDE ÚNICAMENTE con un bloque JSON válido, "
-                "sin texto adicional antes ni después. "
-                "El JSON debe tener la estructura:\n"
-                '{"destino": "Jaén", "dias": {"NombreDia": [{"hora": "HH:MM - HH:MM", '
-                '"tipo": "lugar|restaurante|hotel", "nombre": "...", '
-                '"descripcion": "...", "distancia_desde_anterior_km": 0.0, '
-                '"advertencia": false, "mensaje_horario": ""}]}}'
-            )
-        )
         try:
-            respuesta_raw = llm.invoke([prompt_json] + mensajes_recientes)
-            texto_json = respuesta_raw.content.strip()
-
-            # Extraer el bloque JSON aunque venga con texto alrededor
-            inicio = texto_json.find("{")
-            fin    = texto_json.rfind("}") + 1
-            if inicio != -1 and fin > inicio:
-                texto_json = texto_json[inicio:fin]
-
-            datos = json.loads(texto_json)
-            itinerario_generado = ItinerarioEstructurado.model_validate(datos)
+            planificador = llm.with_structured_output(ItinerarioEstructurado)
+            itinerario_generado = planificador.invoke(mensajes_para_llm)
             logger.info(
-                "[ItineraryAgent] Itinerario generado (intento 2 / parseo manual): %d día(s).",
-                len(itinerario_generado.dias),
+                "[ItineraryAgent] Itinerario generado (intento 2 / structured output): "
+                "%d día(s).", len(itinerario_generado.dias),
             )
         except Exception as exc_2:
             logger.error(
@@ -528,20 +595,20 @@ def agente_itinerario(state: AgentState) -> dict:
                 )
             )
             return {
-                "itinerario_actual":   itinerario_previo,
-                "contexto_recuperado": textos_chunks,
-                "messages":            [mensaje_error],
+                "itinerario_actual":    itinerario_previo,
+                "contexto_recuperado":  textos_chunks,
+                "candidatos_itinerario": candidatos,
+                "messages":             [mensaje_error],
             }
 
-    # -- 8. Post-procesado: calcular distancias reales entre paradas --------
-    itinerario_con_distancias = _calcular_distancias_inter_paradas(
-        itinerario_generado, mapa_coords
-    )
+    # -- 7. Convertir el modelo Pydantic a dict estándar --------------------
+    # Las distancias entre paradas NO se calculan aquí: el nodo validador
+    # reordena y depura el plan a continuación, así que cualquier distancia
+    # calculada ahora dejaría de corresponder con la ruta final. Es el
+    # validador, último nodo del grafo, quien las rellena.
+    itinerario_dict = _itinerario_a_dict(itinerario_generado)
 
-    # -- 9. Convertir el modelo Pydantic a dict estándar --------------------
-    itinerario_dict = _itinerario_a_dict(itinerario_con_distancias)
-
-    # -- 10. Construir mensaje informativo para el turista ------------------
+    # -- 8. Construir mensaje informativo para el turista -------------------
     dias_generados = list(itinerario_dict["dias"].keys())
     num_actividades = sum(
         len(actvs) for actvs in itinerario_dict["dias"].values()
@@ -564,9 +631,10 @@ def agente_itinerario(state: AgentState) -> dict:
 
     logger.info("[ItineraryAgent] Completado. %s", contenido_aviso[:80])
 
-    # -- 11. Devolver únicamente los campos modificados del estado ----------
+    # -- 9. Devolver únicamente los campos modificados del estado -----------
     return {
-        "itinerario_actual":   itinerario_dict,
-        "contexto_recuperado": textos_chunks,
-        "messages":            [AIMessage(content=contenido_aviso)],
+        "itinerario_actual":     itinerario_dict,
+        "contexto_recuperado":   textos_chunks,
+        "candidatos_itinerario": candidatos,
+        "messages":              [AIMessage(content=contenido_aviso)],
     }
