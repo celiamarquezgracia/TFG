@@ -264,9 +264,21 @@ tiene_itinerario = bool(
 )
 
 # -- Portada: solo cuando no se ha hablado todavía ---------------------------
+# La portada se ancla en un st.empty() y se vacía de forma EXPLÍCITA en cuanto
+# hay conversación. Con un simple 'if' no bastaba: Streamlit no retira los
+# elementos que dejan de emitirse hasta que el script termina, y el script se
+# queda bloqueado decenas de segundos más abajo, dentro de 'jn-scroll',
+# esperando al grafo. Durante esa espera la portada seguía ocupando su altura
+# (atenuada) y empujaba la primera pregunta fuera de la pantalla, obligando a
+# desplazarse a mano para verla.
+portada = st.empty()
+
 sugerido: str | None = None
-if not hay_conversacion:
-    sugerido = render_estado_vacio()
+if hay_conversacion:
+    portada.empty()
+else:
+    with portada.container():
+        sugerido = render_estado_vacio()
 
 # -- Reparto del ancho: el plan de viaje solo ocupa sitio si existe ----------
 if hay_conversacion and tiene_itinerario:

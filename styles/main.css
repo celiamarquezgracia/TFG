@@ -126,10 +126,24 @@
    se aparta la cabecera propia justo lo necesario. */
 .stApp:has([data-testid="stExpandSidebarButton"]) .jn-topbar { padding-left: 46px; }
 
-/* Ancho y respiración del contenido principal */
+/* Ancho y respiración del contenido principal.
+
+   El relleno inferior es deliberadamente pequeño: el campo de entrada
+   ('stBottom') NO flota sobre la página, es 'position: sticky' y hermano de
+   este bloque dentro de la misma sección, así que ya ocupa su sitio en el
+   flujo. Reservarle además 6.5rem aquí añadía ~88 px de espacio muerto, la
+   sección (que mide 100dvh) desbordaba y se desplazaba: al enviar el primer
+   mensaje el scroll automático la llevaba al fondo y la cabecera desaparecía.
+   Streamlit usa su propio 'spacing.lg' cuando hay barra inferior; se replica. */
 [data-testid="stMainBlockContainer"], .block-container {
-  padding: 0 2.5rem 6.5rem !important;
+  padding: 0 2.5rem 1rem !important;
   max-width: 1320px !important;
+}
+
+/* La portada sí va en flujo y es más alta que la conversación: ahí conviene
+   el colchón inferior para que la última sugerencia no quede tapada. */
+[data-testid="stMainBlockContainer"]:has(.jn-empty) {
+  padding-bottom: 6.5rem !important;
 }
 
 ::selection { background: var(--jn-olive); color: #fff; }
@@ -279,6 +293,31 @@
 }
 /* Sin itinerario la columna es única: centramos la lectura */
 .jn-solo .st-key-jn-scroll { padding-right: 0 !important; }
+
+/* La cabecera no debe perderse de vista.
+   Con una conversación abierta, lo único que hay en el flujo del documento es
+   la cabecera y los paneles de altura fija ('jn-scroll' y 'jn-plan'), que ya
+   tienen su propio desplazamiento interno: la página no necesita scroll. Al
+   permitirlo, el autoscroll del contenedor de mensajes arrastraba también el
+   scroll del documento —'scrollIntoView' desplaza a TODOS los ancestros— y la
+   cabecera quedaba fuera de la pantalla nada más enviar el primer mensaje.
+
+   Se excluyen dos casos a propósito:
+     - La portada (.jn-empty) sí va en flujo y debe poder desplazarse en
+       ventanas de poca altura, o sus sugerencias quedarían inalcanzables.
+     - Por debajo de 900 px los paneles pasan a altura automática (ver el
+       bloque de pantallas pequeñas) y ahí el scroll de página es el correcto.
+
+   Se engancha por CLASE, no por data-testid: cuando la app tiene un
+   'st.chat_input', Streamlit envuelve la zona principal en su contenedor de
+   scroll-to-bottom, que conserva class="stMain" pero cambia el atributo a
+   data-testid="stAppScrollToBottomContainer". Un selector por data-testid no
+   acierta en ese caso, que es justamente el nuestro. */
+@media (min-width: 901px) {
+  .stMain:not(:has(.jn-empty)) {
+    overflow-y: hidden !important;
+  }
+}
 
 /* Mensaje del usuario: alineado a la derecha, compacto.
    El contenedor de Streamlit es un flex en COLUMNA, así que quien alinea en
