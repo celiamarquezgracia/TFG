@@ -23,7 +23,9 @@ HNSW permanece en memoria y todas las búsquedas son instantáneas.
 
 import logging
 import os
+import re
 import sqlite3
+import unicodedata
 
 import chromadb
 from dotenv import load_dotenv
@@ -52,6 +54,25 @@ DISTANCIA_SIN_COORDS = 999.0 # km asignados cuando el chunk no tiene lat/lon
 # Por debajo de este umbral el candidato se descarta antes de llegar al LLM.
 # En modo geográfico se suele pasar umbral=0.0 desde el agente llamador.
 UMBRAL_SIMILITUD_DEFAULT = 0.35
+
+# Verbos y coletillas con que las fuentes scrapeadas envuelven el nombre real de
+# una entidad ("Admirar la Basílica de San Ildefonso", "Visitar un Refugio
+# Antiaéreo, una de las cosas que hacer"). Sin limpiarlos, la misma entidad
+# entra varias veces en el contexto bajo nombres distintos y el LLM la repite.
+_VERBOS_ENVOLTORIO = (
+    "visitar", "admirar", "conocer", "pasear por", "pasear", "ver",
+    "descubrir", "recorrer", "explorar", "disfrutar de",
+    "almorzar en", "cenar en", "comer en", "alojarse en",
+)
+
+_CONECTORES = frozenset({
+    "de", "del", "la", "el", "los", "las", "un", "una", "y", "en", "al", "a",
+})
+
+_COLETILLAS_FINALES = (
+    r",?\s*(y|una|uno)\s+de\s+l[oa]s\s+(cosas|lugares|sitios)\s+que\s+(hacer|ver|visitar).*$",
+    r",?\s*(una|uno)\s+de\s+l[oa]s\s+.*$",
+)
 
 
 # ---------------------------------------------------------------------------
@@ -130,6 +151,144 @@ def get_embedding(texto: str) -> list[float]:
 # Construcción del filtro where
 # ---------------------------------------------------------------------------
 
+def normalizar_nombre_entidad(nombre: str) -> str:
+    """
+    Reduce el nombre de una entidad a una clave canónica para deduplicar.
+
+    Las fuentes scrapeadas nombran el mismo sitio de varias formas
+    ("Basílica de San Ildefonso", "Admirar la Basílica de San Ildefonso",
+    "Iglesia y plaza San Ildefonso"). Sin normalizar, cada variante ocupa un
+    hueco distinto del contexto y el planificador acaba repitiendo la parada.
+
+    Se eliminan acentos, verbos envoltorio, artículos iniciales, coletillas
+    finales de las guías y todo signo de puntuación.
+
+    Parámetros
+    ----------
+    nombre : str  Nombre tal cual viene en los metadatos de ChromaDB.
+
+    Retorna
+    -------
+    str  Clave canónica en minúsculas y sin acentos.
+    """
+    texto = nombre.lower().strip()
+
+    # Quitar acentos para que "basilica" y "basílica" colapsen.
+    texto = "".join(
+        c for c in unicodedata.normalize("NFD", texto)
+        if unicodedata.category(c) != "Mn"
+    )
+
+    # La catedral aparece con muchísimas variantes; se fuerza una sola clave.
+    # Coletillas finales del tipo ", una de las cosas que hacer".
+    for patron in _COLETILLAS_FINALES:
+        texto = re.sub(patron, "", texto)
+
+    # Verbo envoltorio inicial, con el artículo que le siga.
+    for verbo in _VERBOS_ENVOLTORIO:
+        if texto.startswith(verbo + " "):
+            texto = texto[len(verbo) + 1:]
+            break
+
+    # Artículos iniciales sobrantes ("la basilica" -> "basilica").
+    texto = re.sub(r"^(el|la|los|las|un|una|unos|unas)\s+", "", texto)
+
+    # La catedral aparece con muchísimas variantes ("Catedral de Jaén",
+    # "La Catedral de la Asunción de Jaén"...) y conviene una clave única.
+    # La comprobación es por PRINCIPIO de nombre, no por contenido: con un
+    # 'in' se llevaba por delante a cualquier entidad que mencionara la
+    # catedral, y el hotel "Apartamentos La Catedral De Jaen" acababa
+    # compartiendo clave con el monumento. Se confundían entre sí al
+    # deduplicar y al deducir el tipo de parada.
+    if texto.startswith("catedral"):
+        return "catedral de jaen"
+
+    # Puntuación fuera y espacios colapsados.
+    texto = re.sub(r"[^\w\s]", " ", texto)
+    texto = re.sub(r"\s+", " ", texto).strip()
+
+    # Palabras de enlace: "parque del seminario" y "parque seminario" son el
+    # mismo sitio. Se eliminan siempre, porque nunca distinguen dos entidades.
+    tokens = [t for t in texto.split() if t not in _CONECTORES]
+
+    # "Refugio antiaéreo de Jaén" y "Refugio antiaéreo" también lo son. El
+    # gentilicio solo se descarta si quedan al menos dos tokens con contenido,
+    # para no convertir "Hotel Jaén" en el genérico "hotel".
+    if "jaen" in tokens and len([t for t in tokens if t != "jaen"]) >= 2:
+        tokens = [t for t in tokens if t != "jaen"]
+
+    return " ".join(tokens)
+
+
+def construir_mapa_coordenadas() -> dict[str, tuple[float, float]]:
+    """
+    Devuelve un diccionario {nombre_entidad normalizado → (lat, lon)}.
+
+    Lo usan el planificador y el validador para calcular las distancias reales
+    entre paradas consecutivas. Vive aquí, y no en un agente, porque consulta
+    la colección de ChromaDB y ambos nodos del grafo lo necesitan.
+
+    Reutiliza la colección singleton en lugar de abrir un segundo
+    PersistentClient: en Chroma 0.4.x el índice HNSW vive en memoria y
+    duplicar el cliente es desaconsejable.
+
+    Retorna
+    -------
+    dict[str, tuple[float, float]]
+        Mapa de nombres canónicos a coordenadas. Vacío si la consulta falla.
+    """
+    try:
+        coleccion  = _get_coleccion()
+        resultados = coleccion.get(include=["metadatas"])
+
+        mapa: dict[str, tuple[float, float]] = {}
+        for meta in resultados.get("metadatas", []):
+            nombre = meta.get("nombre_entidad", "")
+            lat    = meta.get("latitud")
+            lon    = meta.get("longitud")
+            if nombre and lat is not None and lon is not None:
+                mapa[normalizar_nombre_entidad(nombre)] = (float(lat), float(lon))
+        return mapa
+
+    except Exception as exc:
+        logger.warning("[Motor] No se pudo construir el mapa de coordenadas: %s", exc)
+        return {}
+
+
+def buscar_coordenadas(
+    nombre: str,
+    mapa: dict[str, tuple[float, float]],
+) -> tuple[float, float] | None:
+    """
+    Localiza las coordenadas de una entidad en el mapa, tolerando variantes.
+
+    Primero prueba la clave canónica exacta y, si falla, acepta que un nombre
+    esté contenido en el otro ("basilica san ildefonso" dentro de
+    "iglesia plaza basilica san ildefonso").
+
+    Parámetros
+    ----------
+    nombre : str   Nombre de la entidad tal como aparece en el itinerario.
+    mapa   : dict  Mapa devuelto por 'construir_mapa_coordenadas'.
+
+    Retorna
+    -------
+    tuple[float, float] | None  Coordenadas, o None si no se encuentra.
+    """
+    clave = normalizar_nombre_entidad(nombre)
+    if not clave:
+        return None
+
+    if clave in mapa:
+        return mapa[clave]
+
+    for clave_mapa, coords in mapa.items():
+        if clave in clave_mapa or clave_mapa in clave:
+            return coords
+
+    return None
+
+
 def _construir_where(tipo_entidad: str, filtro_metadata: dict | None) -> dict:
     """
     Construye la cláusula 'where' de Chroma.
@@ -160,6 +319,7 @@ def buscar_por_cercania(
     modo: str = "geografico",
     umbral_similitud: float = UMBRAL_SIMILITUD_DEFAULT,
     filtro_metadata: dict | None = None,
+    top_k_candidatos: int | None = None,
 ) -> list[dict]:
     """
     Recupera candidatos de ChromaDB filtrados por relevancia semántica y,
@@ -182,6 +342,16 @@ def buscar_por_cercania(
         En modo semántico mantener el valor por defecto (0.35) para evitar
         que chunks poco relevantes lleguen al LLM y provoquen alucinaciones.
     filtro_metadata  : dict | None  Filtros adicionales de metadatos.
+    top_k_candidatos : int | None
+        Tamaño del pool de chunks que se pide a ChromaDB ANTES de deduplicar
+        por entidad. Si es None se usa TOP_K_SEMANTICO.
+
+        Es el parámetro que limita de verdad la variedad del resultado: la
+        base tiene varios chunks por entidad, así que un pool pequeño colapsa
+        a muy pocas entidades únicas tras la deduplicación (con 15 chunks de
+        tipo 'lugar' salen ~12 entidades, de las cuales solo 2 tienen
+        coordenadas). Los agentes que necesitan muchas entidades distintas
+        —el planificador de itinerarios— deben subirlo explícitamente.
 
     Retorna
     -------
@@ -195,7 +365,7 @@ def buscar_por_cercania(
     # 2. Consultar ChromaDB
     resultados = coleccion.query(
         query_embeddings = [embedding],
-        n_results        = TOP_K_SEMANTICO,
+        n_results        = top_k_candidatos or TOP_K_SEMANTICO,
         where            = _construir_where(tipo_entidad, filtro_metadata),
         include          = ["documents", "metadatas", "distances"],
     )
@@ -210,15 +380,7 @@ def buscar_por_cercania(
 
     for documento, meta, dist_semantica in zip(documentos, metadatos, distancias_semanticas):
         nombre_original = meta.get("nombre_entidad", "Desconocido")
-
-        # Normalización del nombre para deduplicar
-        nombre_limpio = nombre_original.lower()
-        for prefijo in ["visitar ", "admirar ", "almorzar en ", "cenar en "]:
-            if nombre_limpio.startswith(prefijo):
-                nombre_limpio = nombre_limpio[len(prefijo):]
-        if "catedral" in nombre_limpio:
-            nombre_limpio = "catedral de jaen"
-        nombre_limpio = nombre_limpio.strip()
+        nombre_limpio   = normalizar_nombre_entidad(nombre_original)
 
         if nombre_limpio in vistos:
             continue

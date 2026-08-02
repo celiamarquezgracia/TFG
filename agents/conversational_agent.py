@@ -137,11 +137,24 @@ def agente_conversacional(state):
             )
         )
 
-        respuesta_llm = llm_respuesta.invoke(
-            [system_conversacion] + mensajes_recortados
-        )
+        # La llamada va protegida: si el servidor de modelos está caído, la
+        # clasificación de arriba ya habrá fallado y habrá caído aquí por
+        # defecto, así que esta segunda llamada falla también. Sin capturarla,
+        # la excepción sube y tumba el turno entero del grafo, y el turista ve
+        # un error genérico incluso cuando lo que pedía era un itinerario.
+        try:
+            respuesta_llm = llm_respuesta.invoke(
+                [system_conversacion] + mensajes_recortados
+            )
+            contenido = respuesta_llm.content
+        except Exception as exc:
+            logger.error("[Router] Error al generar la respuesta conversacional: %s", exc)
+            contenido = (
+                "Ahora mismo no puedo conectar con el servidor de modelos. "
+                "Vuelve a intentarlo en unos segundos, por favor."
+            )
 
-        respuesta_ai = AIMessage(content=respuesta_llm.content)
+        respuesta_ai = AIMessage(content=contenido)
 
         return {
             "intencion_detectada": intencion,
