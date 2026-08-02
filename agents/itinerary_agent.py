@@ -23,8 +23,9 @@ Características principales:
     según los comentarios del turista) en lugar de empezar desde cero.
 
   - SALIDA JSON           : se pide el plan como JSON en texto plano y se
-    valida con Pydantic. 'with_structured_output' queda solo como repliegue
-    porque Apertus-8B agota los max_tokens con este esquema (ver §7 del nodo).
+    valida con Pydantic, reintentando hasta tres veces. No se usa
+    'with_structured_output': Apertus-8B agota los max_tokens con este esquema
+    y tarda más de un minuto en fracasar (ver §7 del nodo).
 
 Lo que este nodo NO hace:
 -------------------------
@@ -48,6 +49,7 @@ import json
 import logging
 import os
 import re
+import time
 from typing import Literal
 
 from dotenv import load_dotenv
@@ -142,8 +144,8 @@ class ActividadEstructurada(BaseModel):
         description="Nombre exacto del lugar, monumento o establecimiento.",
     )
     descripcion: str = Field(
-        description="Descripción breve (2-4 frases) del lugar. Usa solo la información "
-                    "del contexto proporcionado.",
+        default="",
+        description="Se deja vacío: la rellena el validador con el texto del chunk.",
     )
     distancia_desde_anterior_km: float = Field(
         default=0.0,
@@ -240,6 +242,9 @@ _NUMEROS_ESCRITOS: dict[str, int] = {
     "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6, "siete": 7,
 }
 
+# Un fin de semana turístico abarca de viernes a domingo.
+_DIAS_FIN_DE_SEMANA: tuple[str, ...] = ("Viernes", "Sábado", "Domingo")
+
 
 def _detectar_num_dias(mensaje: str) -> int:
     """
@@ -258,9 +263,11 @@ def _detectar_num_dias(mensaje: str) -> int:
     """
     texto = mensaje.lower()
 
-    # "fin de semana" / "finde" son 2 días aunque no aparezca ningún número.
+    # Un fin de semana turístico en España es viernes, sábado y domingo: se
+    # llega el viernes por la tarde y se vuelve el domingo. Contarlo como dos
+    # días dejaba fuera una jornada entera del plan.
     if "fin de semana" in texto or "finde" in texto:
-        return 2
+        return len(_DIAS_FIN_DE_SEMANA)
 
     # Cifras: "3 días", "2 dias".
     coincidencia = re.search(r"(\d+)\s*d[íi]as?", texto)
@@ -273,6 +280,180 @@ def _detectar_num_dias(mensaje: str) -> int:
             return max(1, min(5, valor))
 
     return 1
+
+
+def _extraer_json(texto: str) -> dict | None:
+    """
+    Aísla y parsea el bloque JSON de una respuesta, aunque venga con adornos.
+
+    Parámetros
+    ----------
+    texto : str  Contenido devuelto por el modelo.
+
+    Retorna
+    -------
+    dict | None  El objeto parseado, o None si no hay JSON aprovechable.
+    """
+    if not texto:
+        return None
+
+    limpio = texto.strip()
+
+    # Vallas de bloque de código, que el modelo añade a menudo.
+    if limpio.startswith("```"):
+        limpio = re.sub(r"^```(?:json)?\s*", "", limpio)
+        limpio = re.sub(r"\s*```$", "", limpio)
+
+    inicio = limpio.find("{")
+    fin    = limpio.rfind("}") + 1
+    if inicio == -1 or fin <= inicio:
+        return None
+
+    try:
+        return json.loads(limpio[inicio:fin])
+    except json.JSONDecodeError:
+        return None
+
+
+def _generar_plan(llm, mensajes, intentos: int = 3):
+    """
+    Pide el itinerario al modelo y lo valida, reintentando si algo falla.
+
+    La clave está en que el reintento cubre la generación Y el parseo como una
+    sola unidad. Antes solo se reintentaba ante excepciones, y el fallo más
+    frecuente no lanza ninguna: el modelo responde con contenido VACÍO. Eso se
+    veía como 'Expecting value: line 1 column 1 (char 0)' y saltaba de
+    inmediato al repliegue de 'with_structured_output', que en este modelo
+    agota los max_tokens y tarda más de un minuto en fracasar. Reintentar la
+    llamada barata es mucho mejor que caer en la cara.
+
+    Se reintenta ante:
+      - Excepciones de red o del proxy (502, conexión cortada).
+      - Respuestas vacías o sin JSON aprovechable.
+      - JSON que no valida contra el esquema.
+
+    Parámetros
+    ----------
+    llm      : ChatOpenAI  Cliente ya configurado.
+    mensajes : list        Mensajes a enviar.
+    intentos : int         Número máximo de llamadas.
+
+    Retorna
+    -------
+    ItinerarioEstructurado | None  El plan, o None si se agotan los intentos.
+    """
+    espera = 2.0
+
+    for intento in range(1, intentos + 1):
+        motivo: str
+
+        try:
+            respuesta = llm.invoke(mensajes)
+            datos     = _extraer_json(getattr(respuesta, "content", "") or "")
+
+            if datos is None:
+                # Se distingue el caso para no confundir diagnósticos: una
+                # respuesta larga que no parsea casi siempre es un JSON
+                # truncado por agotar los max_tokens, no una respuesta vacía.
+                bruto  = getattr(respuesta, "content", "") or ""
+                motivo = (
+                    "respuesta vacía"
+                    if not bruto.strip()
+                    else f"JSON ilegible o truncado ({len(bruto)} caracteres, "
+                         f"fin='{(respuesta.response_metadata or {}).get('finish_reason')}')"
+                )
+            else:
+                try:
+                    return ItinerarioEstructurado.model_validate(datos)
+                except Exception as exc_val:
+                    motivo = f"JSON no válido para el esquema ({exc_val})"
+
+        except Exception as exc:
+            motivo = f"{type(exc).__name__}: {str(exc)[:120]}"
+
+        if intento == intentos:
+            logger.error(
+                "[ItineraryAgent] Agotados los %d intentos. Último motivo: %s",
+                intentos, motivo,
+            )
+            return None
+
+        logger.warning(
+            "[ItineraryAgent] Intento %d/%d sin éxito (%s). Reintentando en %.0f s...",
+            intento, intentos, motivo, espera,
+        )
+        time.sleep(espera)
+        espera *= 2   # 2 s, 4 s
+
+    return None
+
+
+def _nombres_dias_esperados(mensaje: str, num_dias: int) -> list[str] | None:
+    """
+    Devuelve los nombres de día que debe tener el plan, si se pueden deducir.
+
+    Cuando el turista pide "un fin de semana" el plan tiene que ir de viernes a
+    domingo. El LLM no lo respeta: llama a los días 'Lunes'/'Martes' o incluso
+    'dia1'. Como es una decisión determinista, se impone después en lugar de
+    confiar en el prompt.
+
+    Parámetros
+    ----------
+    mensaje  : str  Texto de la petición del turista.
+    num_dias : int  Días detectados en esa misma petición.
+
+    Retorna
+    -------
+    list[str] | None
+        Nombres a usar, o None si no hay motivo para imponer ninguno (en cuyo
+        caso se respeta lo que haya decidido el modelo).
+    """
+    texto = mensaje.lower()
+
+    if ("fin de semana" in texto or "finde" in texto) and num_dias == len(_DIAS_FIN_DE_SEMANA):
+        return list(_DIAS_FIN_DE_SEMANA)
+
+    return None
+
+
+def _ajustar_dias(
+    itinerario: ItinerarioEstructurado,
+    num_dias: int,
+    nombres: list[str] | None,
+) -> tuple[ItinerarioEstructurado, int]:
+    """
+    Recorta el plan a los días pedidos y, si procede, los renombra.
+
+    El modelo no respeta la duración solicitada: ante "organízame un fin de
+    semana" llegó a devolver SIETE días. Recortar es imprescindible antes de
+    renombrar; si solo se renombran los primeros, los sobrantes se quedan con
+    su nombre original y aparece un 'Jueves' detrás del domingo (y además
+    algunos colisionan con los nombres nuevos y se pisan entre sí).
+
+    Parámetros
+    ----------
+    itinerario : ItinerarioEstructurado  Plan recién generado.
+    num_dias   : int                     Días que pidió el turista.
+    nombres    : list[str] | None        Nombres a imponer, si se deducen.
+
+    Retorna
+    -------
+    tuple[ItinerarioEstructurado, int]  Plan ajustado y días descartados.
+    """
+    dias_actuales = list(itinerario.dias.items())
+    if not dias_actuales:
+        return itinerario, 0
+
+    conservados = dias_actuales[:max(1, num_dias)]
+    descartados = len(dias_actuales) - len(conservados)
+
+    ajustados: dict[str, list] = {}
+    for i, (clave, actividades) in enumerate(conservados):
+        nueva = nombres[i] if nombres and i < len(nombres) else clave
+        ajustados[nueva] = actividades
+
+    itinerario.dias = ajustados
+    return itinerario, descartados
 
 
 def _es_ruido_lugar(nombre: str) -> bool:
@@ -478,10 +659,20 @@ def agente_itinerario(state: AgentState) -> dict:
         logger.info("[ItineraryAgent] Modo CREACIÓN — generando itinerario nuevo.")
 
     # -- 3. Recuperación de contexto desde ChromaDB (lugares + rest. + hotel) -
-    num_dias = _detectar_num_dias(mensaje_usuario)
+    num_dias_pedidos = _detectar_num_dias(mensaje_usuario)
+
+    # En modo edición hay que dimensionar el contexto para el itinerario
+    # COMPLETO, no solo para los días que se añaden ahora. Si no, al pedir
+    # "añade el sábado" se recuperaba contexto para un día, pero las entidades
+    # ya gastadas el viernes no se pueden reutilizar y el día nuevo se quedaba
+    # con dos actividades sueltas.
+    dias_previos = len(itinerario_previo.get("dias") or {}) if hay_itinerario_previo else 0
+    num_dias = min(5, dias_previos + num_dias_pedidos)
+
     logger.info(
         "[ItineraryAgent] Recuperando contexto multi-tipo de ChromaDB "
-        "(%d día(s) detectado(s))...", num_dias
+        "(%d día(s) previos + %d pedidos = contexto para %d)...",
+        dias_previos, num_dias_pedidos, num_dias,
     )
     contexto_texto, textos_chunks, candidatos = _construir_contexto_completo(
         query    = mensaje_usuario,
@@ -500,40 +691,47 @@ def agente_itinerario(state: AgentState) -> dict:
         temperature= 0.1,
         # Un plan de 3-5 días con más paradas ocupa bastante más JSON que antes;
         # con 3500 se truncaba la respuesta y fallaba el json.loads.
-        max_tokens = 6000,
-        timeout    = 180,
-    )
-
-    # -- 6. Construir el prompt con todos los ingredientes ------------------
-    system_message = SystemMessage(
-        content=_SYSTEM_PROMPT_PLANIFICADOR.format(
-            modo_operacion   = modo_operacion,
-            contexto         = contexto_texto,
-            itinerario_actual= (
-                str(itinerario_previo) if hay_itinerario_previo else "(vacío)"
-            ),
-        )
+        # NO subir de aquí. El despliegue del modelo rechaza la petición de
+        # entrada cuando 'max_tokens' es demasiado alto: devuelve un error del
+        # servidor en 0,1-0,3 s (que el proxy disfraza de "502 Proxy Error", lo
+        # cual despista bastante). Medido con este mismo prompt:
+        #     max_tokens=6000 -> 0/3 peticiones correctas
+        #     max_tokens=4000 -> 1/3
+        #     max_tokens=2500 -> 3/3
+        #     max_tokens=1500 -> 3/3
+        # Un itinerario real ocupa entre 690 y 1.500 tokens de salida, así que
+        # 2500 deja margen de sobra. Si algún día hace falta más longitud, hay
+        # que generar por días en varias llamadas, no ampliar este número.
+        max_tokens = 2500,
+        # Medido contra este endpoint: una generación sana de este prompt
+        # (8.584 caracteres) tarda 6,1 s de media, y el turno completo con
+        # recuperación y validación ronda los 20 s. 60 s deja un margen de
+        # sobra y, como un 502 del proxy consume el tiempo de espera entero
+        # antes de manifestarse, acota el peor caso de un turno fallido a unos
+        # 3 minutos en vez de 4,5.
+        timeout    = 60,
+        # Sin reintentos internos: los gestiona '_generar_plan', que además
+        # sabe reintentar cuando la respuesta llega vacía. Con los dos niveles
+        # activos se multiplicaban (3 intentos propios x 3 llamadas internas =
+        # 9 peticiones) y un turno con el servidor caído llegó a durar 435 s.
+        max_retries= 0,
+        # Sin streaming a propósito: se probó y no aportaba nada (16,8 s sin él
+        # frente a 17,8 s con él contra este mismo endpoint), así que no
+        # compensa mantener una variable más en un camino que ya es frágil.
     )
 
     # Solo los últimos 6 mensajes para no saturar el contexto del planificador
     mensajes_recientes = list(state["messages"])[-6:]
-    mensajes_para_llm = [system_message] + mensajes_recientes
 
-    # -- 7. Invocar el planificador con doble estrategia --------------------
-    # Intento 1: petición de JSON en texto plano + validación Pydantic manual.
-    # Intento 2 (repliegue): with_structured_output.
-    #
-    # El orden está invertido a propósito. Apertus-8B falla de forma SISTEMÁTICA
-    # con 'with_structured_output' sobre este esquema: agota los max_tokens
-    # generando la gramática restringida y devuelve
-    # "Could not parse response content as the length limit was reached".
-    # Cuando iba primero, cada itinerario costaba dos llamadas al LLM (una de
-    # ellas siempre desperdiciada) y duplicaba la latencia. El parseo manual,
-    # en cambio, acierta de forma consistente. Se conserva el structured output
-    # como red de seguridad por si se cambia a un modelo que sí lo soporte.
-    itinerario_generado: ItinerarioEstructurado | None = None
-
-    # --- Intento 1: JSON en texto plano + validación Pydantic manual ---
+    # -- 7. Invocar el planificador ----------------------------------------
+    # Se pide JSON en texto plano y se valida con Pydantic, reintentando hasta
+    # tres veces. NO se usa 'with_structured_output': Apertus-8B falla con él
+    # de forma sistemática sobre este esquema —agota los max_tokens generando
+    # la gramática restringida y devuelve "Could not parse response content as
+    # the length limit was reached"— y tarda más de un minuto en fracasar. Se
+    # mantuvo un tiempo como repliegue, pero en la práctica solo servía para
+    # convertir un fallo rápido y recuperable en una espera larga que terminaba
+    # igual de mal, así que el reintento de la llamada barata lo sustituye.
     prompt_json = SystemMessage(
         content=(
             _SYSTEM_PROMPT_PLANIFICADOR.format(
@@ -543,65 +741,62 @@ def agente_itinerario(state: AgentState) -> dict:
                     str(itinerario_previo) if hay_itinerario_previo else "(vacío)"
                 ),
             )
+            # Se piden SOLO tres campos por parada. Los demás (descripción,
+            # distancia, advertencias) los rellena el validador a partir de los
+            # chunks recuperados, así que hacérselos escribir al modelo solo
+            # servía para alargar la respuesta. Y esa longitud era el problema:
+            # con la descripción incluida, un fin de semana generaba más de
+            # 9.000 caracteres, agotaba los max_tokens y devolvía un JSON
+            # cortado a la mitad ('finish_reason: length'), que al no cerrar la
+            # llave hacía fallar el parseo. Además, las descripciones salen
+            # ahora del texto original en vez de la paráfrasis de un 8B.
             + "\n\nRESPONDE ÚNICAMENTE con un bloque JSON válido, "
-            "sin texto adicional antes ni después. "
-            "El JSON debe tener la estructura:\n"
+            "sin texto adicional antes ni después, y SIN descripciones. "
+            "Cada parada lleva exactamente tres campos. Estructura:\n"
             '{"destino": "Jaén", "dias": {"NombreDia": [{"hora": "HH:MM - HH:MM", '
-            '"tipo": "lugar|restaurante|hotel", "nombre": "...", '
-            '"descripcion": "...", "distancia_desde_anterior_km": 0.0, '
-            '"advertencia": false, "mensaje_horario": ""}]}}'
+            '"tipo": "lugar|restaurante|hotel", "nombre": "..."}]}}\n'
+            "Sé lo más breve posible: no añadas ningún campo más."
         )
     )
-    try:
-        respuesta_raw = llm.invoke([prompt_json] + mensajes_recientes)
-        texto_json = respuesta_raw.content.strip()
+    itinerario_generado = _generar_plan(llm, [prompt_json] + mensajes_recientes)
 
-        # Extraer el bloque JSON aunque venga con texto alrededor
-        inicio = texto_json.find("{")
-        fin    = texto_json.rfind("}") + 1
-        if inicio != -1 and fin > inicio:
-            texto_json = texto_json[inicio:fin]
-
-        datos = json.loads(texto_json)
-        itinerario_generado = ItinerarioEstructurado.model_validate(datos)
-        logger.info(
-            "[ItineraryAgent] Itinerario generado (intento 1 / parseo manual): %d día(s).",
-            len(itinerario_generado.dias),
-        )
-    except Exception as exc_1:
-        logger.warning(
-            "[ItineraryAgent] Parseo manual de JSON falló: %s. "
-            "Intentando con salida estructurada...", exc_1
-        )
-
-    # --- Intento 2 (repliegue): salida estructurada con esquema Pydantic ---
     if itinerario_generado is None:
-        try:
-            planificador = llm.with_structured_output(ItinerarioEstructurado)
-            itinerario_generado = planificador.invoke(mensajes_para_llm)
-            logger.info(
-                "[ItineraryAgent] Itinerario generado (intento 2 / structured output): "
-                "%d día(s).", len(itinerario_generado.dias),
+        mensaje_error = AIMessage(
+            content=(
+                "Lo siento, no he podido generar el itinerario: el servidor de "
+                "modelos no está respondiendo correctamente ahora mismo. "
+                "Vuelve a intentarlo en unos segundos."
             )
-        except Exception as exc_2:
-            logger.error(
-                "[ItineraryAgent] Ambos intentos fallaron. Último error: %s", exc_2
-            )
-            mensaje_error = AIMessage(
-                content=(
-                    "Lo siento, ha ocurrido un problema técnico al generar el itinerario. "
-                    "Por favor, inténtalo de nuevo o simplifica tu petición "
-                    "(por ejemplo: \"hazme un itinerario de 1 día por Jaén\")."
-                )
-            )
-            return {
-                "itinerario_actual":    itinerario_previo,
-                "contexto_recuperado":  textos_chunks,
-                "candidatos_itinerario": candidatos,
-                "messages":             [mensaje_error],
-            }
+        )
+        return {
+            "itinerario_actual":    itinerario_previo,
+            "contexto_recuperado":  textos_chunks,
+            "candidatos_itinerario": candidatos,
+            "messages":             [mensaje_error],
+        }
 
-    # -- 7. Convertir el modelo Pydantic a dict estándar --------------------
+    logger.info(
+        "[ItineraryAgent] Itinerario generado: %d día(s).",
+        len(itinerario_generado.dias),
+    )
+
+    # -- 7. Ajustar el plan a los días realmente pedidos --------------------
+    # Solo en creación: al editar hay que respetar los días que ya existían y
+    # los que el turista esté añadiendo ahora.
+    if not hay_itinerario_previo:
+        nombres = _nombres_dias_esperados(mensaje_usuario, num_dias_pedidos)
+        itinerario_generado, sobrantes = _ajustar_dias(
+            itinerario_generado, num_dias_pedidos, nombres
+        )
+        if sobrantes:
+            logger.info(
+                "[ItineraryAgent] %d día(s) de más descartados: se pidieron %d.",
+                sobrantes, num_dias_pedidos,
+            )
+        if nombres:
+            logger.info("[ItineraryAgent] Días renombrados a: %s", ", ".join(nombres))
+
+    # -- 8. Convertir el modelo Pydantic a dict estándar --------------------
     # Las distancias entre paradas NO se calculan aquí: el nodo validador
     # reordena y depura el plan a continuación, así que cualquier distancia
     # calculada ahora dejaría de corresponder con la ruta final. Es el

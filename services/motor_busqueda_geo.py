@@ -180,9 +180,6 @@ def normalizar_nombre_entidad(nombre: str) -> str:
     )
 
     # La catedral aparece con muchísimas variantes; se fuerza una sola clave.
-    if "catedral" in texto:
-        return "catedral de jaen"
-
     # Coletillas finales del tipo ", una de las cosas que hacer".
     for patron in _COLETILLAS_FINALES:
         texto = re.sub(patron, "", texto)
@@ -195,6 +192,16 @@ def normalizar_nombre_entidad(nombre: str) -> str:
 
     # Artículos iniciales sobrantes ("la basilica" -> "basilica").
     texto = re.sub(r"^(el|la|los|las|un|una|unos|unas)\s+", "", texto)
+
+    # La catedral aparece con muchísimas variantes ("Catedral de Jaén",
+    # "La Catedral de la Asunción de Jaén"...) y conviene una clave única.
+    # La comprobación es por PRINCIPIO de nombre, no por contenido: con un
+    # 'in' se llevaba por delante a cualquier entidad que mencionara la
+    # catedral, y el hotel "Apartamentos La Catedral De Jaen" acababa
+    # compartiendo clave con el monumento. Se confundían entre sí al
+    # deduplicar y al deducir el tipo de parada.
+    if texto.startswith("catedral"):
+        return "catedral de jaen"
 
     # Puntuación fuera y espacios colapsados.
     texto = re.sub(r"[^\w\s]", " ", texto)

@@ -41,6 +41,8 @@ Dependencias:
 import logging
 import re
 
+from langchain_core.messages import HumanMessage
+
 from services.geo_utils import calcular_distancia_haversine
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
@@ -84,6 +86,12 @@ _FIN_JORNADA    = 20 * 60 + 30     # 20:30, antes de la franja de cena
 _HORA_HOTEL = 23 * 60
 
 _PATRON_HORA = re.compile(r"(\d{1,2}):(\d{2})")
+
+# Palabras con las que el turista pide alojamiento de forma explícita.
+_PALABRAS_ALOJAMIENTO: tuple[str, ...] = (
+    "hotel", "hoteles", "alojamiento", "alojarme", "alojarnos", "dormir",
+    "hospedar", "hostal", "apartamento", "quedarme", "quedarnos", "pernoctar",
+)
 
 # Marcas de que un chunk habla realmente del horario de apertura.
 _INDICIOS_HORARIO = ("horario", "abierto", "abre", "cierra", "cerrado", "abre de")
@@ -322,8 +330,22 @@ def _completar_dia(
 
 
 def _resumir(texto: str, max_caracteres: int = 220) -> str:
-    """Recorta el texto de un chunk a una descripción breve y legible."""
+    """
+    Recorta el texto de un chunk a una descripción breve y legible.
+
+    Los chunks empiezan con una cabecera del tipo "Lugar: <nombre>." o
+    "Restaurante: <nombre>." que se indexó para dar contexto al buscador. En la
+    ficha de la actividad sobra: el nombre ya aparece justo encima, así que se
+    quita para no repetirlo.
+    """
     limpio = " ".join((texto or "").split())
+
+    limpio = re.sub(
+        r"^(Lugar|Restaurante|Hotel)\s*:\s*[^.]{0,80}\.\s*", "", limpio, flags=re.I
+    )
+    # Algunos chunks encadenan además "Descripción:" justo después.
+    limpio = re.sub(r"^Descripci[oó]n\s*:\s*", "", limpio, flags=re.I)
+
     if len(limpio) <= max_caracteres:
         return limpio
     corte = limpio[:max_caracteres]
@@ -387,6 +409,170 @@ def _reconstruir_dia(actividades: list[dict]) -> tuple[list[dict], list[str]]:
     cuerpo.sort(key=lambda a: _a_minutos(a.get("hora", "")) or 0)
 
     return cuerpo + hotel_ok, correcciones
+
+
+def _pide_alojamiento(messages: list) -> bool:
+    """
+    Indica si el turista ha pedido alojamiento de forma explícita.
+
+    Se mira el último mensaje humano del historial. Sirve para decidir si el
+    plan debe incluir hotel cuando el modelo lo ha omitido pese a pedírselo.
+    """
+    for mensaje in reversed(messages or []):
+        contenido = getattr(mensaje, "content", None)
+        if isinstance(mensaje, HumanMessage) or (
+            contenido and getattr(mensaje, "type", "") == "human"
+        ):
+            texto = str(contenido or "").lower()
+            return any(palabra in texto for palabra in _PALABRAS_ALOJAMIENTO)
+    return False
+
+
+def _corregir_tipos(dias: dict[str, list[dict]], candidatos: list[dict]) -> int:
+    """
+    Corrige el campo 'tipo' de cada parada usando el catálogo recuperado.
+
+    El planificador etiqueta mal con frecuencia: coloca restaurantes como
+    'lugar' (se ha visto "La Cruz Chica" listada como monumento), lo que además
+    burla las reglas de composición, porque el contador de comidas no lo ve.
+    Como el tipo real está en los metadatos de ChromaDB, se impone desde ahí.
+
+    Parámetros
+    ----------
+    dias       : dict[str, list[dict]]  Itinerario por días.
+    candidatos : list[dict]             Entidades recuperadas {nombre, tipo}.
+
+    Retorna
+    -------
+    int  Número de tipos corregidos.
+    """
+    tipos_reales = {
+        normalizar_nombre_entidad(c.get("nombre", "")): c.get("tipo")
+        for c in candidatos
+        if c.get("nombre") and c.get("tipo")
+    }
+    if not tipos_reales:
+        return 0
+
+    corregidos = 0
+    for actividades in dias.values():
+        for actividad in actividades:
+            clave = normalizar_nombre_entidad(actividad.get("nombre", ""))
+            real  = tipos_reales.get(clave)
+            if real and real != actividad.get("tipo"):
+                logger.info(
+                    "[ValidatorAgent] '%s' estaba como '%s' y es '%s'.",
+                    actividad.get("nombre"), actividad.get("tipo"), real,
+                )
+                actividad["tipo"] = real
+                corregidos += 1
+
+    return corregidos
+
+
+def _rellenar_descripciones(dias: dict[str, list[dict]], candidatos: list[dict]) -> int:
+    """
+    Pone a cada parada la descripción del chunk del que salió.
+
+    Al planificador ya no se le pide que escriba descripciones: hacerlo
+    disparaba la longitud de la respuesta (más de 9.000 caracteres para un fin
+    de semana), agotaba los max_tokens y devolvía un JSON cortado por la mitad.
+    Aquí se rellenan desde el texto recuperado, que además es la fuente
+    original y no una paráfrasis del modelo.
+
+    Parámetros
+    ----------
+    dias       : dict[str, list[dict]]  Itinerario por días.
+    candidatos : list[dict]             Entidades recuperadas {nombre, texto}.
+
+    Retorna
+    -------
+    int  Número de descripciones rellenadas.
+    """
+    textos = {
+        normalizar_nombre_entidad(c.get("nombre", "")): c.get("texto", "")
+        for c in candidatos
+        if c.get("nombre")
+    }
+
+    rellenadas = 0
+    for actividades in dias.values():
+        for actividad in actividades:
+            if (actividad.get("descripcion") or "").strip():
+                continue
+            texto = textos.get(normalizar_nombre_entidad(actividad.get("nombre", "")))
+            if texto:
+                actividad["descripcion"] = _resumir(texto)
+                rellenadas += 1
+
+    return rellenadas
+
+
+def _unificar_hotel(
+    dias: dict[str, list[dict]],
+    candidatos: list[dict],
+    obligatorio: bool,
+) -> tuple[int, bool]:
+    """
+    Hace que todas las noches se duerma en el MISMO alojamiento.
+
+    El planificador proponía un hotel distinto cada día, que es justo lo que un
+    turista no quiere: significaría cambiar de maleta a diario. Se elige un
+    único alojamiento —el primero que ya apareciera en el plan, o el primer
+    candidato recuperado si el modelo lo omitió— y se repite en todos los días.
+
+    Parámetros
+    ----------
+    dias        : dict[str, list[dict]]  Itinerario ya compuesto.
+    candidatos  : list[dict]             Entidades recuperadas.
+    obligatorio : bool                   Si el turista pidió alojamiento y hay
+                                         que añadirlo aunque el modelo no lo
+                                         pusiera.
+
+    Retorna
+    -------
+    tuple[int, bool]  Noches homogeneizadas y si se añadió alguna desde cero.
+    """
+    # Alojamiento de referencia: el primero que ya estuviera en el plan.
+    referencia: dict | None = None
+    for actividades in dias.values():
+        for actividad in actividades:
+            if actividad.get("tipo") == "hotel":
+                referencia = actividad
+                break
+        if referencia:
+            break
+
+    anadido = False
+    if referencia is None:
+        if not obligatorio:
+            return 0, False
+        hoteles = [c for c in candidatos if c.get("tipo") == "hotel"]
+        if not hoteles:
+            logger.info("[ValidatorAgent] Se pidió alojamiento pero no hay hoteles.")
+            return 0, False
+        referencia = {
+            "hora":        _a_texto(_HORA_HOTEL, _DURACION_POR_TIPO["hotel"]),
+            "tipo":        "hotel",
+            "nombre":      hoteles[0].get("nombre", ""),
+            "descripcion": _resumir(hoteles[0].get("texto", "")),
+            "distancia_desde_anterior_km": 0.0,
+            "advertencia":     False,
+            "mensaje_horario": "",
+        }
+        anadido = True
+
+    noches = 0
+    for dia, actividades in dias.items():
+        sin_hotel = [a for a in actividades if a.get("tipo") != "hotel"]
+        # La misma ficha en todos los días, pero copias independientes: cada
+        # noche lleva su propia distancia desde la parada anterior.
+        noche = dict(referencia)
+        noche["hora"] = _a_texto(_HORA_HOTEL, _DURACION_POR_TIPO["hotel"])
+        dias[dia] = sin_hotel + [noche]
+        noches += 1
+
+    return noches, anadido
 
 
 def _eliminar_repetidos(dias: dict[str, list[dict]]) -> tuple[dict[str, list[dict]], int]:
@@ -575,16 +761,24 @@ def agente_validador(state):
     logger.info("[ValidatorAgent] Validando itinerario de %d día(s)...", len(dias))
 
     correcciones_totales: list[str] = []
+    candidatos = state.get("candidatos_itinerario") or []
 
-    # -- 1. Entidades repetidas en todo el plan ----------------------------
+    # -- 1. Corregir el tipo de cada parada --------------------------------
+    # Lo primero de todo: si un restaurante viene etiquetado como 'lugar', el
+    # contador de comidas no lo ve y las reglas de composición se aplican sobre
+    # datos falsos.
+    tipos_corregidos = _corregir_tipos(dias, candidatos)
+    if tipos_corregidos:
+        correcciones_totales.append(f"{tipos_corregidos} tipo(s) de parada corregidos")
+
+    # -- 2. Entidades repetidas en todo el plan ----------------------------
     # Se hace ANTES de componer: si se quitaran paradas después, un día podría
     # quedarse con más comidas que visitas y romper la invariante ya aplicada.
     dias_sin_repes, descartados = _eliminar_repetidos(dias)
     if descartados:
         correcciones_totales.append(f"{descartados} parada(s) repetida(s) eliminada(s)")
 
-    # -- 2. Completar los días escasos y aplicar las reglas de composición --
-    candidatos = state.get("candidatos_itinerario") or []
+    # -- 3. Completar los días escasos y aplicar las reglas de composición --
 
     # Entidades ya colocadas: evita que el relleno repita nada entre días.
     usados: set[str] = {
@@ -609,11 +803,27 @@ def agente_validador(state):
             f"{anadidas_totales} parada(s) añadidas desde el contexto recuperado"
         )
 
-    # -- 3. Distancias sobre el orden definitivo ---------------------------
+    # -- 4. Un único alojamiento para todas las noches ---------------------
+    noches, hotel_anadido = _unificar_hotel(
+        dias_corregidos,
+        candidatos,
+        obligatorio=_pide_alojamiento(state.get("messages") or []),
+    )
+    if hotel_anadido:
+        correcciones_totales.append("alojamiento añadido: se había pedido y faltaba")
+    elif noches > 1:
+        correcciones_totales.append(f"mismo alojamiento fijado para {noches} noches")
+
+    # -- 5. Descripciones desde el texto recuperado ------------------------
+    descripciones = _rellenar_descripciones(dias_corregidos, candidatos)
+    if descripciones:
+        correcciones_totales.append(f"{descripciones} descripción(es) tomadas del contexto")
+
+    # -- 6. Distancias sobre el orden definitivo ---------------------------
     tramos = _recalcular_distancias(dias_corregidos)
     logger.info("[ValidatorAgent] %d tramo(s) con distancia real calculada.", tramos)
 
-    # -- 4. Horarios de apertura -------------------------------------------
+    # -- 7. Horarios de apertura -------------------------------------------
     marcadas = _anotar_horarios(dias_corregidos, state.get("contexto_recuperado") or [])
     if marcadas:
         correcciones_totales.append(
