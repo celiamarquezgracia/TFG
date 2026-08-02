@@ -721,7 +721,19 @@ def agente_itinerario(state: AgentState) -> dict:
     )
 
     # Solo los últimos 6 mensajes para no saturar el contexto del planificador
-    mensajes_recientes = list(state["messages"])[-6:]
+    # Solo los mensajes del TURISTA, nunca las respuestas del asistente.
+    # El modelo imita el formato que ve: con una respuesta en prosa delante
+    # ("✅ He generado tu itinerario...", o el propio aviso de error) deja de
+    # devolver JSON y contesta también en prosa, con lo que la generación falla.
+    # Y se realimenta: un fallo mete su mensaje de error en el historial y
+    # provoca el siguiente. Medido con el mismo prompt y la misma pregunta:
+    #     historial con la prosa del asistente -> 0 de 4 respuestas con JSON
+    #     historial solo con lo que escribe el turista -> 4 de 4
+    # El itinerario previo ya viaja en el prompt de sistema, así que las
+    # respuestas del asistente no aportaban nada más que ruido.
+    mensajes_recientes = [
+        m for m in list(state["messages"])[-8:] if isinstance(m, HumanMessage)
+    ][-3:]
 
     # -- 7. Invocar el planificador ----------------------------------------
     # Se pide JSON en texto plano y se valida con Pydantic, reintentando hasta
