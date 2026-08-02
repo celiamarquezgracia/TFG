@@ -40,6 +40,7 @@ Dependencias:
 
 import logging
 import re
+import unicodedata
 
 from langchain_core.messages import HumanMessage
 
@@ -78,14 +79,59 @@ _MINUTOS_TRASLADO = 30
 _VISITAS_POR_DIA = 4
 _COMIDAS_POR_DIA = 2
 
-# Ventana de actividad turística del día.
+# Ventana en la que se pueden colocar VISITAS.
 _INICIO_JORNADA = 9 * 60           # 09:00
 _FIN_JORNADA    = 20 * 60 + 30     # 20:30, antes de la franja de cena
+
+# Final del día a todos los efectos (cena y alojamiento incluidos). No debe
+# confundirse con _FIN_JORNADA: usar aquel para decidir si cabía la cena la
+# excluía siempre, porque la cena empieza a las 21:00 y aquel acaba a las 20:30.
+_FIN_DIA = 23 * 60 + 59
 
 # El hotel es el cierre del día, nunca una actividad turística intermedia.
 _HORA_HOTEL = 23 * 60
 
 _PATRON_HORA = re.compile(r"(\d{1,2}):(\d{2})")
+
+# Franjas del día en lenguaje corriente, en minutos desde medianoche.
+# Se interpretan distinto según se hable de LLEGAR o de IRSE: "por la tarde"
+# como llegada significa "a partir de las 16:00", y como salida "hasta las
+# 18:00". El planificador ignora estas indicaciones y arranca siempre el plan
+# a las 09:00, así que la corrección se hace aquí.
+_FRANJAS_LLEGADA: tuple[tuple[str, int], ...] = (
+    ("primera hora",     8 * 60),
+    ("por la manana",    9 * 60),
+    ("al mediodia",     13 * 60),
+    ("a mediodia",      13 * 60),
+    ("despues de comer",16 * 60),
+    ("tras comer",      16 * 60),
+    ("por la tarde",    16 * 60),
+    ("por la noche",    20 * 60),
+)
+
+_FRANJAS_SALIDA: tuple[tuple[str, int], ...] = (
+    ("primera hora",     9 * 60),
+    ("por la manana",   12 * 60),
+    ("al mediodia",     14 * 60),
+    ("a mediodia",      14 * 60),
+    ("despues de comer",16 * 60),
+    ("por la tarde",    18 * 60),
+    ("por la noche",    22 * 60),
+)
+
+# Verbos con los que se introduce cada extremo del viaje.
+_VERBOS_LLEGADA = ("llego", "llegamos", "llegada", "aterrizo", "aterrizamos", "entro")
+_VERBOS_SALIDA  = ("me voy", "nos vamos", "salgo", "salimos", "vuelvo", "volvemos",
+                   "regreso", "regresamos", "me marcho", "nos marchamos", "salida")
+
+# Expresiones con las que el turista rechaza una parada concreta. Si aparecen
+# junto al nombre de un sitio, ese sitio no debe volver al plan.
+_PALABRAS_RECHAZO: tuple[str, ...] = (
+    "no me convence", "no me gusta", "no quiero", "quita", "quitar",
+    "elimina", "eliminar", "borra", "borrar", "cambia", "cambiar",
+    "modifica", "modificar", "sustituye", "sustituir", "reemplaza",
+    "reemplazar", "otra cosa", "otro sitio", "prefiero no",
+)
 
 # Palabras con las que el turista pide alojamiento de forma explícita.
 _PALABRAS_ALOJAMIENTO: tuple[str, ...] = (
@@ -156,7 +202,11 @@ def _hora_inicio(actividad: dict) -> str:
 # Reglas de composición
 # ---------------------------------------------------------------------------
 
-def _seleccionar_comidas(comidas: list[dict]) -> list[dict]:
+def _seleccionar_comidas(
+    comidas: list[dict],
+    admite_almuerzo: bool = True,
+    admite_cena: bool = True,
+) -> list[dict]:
     """
     Reduce las comidas de un día a un almuerzo y una cena distintos.
 
@@ -200,7 +250,13 @@ def _seleccionar_comidas(comidas: list[dict]) -> list[dict]:
 
     seleccion: list[dict] = []
 
-    for franja in (_FRANJA_ALMUERZO, _FRANJA_CENA):
+    franjas = []
+    if admite_almuerzo:
+        franjas.append(_FRANJA_ALMUERZO)
+    if admite_cena:
+        franjas.append(_FRANJA_CENA)
+
+    for franja in franjas:
         if not restantes:
             break
         elegida = min(restantes, key=lambda a: distancia_a(franja, a))
@@ -216,6 +272,8 @@ def _repartir_visitas(
     visitas: list[dict],
     hay_almuerzo: bool,
     hay_cena: bool,
+    inicio_dia: int = _INICIO_JORNADA,
+    fin_dia: int = _FIN_DIA,
 ) -> tuple[list[dict], int]:
     """
     Reprograma las visitas en los huecos libres alrededor de las comidas.
@@ -233,6 +291,8 @@ def _repartir_visitas(
     visitas      : list[dict]  Actividades de tipo 'lugar' del día.
     hay_almuerzo : bool        Si el día tiene almuerzo programado.
     hay_cena     : bool        Si el día tiene cena programada.
+    inicio_dia   : int         Minuto a partir del cual se puede programar.
+    fin_dia      : int         Minuto hasta el que se puede programar.
 
     Retorna
     -------
@@ -241,14 +301,20 @@ def _repartir_visitas(
     duracion = _DURACION_POR_TIPO["lugar"]
     traslado = _MINUTOS_TRASLADO
 
+    # Los bloques se recortan a la ventana del día: si el turista llega por la
+    # tarde no hay bloque de mañana, y si se va pronto no hay bloque de tarde.
+    fin_manana = _FRANJA_ALMUERZO[0] if hay_almuerzo else _FRANJA_CENA[0]
+    tope_visitas = min(fin_dia, _FIN_JORNADA)
     bloques: list[tuple[int, int]] = [
-        # Mañana: de la hora de inicio hasta el almuerzo (o hasta la cena).
-        (_INICIO_JORNADA, _FRANJA_ALMUERZO[0] if hay_almuerzo else _FRANJA_CENA[0]),
+        (max(inicio_dia, _INICIO_JORNADA), min(fin_manana, tope_visitas)),
     ]
     if hay_almuerzo:
         # Tarde: desde que termina el almuerzo hasta la cena (o el fin del día).
         inicio_tarde = _FRANJA_ALMUERZO[0] + _DURACION_POR_TIPO["restaurante"] + traslado
-        bloques.append((inicio_tarde, _FRANJA_CENA[0] if hay_cena else _FIN_JORNADA))
+        fin_tarde = _FRANJA_CENA[0] if hay_cena else _FIN_JORNADA
+        bloques.append((max(inicio_tarde, inicio_dia), min(fin_tarde, tope_visitas)))
+
+    bloques = [(i, f) for i, f in bloques if f - i >= duracion]
 
     colocadas: list[dict] = []
     pendientes = list(visitas)
@@ -268,6 +334,7 @@ def _completar_dia(
     actividades: list[dict],
     candidatos: list[dict],
     usados: set[str],
+    excluidas: set[str] | None = None,
 ) -> tuple[list[dict], int]:
     """
     Rellena un día escaso con entidades recuperadas que el LLM no aprovechó.
@@ -286,6 +353,8 @@ def _completar_dia(
     candidatos  : list[dict]  Entidades recuperadas {nombre, tipo, texto}.
     usados      : set[str]    Claves canónicas ya colocadas en el itinerario.
                               Se actualiza in situ.
+    excluidas   : set[str]    Claves que el turista ha rechazado y que, por
+                              tanto, no deben reponerse aunque haya hueco.
 
     Retorna
     -------
@@ -310,7 +379,7 @@ def _completar_dia(
                 continue
 
             clave = normalizar_nombre_entidad(candidato.get("nombre", ""))
-            if not clave or clave in usados:
+            if not clave or clave in usados or clave in (excluidas or set()):
                 continue
 
             usados.add(clave)
@@ -355,13 +424,20 @@ def _resumir(texto: str, max_caracteres: int = 220) -> str:
     return corte.rsplit(" ", 1)[0] + "…"
 
 
-def _reconstruir_dia(actividades: list[dict]) -> tuple[list[dict], list[str]]:
+def _reconstruir_dia(
+    actividades: list[dict],
+    inicio_dia: int = _INICIO_JORNADA,
+    fin_dia: int = _FIN_DIA,
+) -> tuple[list[dict], list[str]]:
     """
     Aplica todas las reglas de composición a las actividades de un día.
 
     Parámetros
     ----------
     actividades : list[dict]  Actividades tal como las generó el LLM.
+    inicio_dia  : int         Minuto a partir del cual empieza la jornada.
+                              Distinto de 09:00 cuando el turista llega tarde.
+    fin_dia     : int         Minuto en el que termina la jornada.
 
     Retorna
     -------
@@ -376,15 +452,22 @@ def _reconstruir_dia(actividades: list[dict]) -> tuple[list[dict], list[str]]:
     hoteles = [a for a in actividades if a.get("tipo") == "hotel"]
 
     # -- Regla 1: como mucho dos comidas distintas, en franja española ------
-    comidas_ok = _seleccionar_comidas(comidas)
+    # Solo caben las que entren en la ventana del día: quien llega después de
+    # comer no almuerza ese día, y quien se va por la tarde no cena.
+    admite_almuerzo = inicio_dia <= _FRANJA_ALMUERZO[0] and fin_dia >= _FRANJA_ALMUERZO[1]
+    admite_cena     = inicio_dia <= _FRANJA_CENA[0]     and fin_dia >= _FRANJA_CENA[0]
+
+    comidas_ok = _seleccionar_comidas(comidas, admite_almuerzo, admite_cena)
     if len(comidas) > len(comidas_ok):
         correcciones.append(f"{len(comidas)} comidas reducidas a {len(comidas_ok)}")
 
-    hay_almuerzo = len(comidas_ok) >= 1
-    hay_cena     = len(comidas_ok) >= 2
+    hay_almuerzo = any(_a_minutos(c["hora"]) == _FRANJA_ALMUERZO[0] for c in comidas_ok)
+    hay_cena     = any(_a_minutos(c["hora"]) == _FRANJA_CENA[0]     for c in comidas_ok)
 
     # -- Regla 5: reprogramar las visitas para que no solapen ---------------
-    visitas_ok, descartadas = _repartir_visitas(visitas, hay_almuerzo, hay_cena)
+    visitas_ok, descartadas = _repartir_visitas(
+        visitas, hay_almuerzo, hay_cena, inicio_dia, fin_dia
+    )
     if descartadas:
         correcciones.append(f"{descartadas} visita(s) descartadas por falta de hueco")
 
@@ -426,6 +509,143 @@ def _pide_alojamiento(messages: list) -> bool:
             texto = str(contenido or "").lower()
             return any(palabra in texto for palabra in _PALABRAS_ALOJAMIENTO)
     return False
+
+
+def _sin_acentos(texto: str) -> str:
+    """Devuelve el texto en minúsculas y sin tildes."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", (texto or "").lower())
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
+    """
+    Extrae a qué hora empieza el primer día y termina el último.
+
+    El turista suele acotar el viaje en la propia petición ("llego el viernes
+    por la tarde y me voy el domingo por la tarde"). El planificador no hace
+    caso y monta los tres días completos de 09:00 a 23:00, así que la primera
+    mañana aparecía ocupada cuando el turista ni siquiera había llegado.
+
+    Se busca la franja mencionada DESPUÉS del verbo de llegada y del de
+    salida, para no confundirlas entre sí. También se admite una hora
+    explícita ("llego a las 16:30").
+
+    Parámetros
+    ----------
+    messages : list  Historial del grafo.
+
+    Retorna
+    -------
+    tuple[int | None, int | None]
+        Minutos de inicio del primer día y de fin del último. None cuando el
+        turista no lo ha indicado, en cuyo caso se usa la jornada completa.
+    """
+    texto = ""
+    for mensaje in reversed(messages or []):
+        if isinstance(mensaje, HumanMessage):
+            texto = _sin_acentos(str(mensaje.content or ""))
+            break
+    if not texto:
+        return None, None
+
+    def _tramo(verbos: tuple[str, ...]) -> str:
+        """Trozo de frase que sigue al primer verbo encontrado."""
+        posiciones = [texto.find(v) for v in verbos if texto.find(v) != -1]
+        if not posiciones:
+            return ""
+        inicio = min(posiciones)
+        # Se corta al llegar al otro extremo del viaje, si aparece después.
+        otros = _VERBOS_SALIDA if verbos is _VERBOS_LLEGADA else _VERBOS_LLEGADA
+        cortes = [texto.find(v, inicio + 1) for v in otros if texto.find(v, inicio + 1) != -1]
+        return texto[inicio:min(cortes)] if cortes else texto[inicio:]
+
+    def _hora(tramo: str, franjas: tuple[tuple[str, int], ...]) -> int | None:
+        if not tramo:
+            return None
+        explicita = re.search(r"a las (\d{1,2})(?::(\d{2}))?", tramo)
+        if explicita:
+            horas = int(explicita.group(1))
+            minutos = int(explicita.group(2) or 0)
+            if 0 <= horas < 24 and 0 <= minutos < 60:
+                return horas * 60 + minutos
+        for expresion, valor in franjas:
+            if expresion in tramo:
+                return valor
+        return None
+
+    return (
+        _hora(_tramo(_VERBOS_LLEGADA), _FRANJAS_LLEGADA),
+        _hora(_tramo(_VERBOS_SALIDA),  _FRANJAS_SALIDA),
+    )
+
+
+def _entidades_rechazadas(messages: list, candidatos: list[dict]) -> set[str]:
+    """
+    Devuelve las entidades que el turista acaba de rechazar por su nombre.
+
+    Sin esto, pedir "no me convence el Mercado de San Francisco, cámbialo" no
+    servía de nada: el planificador lo quitaba correctamente, pero al quedar
+    el día con una visita menos '_completar_dia' lo veía como un hueco y
+    volvía a colocar ese mismo sitio, porque figuraba entre los candidatos
+    recuperados y ya no estaba "usado".
+
+    Solo se consideran rechazos cuando el mensaje incluye además una expresión
+    de rechazo. Así "añade el Mercado de San Francisco" sigue funcionando: ahí
+    el turista nombra el sitio, pero para pedirlo, no para descartarlo.
+
+    Parámetros
+    ----------
+    messages   : list        Historial del grafo.
+    candidatos : list[dict]  Entidades recuperadas {nombre, ...}.
+
+    Retorna
+    -------
+    set[str]  Claves canónicas de las entidades que no deben reponerse.
+    """
+    texto = ""
+    for mensaje in reversed(messages or []):
+        if isinstance(mensaje, HumanMessage):
+            texto = _sin_acentos(str(mensaje.content or ""))
+            break
+
+    if not texto or not any(p in texto for p in _PALABRAS_RECHAZO):
+        return set()
+
+    # "Cambia el Mercado POR el Castillo": lo que va detrás del 'por' es el
+    # sustituto que el turista QUIERE, no algo que rechace. Se recorta ahí para
+    # no excluir justo el sitio que ha pedido.
+    corte = texto.rfind(" por ")
+    if corte != -1:
+        texto = texto[:corte]
+
+    tokens_mensaje = set(re.findall(r"\b\w+\b", texto))
+    rechazadas: set[str] = set()
+
+    for candidato in candidatos:
+        nombre = candidato.get("nombre", "")
+        if not nombre:
+            continue
+
+        # Coincidencia literal ("Mercado de San Francisco" tal cual)...
+        if _sin_acentos(nombre) in texto:
+            rechazadas.add(normalizar_nombre_entidad(nombre))
+            continue
+
+        # ...o todas las palabras con contenido del nombre presentes, que cubre
+        # las diferencias de artículos y preposiciones al escribirlo.
+        clave = normalizar_nombre_entidad(nombre)
+        partes = clave.split()
+        if len(partes) >= 2 and all(p in tokens_mensaje for p in partes):
+            rechazadas.add(clave)
+
+    if rechazadas:
+        logger.info(
+            "[ValidatorAgent] El turista ha rechazado %d parada(s); no se repondrán.",
+            len(rechazadas),
+        )
+    return rechazadas
 
 
 def _corregir_tipos(dias: dict[str, list[dict]], candidatos: list[dict]) -> int:
@@ -512,6 +732,8 @@ def _unificar_hotel(
     dias: dict[str, list[dict]],
     candidatos: list[dict],
     obligatorio: bool,
+    excluir_ultimo: bool = False,
+    excluidas: set[str] | None = None,
 ) -> tuple[int, bool]:
     """
     Hace que todas las noches se duerma en el MISMO alojamiento.
@@ -528,6 +750,10 @@ def _unificar_hotel(
     obligatorio : bool                   Si el turista pidió alojamiento y hay
                                          que añadirlo aunque el modelo no lo
                                          pusiera.
+    excluir_ultimo : bool                Deja el último día sin alojamiento.
+                                         Se usa cuando el turista ha dicho que
+                                         se marcha ese día: esa noche ya no
+                                         duerme en la ciudad.
 
     Retorna
     -------
@@ -547,7 +773,11 @@ def _unificar_hotel(
     if referencia is None:
         if not obligatorio:
             return 0, False
-        hoteles = [c for c in candidatos if c.get("tipo") == "hotel"]
+        hoteles = [
+            c for c in candidatos
+            if c.get("tipo") == "hotel"
+            and normalizar_nombre_entidad(c.get("nombre", "")) not in (excluidas or set())
+        ]
         if not hoteles:
             logger.info("[ValidatorAgent] Se pidió alojamiento pero no hay hoteles.")
             return 0, False
@@ -563,8 +793,15 @@ def _unificar_hotel(
         anadido = True
 
     noches = 0
+    ultimo = list(dias.keys())[-1] if dias else None
+
     for dia, actividades in dias.items():
         sin_hotel = [a for a in actividades if a.get("tipo") != "hotel"]
+
+        if excluir_ultimo and dia == ultimo:
+            dias[dia] = sin_hotel
+            continue
+
         # La misma ficha en todos los días, pero copias independientes: cada
         # noche lleva su propia distancia desde la parada anterior.
         noche = dict(referencia)
@@ -787,14 +1024,38 @@ def agente_validador(state):
         for actividad in actividades
     }
 
+    # Ventana real del viaje: el turista suele decir cuándo llega y cuándo se
+    # va, y el planificador lo ignora (montaba el primer día desde las 09:00
+    # aunque llegara por la tarde).
+    llegada, salida = _detectar_llegada_y_salida(state.get("messages") or [])
+    if llegada is not None or salida is not None:
+        logger.info(
+            "[ValidatorAgent] Ventana del viaje: llegada=%s, salida=%s.",
+            _a_texto(llegada, 0)[:5] if llegada is not None else "sin indicar",
+            _a_texto(salida, 0)[:5] if salida is not None else "sin indicar",
+        )
+
+    # Paradas que el turista acaba de rechazar por su nombre: el relleno no
+    # debe reponerlas, o pedir "cámbiame el Mercado" no serviría de nada.
+    rechazadas = _entidades_rechazadas(state.get("messages") or [], candidatos)
+
+    nombres_dias = list(dias_sin_repes.keys())
     dias_corregidos: dict[str, list[dict]] = {}
     anadidas_totales = 0
 
-    for dia, actividades in dias_sin_repes.items():
-        completadas, anadidas = _completar_dia(list(actividades), candidatos, usados)
+    for indice, (dia, actividades) in enumerate(dias_sin_repes.items()):
+        es_primero = indice == 0
+        es_ultimo  = indice == len(nombres_dias) - 1
+
+        inicio_dia = llegada if (es_primero and llegada is not None) else _INICIO_JORNADA
+        fin_dia    = salida  if (es_ultimo  and salida  is not None) else _FIN_DIA
+
+        completadas, anadidas = _completar_dia(
+            list(actividades), candidatos, usados, rechazadas
+        )
         anadidas_totales += anadidas
 
-        corregidas, correcciones = _reconstruir_dia(completadas)
+        corregidas, correcciones = _reconstruir_dia(completadas, inicio_dia, fin_dia)
         dias_corregidos[dia] = corregidas
         correcciones_totales.extend(f"{dia}: {c}" for c in correcciones)
 
@@ -804,10 +1065,13 @@ def agente_validador(state):
         )
 
     # -- 4. Un único alojamiento para todas las noches ---------------------
+    # Si el turista se marcha el último día, esa noche ya no duerme en Jaén.
     noches, hotel_anadido = _unificar_hotel(
         dias_corregidos,
         candidatos,
         obligatorio=_pide_alojamiento(state.get("messages") or []),
+        excluir_ultimo=salida is not None,
+        excluidas=rechazadas,
     )
     if hotel_anadido:
         correcciones_totales.append("alojamiento añadido: se había pedido y faltaba")

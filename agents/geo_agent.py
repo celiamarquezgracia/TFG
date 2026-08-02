@@ -37,6 +37,7 @@ Dependencias:
 import logging
 import os
 import re
+import unicodedata
 
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
@@ -58,6 +59,32 @@ _MODEL_CHAT: str = "15 - Apertus-8B-Instruct-2509 - A new swiss model from Septe
 # Número de sitios cercanos a recuperar y presentar al turista.
 _TOP_N_RESULTADOS: int = 5
 
+# Longitud máxima del detalle de cada sitio en el contexto del LLM. Sin tope,
+# fichas como la del Parador encadenan más de treinta servicios y engordan el
+# prompt sin mejorar la recomendación.
+_MAX_DETALLE: int = 320
+
+# Etiquetas de campo con las que se indexaron los chunks, y la forma en prosa
+# con la que se sustituyen. Prohibirlas en el prompt NO funciona: el modelo las
+# copia igualmente (se probó, y seguía escribiendo "Puntuación: 3,0.
+# Categoria: 3 estrellas."). Se eliminan del contexto para que, aunque el
+# modelo copie, lo que copie ya se lea como una frase.
+_ETIQUETAS_A_PROSA: tuple[tuple[str, str], ...] = (
+    (r"Puntuaci[oó]n\s*:\s*",           "valoración de "),
+    (r"Categor[ií]a\s*:\s*",            "categoría de "),
+    # "habitaciones con Habitaciones insonorizadas..." quedaba redundante,
+    # porque los valores del campo ya empiezan por "Habitaciones".
+    (r"Detalles de habitaci[oó]n\s*:\s*", "cuenta con "),
+    (r"Tipos disponibles\s*:\s*",       "dispone de "),
+    (r"Tipos de cocina\s*,?\s*",        "cocina "),
+    (r"Tipos de comidas\s*,?\s*",       "sirve "),
+    (r"Servicios\s*:\s*",               "ofrece "),
+    (r"Caracter[ií]sticas\s*:\s*",      ""),
+    (r"Descripci[oó]n\s*:\s*",          ""),
+    (r"VENTAJAS\s*,?\s*",               ""),
+    (r"Idiomas\s*:\s*",                 "idiomas: "),
+)
+
 # ---------------------------------------------------------------------------
 # Mapa de palabras clave → tipo de entidad en ChromaDB
 # ---------------------------------------------------------------------------
@@ -73,8 +100,35 @@ _PALABRAS_RESTAURANTE: frozenset[str] = frozenset({
 _PALABRAS_HOTEL: frozenset[str] = frozenset({
     "dormir", "hotel", "hostal", "alojamiento", "hospedaje", "pensión",
     "pension", "habitación", "habitacion", "cama", "pernoctar",
-    "donde dormir", "donde quedarme",
+    "apartamento", "albergue", "quedarme", "quedarnos",
+    "donde dormir", "donde quedarme", "donde alojarme",
 })
+
+
+# Los conjuntos de arriba se preparan una sola vez separando las claves de una
+# palabra (que se comparan contra los tokens del mensaje) de las de varias (que
+# se buscan como subcadena). Todo sin acentos, para que "pensión" y "pension"
+# o "dónde comer" y "donde comer" se traten igual.
+
+def _sin_acentos(texto: str) -> str:
+    """Devuelve el texto en minúsculas y sin tildes ni diacríticos."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def _separar_claves(palabras: frozenset[str]) -> tuple[frozenset[str], tuple[str, ...]]:
+    """Divide un conjunto de claves en las de una palabra y las de varias."""
+    normalizadas = {_sin_acentos(p) for p in palabras}
+    return (
+        frozenset(p for p in normalizadas if " " not in p),
+        tuple(p for p in normalizadas if " " in p),
+    )
+
+
+_UNA_RESTAURANTE, _VARIAS_RESTAURANTE = _separar_claves(_PALABRAS_RESTAURANTE)
+_UNA_HOTEL,       _VARIAS_HOTEL       = _separar_claves(_PALABRAS_HOTEL)
 
 # ---------------------------------------------------------------------------
 # NOTA sobre el filtro de precio
@@ -105,6 +159,7 @@ REGLAS OBLIGATORIAS:
 4. Usa EXCLUSIVAMENTE la información del CONTEXTO proporcionado. No inventes datos.
 5. Responde en el mismo idioma que el usuario y mantén el orden del contexto.
 6. PREFERENCIA DE PRECIO: Si el usuario mencionó una preferencia de precio (barato, económico, caro, etc.), tenla en cuenta para ordenar o destacar las opciones del contexto que más encajen. No inventes precios que no aparezcan en el contexto.
+7. REDACCIÓN (CRÍTICO): El CONTEXTO es material en bruto, no un texto para copiar. Escribe con tus palabras, en frases completas. Está PROHIBIDO reproducir las etiquetas de campo del contexto ("Características:", "Puntuación:", "Categoria:", "Detalles de habitación:", "Tipos disponibles:", "Servicios:") y también los guiones y la enumeración con la que se te presenta. Convierte esos datos en prosa: en vez de "Características: Tipos de cocina, Italiana, Pizza", escribe "cocina italiana y pizzería".
 
 CONTEXTO DE SITIOS CERCANOS:
 {contexto}"""
@@ -118,9 +173,19 @@ def _detectar_tipo_entidad(texto: str) -> tuple[str, str]:
     """
     Analiza el mensaje del usuario e infiere el tipo de entidad buscada.
 
-    Compara el texto (en minúsculas) contra los conjuntos de palabras clave
-    definidos para restaurantes y hoteles. Si no hay coincidencia, asume
-    que el turista busca lugares de interés turístico.
+    Acertar aquí es CRÍTICO: si el tipo se detecta mal, la búsqueda se hace
+    sobre la colección equivocada y el LLM recibe un contexto que no responde
+    a la pregunta. Ante "¿Qué hoteles hay en Jaén?" se recuperaban monumentos
+    y el modelo, sin un solo hotel delante, se los inventaba.
+
+    Por eso la comparación contempla tres cosas que antes no:
+      - El PLURAL. Las claves están en singular y la comparación era por token
+        exacto, así que "hotel" acertaba pero "hoteles" no; lo mismo con
+        "restaurantes", "bares" o "alojamientos". Se prueban también las
+        formas sin la terminación de plural.
+      - Las claves de VARIAS PALABRAS ("donde comer", "donde dormir"), que al
+        comparar token a token no podían casar nunca y eran entradas muertas.
+      - Los ACENTOS, para que "pensión" y "pension" se traten igual.
 
     Parámetros
     ----------
@@ -135,16 +200,27 @@ def _detectar_tipo_entidad(texto: str) -> tuple[str, str]:
         - tipo_etiqueta: etiqueta legible para el prompt del LLM
                          ("lugares de interés", "restaurantes" u "hoteles").
     """
-    texto_lower = texto.lower()
+    texto_normalizado = _sin_acentos(texto)
+    tokens = set(re.findall(r"\b\w+\b", texto_normalizado))
 
-    # Tokenizar para comparar palabras completas y evitar falsos positivos
-    tokens = set(re.findall(r"\b\w+\b", texto_lower))
+    # Cada token aporta también su forma sin plural, así que basta con
+    # mantener las claves en singular.
+    formas: set[str] = set()
+    for token in tokens:
+        formas.add(token)
+        if len(token) > 4 and token.endswith("es"):
+            formas.add(token[:-2])      # hoteles -> hotel, bares -> bar
+        if len(token) > 3 and token.endswith("s"):
+            formas.add(token[:-1])      # restaurantes -> restaurante
 
-    if tokens & _PALABRAS_RESTAURANTE:
-        return "restaurante", "restaurantes"
-
-    if tokens & _PALABRAS_HOTEL:
-        return "hotel", "hoteles"
+    for una_palabra, varias_palabras, tipo, etiqueta in (
+        (_UNA_RESTAURANTE, _VARIAS_RESTAURANTE, "restaurante", "restaurantes"),
+        (_UNA_HOTEL,       _VARIAS_HOTEL,       "hotel",       "hoteles"),
+    ):
+        if formas & una_palabra:
+            return tipo, etiqueta
+        if any(clave in texto_normalizado for clave in varias_palabras):
+            return tipo, etiqueta
 
     return "lugar", "lugares de interés"
 
@@ -168,12 +244,91 @@ def _extraer_ultimo_mensaje_usuario(messages: list) -> str:
     return ""
 
 
+def _limpiar_texto_chunk(texto: str, nombre: str) -> str:
+    """
+    Convierte el texto crudo de un chunk en prosa presentable.
+
+    Los chunks se indexaron con una forma pensada para el buscador, no para
+    leerse: empiezan por "Hotel: <nombre>." y traen listas de Python literales
+    ("Detalles de habitación: ['Aire acondicionado', 'Caja fuerte']"), a veces
+    vacías. Apertus-8B no las reformula: las copia tal cual a la respuesta, y
+    el turista acaba leyendo corchetes y comillas.
+
+    En vez de pedirle al modelo que no copie —cosa que no cumple—, se le
+    entrega el contexto ya legible, de modo que copiarlo deje de ser un
+    problema.
+
+    Parámetros
+    ----------
+    texto  : str  Texto del chunk tal como está en ChromaDB.
+    nombre : str  Nombre de la entidad, que suele venir repetido al principio.
+
+    Retorna
+    -------
+    str  Texto en prosa, sin corchetes, comillas ni campos vacíos.
+    """
+    limpio = " ".join((texto or "").split())
+
+    # Cabecera "Hotel: Hotel Xauen." — el nombre ya se indica aparte.
+    limpio = re.sub(
+        r"^(Lugar|Restaurante|Hotel)\s*:\s*[^.]{0,80}\.\s*", "", limpio, flags=re.I
+    )
+    limpio = re.sub(r"^Descripci[oó]n\s*:\s*", "", limpio, flags=re.I)
+
+    # Campos sin contenido: "Tipos disponibles: []", "Servicios: No especificado".
+    limpio = re.sub(r"[^.:]{1,40}:\s*\[\s*\]\s*\.?", "", limpio)
+    limpio = re.sub(r"[^.:]{1,40}:\s*(N/A|No especificado)\s*\.?", "", limpio, flags=re.I)
+
+    # Listas de Python -> enumeración normal.
+    def _lista_a_prosa(coincidencia: re.Match) -> str:
+        elementos = [
+            e.strip(" '\"")
+            for e in coincidencia.group(1).split("',")
+        ]
+        elementos = [e for e in elementos if e]
+        return ", ".join(elementos)
+
+    limpio = re.sub(r"\[([^\[\]]*)\]", _lista_a_prosa, limpio)
+
+    # Etiquetas de campo -> prosa.
+    for patron, sustituto in _ETIQUETAS_A_PROSA:
+        limpio = re.sub(patron, sustituto, limpio)
+
+    # El nombre solo se quita si ENCABEZA el texto. Quitarlo en mitad de una
+    # frase dejaba oraciones rotas ("Bienvenido a, una fantástica opción").
+    if nombre:
+        limpio = re.sub(rf"^{re.escape(nombre)}\s*[.:,]?\s*", "", limpio)
+
+    limpio = re.sub(r"\s+([.,;])", r"\1", limpio)
+    limpio = re.sub(r"\.\s*\.", ".", limpio)
+    limpio = " ".join(limpio.split()).strip(" .,;")
+
+    if not limpio:
+        return "Sin detalles adicionales."
+
+    # Recorte: algunos chunks encadenan decenas de servicios y disparan el
+    # tamaño del prompt sin aportar nada a una recomendación de cinco sitios.
+    if len(limpio) > _MAX_DETALLE:
+        corte = limpio[:_MAX_DETALLE]
+        ultimo_punto = corte.rfind(". ")
+        limpio = (
+            corte[:ultimo_punto + 1] if ultimo_punto > _MAX_DETALLE // 2
+            else corte.rsplit(" ", 1)[0] + "…"
+        )
+
+    return limpio
+
+
 def _formatear_contexto_geo(chunks: list[dict]) -> str:
     """
     Convierte la lista de chunks en un bloque de texto para el prompt del LLM.
 
-    Incluye la distancia real de cada resultado para que el modelo pueda
-    citarla en su respuesta como referencia espacial concreta.
+    Cada sitio se presenta como una línea de lista corriente con su distancia
+    real, para que el modelo pueda citarla como referencia espacial.
+
+    Se evitan a propósito los marcadores del tipo "[Opción 1 — ... | ...]" que
+    se usaban antes: el modelo los reproducía literalmente en la respuesta al
+    turista, corchetes incluidos.
 
     Parámetros
     ----------
@@ -189,21 +344,21 @@ def _formatear_contexto_geo(chunks: list[dict]) -> str:
         return "No se han encontrado sitios de ese tipo en la zona."
 
     bloques: list[str] = []
-    for i, chunk in enumerate(chunks, start=1):
-        distancia_km  = chunk.get("distancia_km", 0.0)
+    for chunk in chunks:
+        distancia_km = chunk.get("distancia_km", 0.0)
 
         # Representar la distancia de forma legible
         if distancia_km < 1.0:
-            distancia_str = f"{int(round(distancia_km * 1000))} metros"
+            distancia_str = f"a {int(round(distancia_km * 1000))} metros"
         else:
-            distancia_str = f"{round(distancia_km, 1)} km"
+            distancia_str = f"a {round(distancia_km, 1)} km"
 
-        bloques.append(
-            f"[Opción {i} — {chunk['nombre']} | {distancia_str} desde tu ubicación]\n"
-            f"{chunk['texto']}"
-        )
+        nombre = chunk["nombre"]
+        detalle = _limpiar_texto_chunk(chunk.get("texto", ""), nombre)
 
-    return "\n\n".join(bloques)
+        bloques.append(f"- {nombre} ({distancia_str}): {detalle}")
+
+    return "\n".join(bloques)
 
 
 # ---------------------------------------------------------------------------
