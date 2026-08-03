@@ -1,7 +1,15 @@
 # CLAUDE.md — Contexto del proyecto TFG (Asistente Turístico de Jaén)
 
-> Este archivo vive en `/home/mmg/TFG_Celia/` (raíz de trabajo), **fuera** del repositorio git
-> que está en `TFG/`. NO debe copiarse ni commitearse dentro de `TFG/`.
+> Este archivo existe en **dos sitios, y deben mantenerse idénticos**:
+>
+> - `/home/mmg/TFG_Celia/CLAUDE.md` — raíz de trabajo. Es el que Claude Code carga al abrir la
+>   sesión desde ahí, que es lo habitual.
+> - `TFG/CLAUDE.md` — dentro del repositorio, **versionado a propósito** desde el 2026-08-03, para
+>   que la documentación viaje con el código y quede constancia en el historial.
+>
+> Al editarlo hay que **copiarlo al otro sitio y commitear la copia del repo**; si no, se
+> desincronizan y Claude parte de información obsoleta. (Este fichero decía antes lo contrario:
+> que no debía commitearse. Esa indicación ya no aplica.)
 
 ---
 
@@ -50,22 +58,33 @@ El router clasifica la intención con `with_structured_output(ClasificacionInten
 
 `AgentState` (TypedDict) es la pizarra del grafo:
 `messages` (con reducer `add_messages`), `intencion_detectada`, `destino`, `ubicacion_actual`
-(por defecto **lat 37.765 / lon -3.790**, Plaza de Santa María), `itinerario_actual`
-(`{destino, dias:{}}`), `contexto_recuperado`.
+(por defecto **lat 37.765 / lon -3.790**, Plaza de Santa María; las claves son `lat` y `lon`),
+`itinerario_actual` (`{destino, dias:{}}`), `contexto_recuperado` y `candidatos_itinerario`.
 Cada nodo devuelve **solo** los campos que modifica.
+
+`candidatos_itinerario` guarda las entidades recuperadas por el planificador en forma estructurada
+(`{nombre, tipo, texto}`). El validador las necesita para completar los días que el LLM deja a
+medias, corregir tipos mal etiquetados y rellenar descripciones desde el texto original.
 
 ### 2.3 Capa de servicios (`services/`)
 
 - `motor_busqueda_geo.py` — **núcleo del RAG**. Cliente ChromaDB **singleton** creado al importar
   el módulo (crítico: el índice HNSW de Chroma 0.4.x vive en RAM). `buscar_por_cercania()` pide
-  `TOP_K_SEMANTICO=15` candidatos, deduplica por `nombre_entidad` normalizado, filtra por umbral de
-  similitud (`similitud = max(0, 1 - distancia_coseno)`) y ordena por distancia física o relevancia
-  según `modo`.
+  candidatos, deduplica por `nombre_entidad` normalizado, filtra por umbral de similitud
+  (`similitud = max(0, 1 - distancia_coseno)`) y ordena por distancia física o relevancia según
+  `modo`.
+  **Ojo con el tamaño del pool**: `top_k_candidatos` (por defecto `TOP_K_SEMANTICO=15`) recorta
+  ANTES de deduplicar, y como hay varios chunks por entidad, un pool pequeño colapsa a muy pocas
+  entidades únicas. Medido sobre `tipo='lugar'`: pool 15 → 12 entidades y solo **2 con
+  coordenadas**; pool 150 → ~66 entidades y ~40 con coordenadas. Las que no tienen coordenadas
+  reciben 999 km y el orden geográfico las hunde. El planificador pide 150 por eso.
+  También expone `normalizar_nombre_entidad()`, `construir_mapa_coordenadas()` y
+  `buscar_coordenadas()`, que usan tanto el planificador como el validador.
 - `geo_utils.py` — Haversine.
 - `formateador_itinerario.py` — itinerario → Markdown con emojis, tiempos de desplazamiento a pie
   (5 km/h) y bloques de advertencia.
 - `restricciones_tiempo.py` — validación de horarios de apertura y duración de actividades.
-  **Está implementado y probado, pero ningún agente lo usa todavía** (ver §6).
+  Lo usa el validador para rellenar `advertencia` / `mensaje_horario`.
 
 ### 2.4 Interfaz (`app.py` + `components/`)
 
@@ -146,6 +165,28 @@ Todo va contra endpoints OpenAI-compatible externos. Variables en `TFG/.env`:
 - **Reranker** (solo en evaluación): `Qwen3-Reranker-0.6B` vía endpoint `/score` de la UJA.
 - Temperaturas: router 0 · conversación 0.7 · knowledge/geo 0.2 · itinerario 0.1.
 
+### ⚠️ Límite de `max_tokens` (medido, no suponer)
+
+El despliegue **rechaza la petición de entrada** cuando `max_tokens` es demasiado alto: devuelve un
+error del servidor **en 0,1-0,3 s** que el proxy disfraza de `502 Proxy Error - Error reading from
+remote server`. Despista mucho, porque parece una caída de infraestructura y no lo es. Medido con el
+prompt del planificador (~8.600 caracteres):
+
+| `max_tokens` | peticiones correctas |
+|--------------|----------------------|
+| 6000 | 0/3 |
+| 4000 | 1/3 |
+| 2500 | **3/3** |
+| 1500 | **3/3** |
+
+`itinerary_agent.py` usa 2500, y un itinerario real ocupa entre 690 y 1.500 tokens de salida. **Si
+hace falta más longitud, hay que generar por partes en varias llamadas, no subir este número.** El
+cliente va además con `max_retries=0`: con los reintentos internos activos se multiplicaban con los
+propios (3 × 3 = 9 peticiones) y un turno fallido llegó a durar 435 s.
+
+El endpoint tiene también un **limitador de ráfagas** (`429 Too Many Requests`): al lanzar pruebas
+en serie conviene espaciarlas unos segundos o los fallos se confunden con bugs del código.
+
 ---
 
 ## 5. Entorno de ejecución
@@ -210,37 +251,77 @@ el servidor de embeddings devuelve vectores de 4096 dims, y un `app.invoke()` co
 ./.venv310/bin/python diagnostico_chroma.py
 ```
 
-Pruebas manuales (scripts con `assert`, no pytest): `test_time_validator.py`,
-`test_itinerary_formatter.py` (no necesitan red), y `test_busqueda.py`, `test_geo_retrieval.py`,
-`test_chroma_filtro.py`, `test_hnsw.py`, `test_sqlite.py`, `check_schema.py` (sí necesitan Chroma
-y/o el servidor de embeddings).
+Pruebas manuales (scripts con `assert`, no pytest). **Ninguna de estas necesita el servidor de
+modelos**, así que sirven de red de seguridad rápida antes de tocar nada:
+
+| Script | Qué cubre |
+|--------|-----------|
+| `test_time_validator.py` | Horarios de apertura y duración, con casos del golden dataset |
+| `test_itinerary_formatter.py` | Itinerario → Markdown |
+| `test_geo_agente.py` | Detección de tipo (plurales, multipalabra, acentos y negativos) y normalización de entidades — 38 casos |
+| `test_validador_itinerario.py` | Invariantes del validador: composición, tipos, alojamiento único, ventana del viaje y paradas rechazadas |
+
+`test_geo_agente.py` es puro; `test_validador_itinerario.py` necesita ChromaDB en local para el
+mapa de coordenadas. Los demás (`test_busqueda.py`, `test_geo_retrieval.py`,
+`test_chroma_filtro.py`, `test_hnsw.py`, `test_sqlite.py`, `check_schema.py`) sí requieren Chroma
+y/o el servidor de embeddings.
 
 ---
 
 ## 6. Estado actual y trabajo pendiente
 
-**Lo más importante: `agents/validator_agent.py` es un stub vacío.** Contiene literalmente
-`breakpoint` como expresión suelta (sin llamar) y devuelve `None`. Está cableado en el grafo
-(`itinerary → validator → END`), pero LangGraph trata un `None` como "sin actualización de estado",
-así que hoy es un nodo que no hace nada.
+> Actualizado el 2026-08-03. Todo el trabajo está fusionado y subido a `main`
+> (`6c3807d`); las ramas `rediseno-interfaz` y `mejora-itinerario` ya están contenidas en ella.
 
-La pieza que le falta ya existe: `services/restricciones_tiempo.py` (`verificar_apertura`,
-`validar_duracion_actividad`) está implementada y validada con casos reales del dataset en
-`test_time_validator.py`. **El trabajo natural pendiente es conectar ambas cosas**: que el validador
-recorra las actividades del itinerario, compruebe apertura y duración contra los chunks de horario,
-y rellene los campos `advertencia` / `mensaje_horario` que el formateador ya sabe pintar.
+### Lo único grande que queda: la EVALUACIÓN
 
-### Corregido en la rama `rediseno-interfaz`
+Es lo que pidió el tutor y **no está empezada**. La idea: el conjunto de evaluación debe tener
+preguntas respondibles por cada agente y compararse con una búsqueda vectorial simple.
 
-- **Las distancias entre paradas del itinerario siempre salían 0 km.**
-  `_construir_mapa_coordenadas()` llamaba a `_asegurar_columna_topic(CHROMA_DIR)` pasándole el
-  *directorio* cuando esa función espera la ruta del *fichero* `chroma.sqlite3`; `sqlite3.connect()`
-  sobre una carpeta lanza `unable to open database file`, la excepción se tragaba en el `except` y
-  el mapa quedaba vacío. Ahora reutiliza la colección singleton (`_get_coleccion()`), que además
-  evita abrir un segundo cliente de ChromaDB. Verificado: **139 entidades con coordenadas** y
-  tramos reales entre paradas.
+El argumento que hay que defender es que el multi-agente **no** se justifica por dar mejores
+respuestas informativas —ahí el nodo `knowledge` *es* búsqueda vectorial y saldrá empate, y así hay
+que reportarlo— sino por cubrir consultas que un RAG de un solo paso no puede atender: orden por
+distancia física y salida estructurada multi-día.
 
-### Otros puntos abiertos (verificados)
+Diseño acordado (~2 días): 30-40 preguntas a mano (~10-12 por intención; las de `pregunta_libre`
+salen gratis muestreando `JSON/conjunto_evaluacion_final.json`), precisión de enrutado del router
+(matriz 4×4) y sistema completo contra un *baseline* de RAG ingenuo, con métricas **automáticas sin
+juez LLM**: distancia media al punto de referencia para geo, validez estructural para itinerario, y
+Hit@k reutilizando `embeddings/recuperacion_final.py` para pregunta libre.
+
+### El validador ya NO es un stub
+
+`agents/validator_agent.py` está implementado y es la pieza central de la arquitectura. Impone por
+código las restricciones que el modelo ignora aunque estén en el prompt: máximo dos comidas por día
+en franja española, más visitas que comidas, un solo alojamiento para todo el viaje y siempre como
+cierre del día, sin paradas repetidas, reprogramación horaria sin solapes. Además completa los días
+que el LLM deja a medias con entidades del RAG sin usar, calcula las distancias entre paradas
+(tiene que ser aquí: reordena el plan, así que cualquier distancia previa quedaría obsoleta),
+respeta la ventana real del viaje ("llego el viernes por la tarde") y no repone las paradas que el
+turista acaba de rechazar. Conecta también `services/restricciones_tiempo.py` para rellenar
+`advertencia` / `mensaje_horario`.
+
+### Lección transversal (vale para la memoria)
+
+**Apertus-8B imita el formato que ve e ignora las reglas del prompt.** Confirmado tres veces:
+las reglas de composición del itinerario, las etiquetas de campo que el agente geo copiaba, y el
+planificador contestando en prosa porque tenía sus propias respuestas en el historial (medido: 0/4
+con la prosa delante, 4/4 sin ella). En los tres casos la solución fue **cambiar lo que el modelo
+ve, no pedírselo en el prompt**. Corolario: lo único que sigue sin resolverse depende justamente de
+que obedezca una instrucción (ver más abajo).
+
+### Puntos abiertos (verificados)
+
+- **Sustituir una parada concreta de un itinerario ya generado no funciona.** El modelo responde
+  con un itinerario en prosa en vez del JSON y el plan se queda como estaba. En un prompt aislado
+  hace la sustitución perfectamente (3/3); con el historial de conversación delante, no. Y ese
+  historial hace falta para que "añade también el sábado" siga funcionando: las dos cosas entran en
+  conflicto. Documentado en el commit `97bb542` con las vías probadas y por qué se descartó cada una.
+- **El agente geo inventa cuando el contexto no le sirve**, en vez de admitir que no lo sabe. El
+  nodo `knowledge` sí tiene un repliegue honesto para ese caso; el geo no.
+- **`knowledge_agent.py` usa `max_tokens = 4096`**, medido en 4/4 con su prompt actual, pero cerca
+  del límite que tumbaba al planificador (ver §4). Si le crece el contexto, es el siguiente
+  candidato a fallar por lo mismo.
 
 - **`RAGAS/RAGAS.py` no evalúa la recuperación.** Pasa `retrieved_contexts=[ground_truth]`, es decir,
   le da al juez exactamente el chunk de referencia como contexto recuperado. Por construcción
@@ -251,24 +332,8 @@ y rellene los campos `advertencia` / `mensaje_horario` que el formateador ya sab
 - **La evaluación real del retriever es `embeddings/recuperacion_final.py`**: Hit@1/@3/@5 y MRR sobre
   el golden dataset, con reranker opcional (`USE_RERANKER = True`, top10 → top5) y matching por
   Jaccard ≥ 0,85. Es el script que da métricas defendibles en la memoria.
-- **Calidad de redacción del agente geo (observado en ejecución real).** Ante "recomiéndame un
-  restaurante para cenar cerca de la Catedral", Apertus-8B **copia el contexto tal cual** en vez de
-  redactarlo: reproduce los marcadores `[Opción N — Nombre | X metros desde tu ubicación]` y vuelca
-  la lista Python de `caracteristicas` (`['Tipos de cocina', 'Italiana, Pizza', ...]`) directamente
-  al usuario. La recuperación es correcta (distancias y sitios buenos); lo que falla es la
-  generación. Dos vías: (a) que `_formatear_contexto_geo` entregue el contexto ya en prosa legible
-  en vez de volcar el chunk crudo, y (b) reforzar el prompt para prohibir copiar literalmente el
-  formato del contexto. Es un buen punto que discutir en la memoria (limitaciones de un 8B).
-- **`geo_agent._detectar_tipo_entidad`** tokeniza con `\b\w+\b`, así que las claves multipalabra de
-  `_PALABRAS_RESTAURANTE` / `_PALABRAS_HOTEL` (`"donde comer"`, `"donde dormir"`…) nunca pueden
-  coincidir. No rompe nada (las palabras sueltas ya cubren los casos), pero son entradas muertas.
 - **`_MODEL_CHAT` duplicado** en 4 agentes, igual que el patrón de instanciar `ChatOpenAI` y el
   parche `topic`. Candidato claro a un `config.py` centralizado.
-- **`itinerary_agent.with_structured_output` falla de forma sistemática** con
-  `Could not parse response content as the length limit was reached` (`max_tokens = 3500` agotados
-  por el esquema Pydantic). Siempre entra el repliegue de parseo manual de JSON, que sí funciona.
-  Conviene subir `max_tokens` o simplificar el esquema: hoy cada itinerario cuesta **dos** llamadas
-  al LLM en vez de una.
 - **Ficheros pesados versionados en git**: `prompts.txt` (1,9 MB), los `reporte_*.json` (~3,3 MB) y
   `chroma_db2/` (~44 MB). Ya está hecho así; solo tenerlo en cuenta antes de añadir más.
 - `print()` de depuración sueltos en `knowledge_agent.py` (marcados como `DEBUG`).
