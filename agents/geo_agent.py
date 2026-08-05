@@ -44,6 +44,7 @@ Dependencias:
   - langchain-openai  >= 1.1.0
   - langchain-core    >= 1.2.0
   - python-dotenv     >= 0.21.0
+  - services.limpieza_texto        (módulo propio del proyecto)
   - services.motor_busqueda_geo    (módulo propio del proyecto)
   - services.resolutor_ubicacion   (módulo propio del proyecto)
 """
@@ -58,6 +59,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
 from agents.state import AgentState
+from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import buscar_por_cercania, normalizar_nombre_entidad
 from services.resolutor_ubicacion import (
     PUNTO_POR_DEFECTO,
@@ -105,34 +107,13 @@ _TOP_K_CANDIDATOS: int = 150
 #
 # Con 1 se rompía en cambio "dime otros", que a solas no dice nada y dejaba al
 # modelo sin saber de qué pedía más; eso se resuelve reescribiendo el mensaje
-# (ver '_PETICION_MAS_REESCRITA'), no ampliando el historial.
+# (ver '_PETICION_REESCRITA'), no ampliando el historial.
 _HISTORIAL_TURISTA: int = 1
 
 # Longitud máxima del detalle de cada sitio en el contexto del LLM. Sin tope,
 # fichas como la del Parador encadenan más de treinta servicios y engordan el
 # prompt sin mejorar la recomendación.
 _MAX_DETALLE: int = 320
-
-# Etiquetas de campo con las que se indexaron los chunks, y la forma en prosa
-# con la que se sustituyen. Prohibirlas en el prompt NO funciona: el modelo las
-# copia igualmente (se probó, y seguía escribiendo "Puntuación: 3,0.
-# Categoria: 3 estrellas."). Se eliminan del contexto para que, aunque el
-# modelo copie, lo que copie ya se lea como una frase.
-_ETIQUETAS_A_PROSA: tuple[tuple[str, str], ...] = (
-    (r"Puntuaci[oó]n\s*:\s*",           "valoración de "),
-    (r"Categor[ií]a\s*:\s*",            "categoría de "),
-    # "habitaciones con Habitaciones insonorizadas..." quedaba redundante,
-    # porque los valores del campo ya empiezan por "Habitaciones".
-    (r"Detalles de habitaci[oó]n\s*:\s*", "cuenta con "),
-    (r"Tipos disponibles\s*:\s*",       "dispone de "),
-    (r"Tipos de cocina\s*,?\s*",        "cocina "),
-    (r"Tipos de comidas\s*,?\s*",       "sirve "),
-    (r"Servicios\s*:\s*",               "ofrece "),
-    (r"Caracter[ií]sticas\s*:\s*",      ""),
-    (r"Descripci[oó]n\s*:\s*",          ""),
-    (r"VENTAJAS\s*,?\s*",               ""),
-    (r"Idiomas\s*:\s*",                 "idiomas: "),
-)
 
 # ---------------------------------------------------------------------------
 # Mapa de palabras clave → tipo de entidad en ChromaDB
@@ -279,10 +260,6 @@ _MENSAJE_ZONA_DESCONOCIDA = (
     "cualquier monumento concreto (la Catedral, los Baños Árabes, el Castillo…)."
 )
 
-# Caso distinto y menos frecuente: el sitio SÍ está en la base, pero con unas
-# coordenadas que no son suyas. Merece un mensaje propio porque la salida para
-# el turista también es otra: no gana nada reformulando, y lo que hay detrás es
-# un dato que hay que corregir en la base, no una limitación del asistente.
 # El turista ha pedido más opciones y ya no quedan. Decirlo es la alternativa
 # honesta a lo que hacía antes: con los mismos cinco sitios delante y la orden
 # de dar otros, el modelo se inventaba "La Taberna del Bulevar (a 200 metros)",
@@ -326,6 +303,10 @@ _PETICION_REESCRITA = (
 # algo y no se ha limitado a nombrar un sitio.
 _MIN_PALABRAS_PETICION: int = 2
 
+# Caso distinto y menos frecuente: el sitio SÍ está en la base, pero con unas
+# coordenadas que no son suyas. Merece un mensaje propio porque la salida para
+# el turista también es otra: no gana nada reformulando, y lo que hay detrás es
+# un dato que hay que corregir en la base, no una limitación del asistente.
 _MENSAJE_COORDENADAS_MALAS = (
     "Tengo «{mencion}» en mi base de conocimiento, pero con unas coordenadas "
     "que no corresponden a Jaén, así que cualquier distancia que te diera desde "
@@ -471,81 +452,6 @@ def _extraer_ultimo_mensaje_usuario(messages: list) -> str:
     return ""
 
 
-def _limpiar_texto_chunk(texto: str, nombre: str) -> str:
-    """
-    Convierte el texto crudo de un chunk en prosa presentable.
-
-    Los chunks se indexaron con una forma pensada para el buscador, no para
-    leerse: empiezan por "Hotel: <nombre>." y traen listas de Python literales
-    ("Detalles de habitación: ['Aire acondicionado', 'Caja fuerte']"), a veces
-    vacías. Apertus-8B no las reformula: las copia tal cual a la respuesta, y
-    el turista acaba leyendo corchetes y comillas.
-
-    En vez de pedirle al modelo que no copie —cosa que no cumple—, se le
-    entrega el contexto ya legible, de modo que copiarlo deje de ser un
-    problema.
-
-    Parámetros
-    ----------
-    texto  : str  Texto del chunk tal como está en ChromaDB.
-    nombre : str  Nombre de la entidad, que suele venir repetido al principio.
-
-    Retorna
-    -------
-    str  Texto en prosa, sin corchetes, comillas ni campos vacíos.
-    """
-    limpio = " ".join((texto or "").split())
-
-    # Cabecera "Hotel: Hotel Xauen." — el nombre ya se indica aparte.
-    limpio = re.sub(
-        r"^(Lugar|Restaurante|Hotel)\s*:\s*[^.]{0,80}\.\s*", "", limpio, flags=re.I
-    )
-    limpio = re.sub(r"^Descripci[oó]n\s*:\s*", "", limpio, flags=re.I)
-
-    # Campos sin contenido: "Tipos disponibles: []", "Servicios: No especificado".
-    limpio = re.sub(r"[^.:]{1,40}:\s*\[\s*\]\s*\.?", "", limpio)
-    limpio = re.sub(r"[^.:]{1,40}:\s*(N/A|No especificado)\s*\.?", "", limpio, flags=re.I)
-
-    # Listas de Python -> enumeración normal.
-    def _lista_a_prosa(coincidencia: re.Match) -> str:
-        elementos = [
-            e.strip(" '\"")
-            for e in coincidencia.group(1).split("',")
-        ]
-        elementos = [e for e in elementos if e]
-        return ", ".join(elementos)
-
-    limpio = re.sub(r"\[([^\[\]]*)\]", _lista_a_prosa, limpio)
-
-    # Etiquetas de campo -> prosa.
-    for patron, sustituto in _ETIQUETAS_A_PROSA:
-        limpio = re.sub(patron, sustituto, limpio)
-
-    # El nombre solo se quita si ENCABEZA el texto. Quitarlo en mitad de una
-    # frase dejaba oraciones rotas ("Bienvenido a, una fantástica opción").
-    if nombre:
-        limpio = re.sub(rf"^{re.escape(nombre)}\s*[.:,]?\s*", "", limpio)
-
-    limpio = re.sub(r"\s+([.,;])", r"\1", limpio)
-    limpio = re.sub(r"\.\s*\.", ".", limpio)
-    limpio = " ".join(limpio.split()).strip(" .,;")
-
-    if not limpio:
-        return "Sin detalles adicionales."
-
-    # Recorte: algunos chunks encadenan decenas de servicios y disparan el
-    # tamaño del prompt sin aportar nada a una recomendación de cinco sitios.
-    if len(limpio) > _MAX_DETALLE:
-        corte = limpio[:_MAX_DETALLE]
-        ultimo_punto = corte.rfind(". ")
-        limpio = (
-            corte[:ultimo_punto + 1] if ultimo_punto > _MAX_DETALLE // 2
-            else corte.rsplit(" ", 1)[0] + "…"
-        )
-
-    return limpio
-
-
 def _formatear_contexto_geo(chunks: list[dict]) -> str:
     """
     Convierte la lista de chunks en un bloque de texto para el prompt del LLM.
@@ -581,7 +487,7 @@ def _formatear_contexto_geo(chunks: list[dict]) -> str:
             distancia_str = f"a {round(distancia_km, 1)} km"
 
         nombre = chunk["nombre"]
-        detalle = _limpiar_texto_chunk(chunk.get("texto", ""), nombre)
+        detalle = limpiar_texto_chunk(chunk.get("texto", ""), nombre, _MAX_DETALLE)
 
         bloques.append(f"- {nombre} ({distancia_str}): {detalle}")
 

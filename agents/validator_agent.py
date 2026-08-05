@@ -45,6 +45,7 @@ import unicodedata
 from langchain_core.messages import HumanMessage
 
 from services.geo_utils import calcular_distancia_haversine
+from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
     construir_mapa_coordenadas,
@@ -402,26 +403,24 @@ def _resumir(texto: str, max_caracteres: int = 220) -> str:
     """
     Recorta el texto de un chunk a una descripción breve y legible.
 
-    Los chunks empiezan con una cabecera del tipo "Lugar: <nombre>." o
-    "Restaurante: <nombre>." que se indexó para dar contexto al buscador. En la
-    ficha de la actividad sobra: el nombre ya aparece justo encima, así que se
-    quita para no repetirlo.
+    Delega en 'services.limpieza_texto', que es donde vive la conversión a
+    prosa. Antes esta función solo quitaba la cabecera "Lugar: <nombre>.", y
+    la línea de tiempo del itinerario acababa mostrando al turista el volcado
+    literal del scraper: "Características: ['Tipos de cocina', 'Italiana,
+    Pizza, Mediterránea', 'Tipos de comidas', 'Cenas', '€€ - €€€'…". El agente
+    geo ya limpiaba todo eso, pero la limpieza vivía dentro de él y aquí no
+    llegaba.
+
+    Parámetros
+    ----------
+    texto          : str  Texto del chunk tal como está en ChromaDB.
+    max_caracteres : int  Longitud máxima de la descripción.
+
+    Retorna
+    -------
+    str  Descripción en prosa, lista para la ficha de la parada.
     """
-    limpio = " ".join((texto or "").split())
-
-    limpio = re.sub(
-        r"^(Lugar|Restaurante|Hotel)\s*:\s*[^.]{0,80}\.\s*", "", limpio, flags=re.I
-    )
-    # Algunos chunks encadenan además "Descripción:" justo después.
-    limpio = re.sub(r"^Descripci[oó]n\s*:\s*", "", limpio, flags=re.I)
-
-    if len(limpio) <= max_caracteres:
-        return limpio
-    corte = limpio[:max_caracteres]
-    ultimo_punto = corte.rfind(". ")
-    if ultimo_punto > max_caracteres // 2:
-        return corte[:ultimo_punto + 1]
-    return corte.rsplit(" ", 1)[0] + "…"
+    return limpiar_texto_chunk(texto, max_caracteres=max_caracteres)
 
 
 def _reconstruir_dia(

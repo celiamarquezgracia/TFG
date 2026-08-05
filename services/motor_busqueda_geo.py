@@ -32,6 +32,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 from services.geo_utils import calcular_distancia_haversine
+from services.limpieza_texto import VERBOS_ENVOLTORIO
 
 load_dotenv()
 
@@ -54,16 +55,6 @@ DISTANCIA_SIN_COORDS = 999.0 # km asignados cuando el chunk no tiene lat/lon
 # Por debajo de este umbral el candidato se descarta antes de llegar al LLM.
 # En modo geográfico se suele pasar umbral=0.0 desde el agente llamador.
 UMBRAL_SIMILITUD_DEFAULT = 0.35
-
-# Verbos y coletillas con que las fuentes scrapeadas envuelven el nombre real de
-# una entidad ("Admirar la Basílica de San Ildefonso", "Visitar un Refugio
-# Antiaéreo, una de las cosas que hacer"). Sin limpiarlos, la misma entidad
-# entra varias veces en el contexto bajo nombres distintos y el LLM la repite.
-_VERBOS_ENVOLTORIO = (
-    "visitar", "admirar", "conocer", "pasear por", "pasear", "ver",
-    "descubrir", "recorrer", "explorar", "disfrutar de",
-    "almorzar en", "cenar en", "comer en", "alojarse en",
-)
 
 _CONECTORES = frozenset({
     "de", "del", "la", "el", "los", "las", "un", "una", "y", "en", "al", "a",
@@ -185,7 +176,7 @@ def normalizar_nombre_entidad(nombre: str) -> str:
         texto = re.sub(patron, "", texto)
 
     # Verbo envoltorio inicial, con el artículo que le siga.
-    for verbo in _VERBOS_ENVOLTORIO:
+    for verbo in VERBOS_ENVOLTORIO:
         if texto.startswith(verbo + " "):
             texto = texto[len(verbo) + 1:]
             break

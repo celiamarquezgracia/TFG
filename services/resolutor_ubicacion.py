@@ -53,8 +53,8 @@ import logging
 import re
 import unicodedata
 
+from services.limpieza_texto import nombre_presentable
 from services.motor_busqueda_geo import (
-    _VERBOS_ENVOLTORIO,
     _get_coleccion,
     normalizar_nombre_entidad,
 )
@@ -229,39 +229,6 @@ def _dentro_de_jaen(lat: float, lon: float) -> bool:
     return lat_min <= lat <= lat_max and lon_min <= lon <= lon_max
 
 
-def _nombre_presentable(nombre: str) -> str:
-    """
-    Quita el verbo con que las guías envuelven el nombre de una entidad.
-
-    Los nombres llegan de las fuentes scrapeadas tal como titulaban ellas, y
-    varios empiezan por el verbo ("Visitar el Parque del Seminario", "Pasear
-    por la Plaza de Santa María"). Este nombre se le enseña al turista en la
-    respuesta, así que conviene enseñárselo limpio; la clave canónica ya se
-    ocupa aparte de que ambas formas casen.
-
-    Parámetros
-    ----------
-    nombre : str  Nombre tal cual viene en los metadatos de ChromaDB.
-
-    Retorna
-    -------
-    str  Nombre sin el verbo envoltorio ni el artículo que le sigue.
-    """
-    limpio = nombre.strip()
-
-    for verbo in _VERBOS_ENVOLTORIO:
-        if _sin_acentos(limpio).startswith(verbo + " "):
-            limpio = limpio[len(verbo) + 1:].strip()
-            break
-
-    limpio = re.sub(r"^(?:el|la|los|las)\s+", "", limpio, flags=re.I)
-
-    # Coletillas de las guías: "Puerta del Ángel, uno de los lugares que ver".
-    limpio = re.sub(r",\s*(?:y\s+)?un[oa]\s+de\s+l[oa]s\s+.*$", "", limpio, flags=re.I)
-
-    return limpio.strip() or nombre
-
-
 # ---------------------------------------------------------------------------
 # 1. Extracción de la frase locativa
 # ---------------------------------------------------------------------------
@@ -385,7 +352,7 @@ def _construir_mapa_referencias() -> dict[str, dict]:
         clave = normalizar_nombre_entidad(nombre)
         if clave and clave not in mapa:
             mapa[clave] = {
-                "nombre": _nombre_presentable(nombre),
+                "nombre": nombre_presentable(nombre),
                 "tipo":   meta.get("tipo", ""),
                 "lat":    lat,
                 "lon":    lon,

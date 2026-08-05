@@ -106,6 +106,20 @@ def render_sidebar(
             _reiniciar_sesion()
             st.rerun()
 
+        # El volcado de los chunks recuperados dejó de salir en la
+        # conversación —queda a medio camino entre una cita y una consola— pero
+        # sigue disponible aquí: es la prueba de que la respuesta viene de la
+        # base documental y no del modelo, y eso hay que poder enseñarlo al
+        # defender el trabajo. Apagado por defecto.
+        st.toggle(
+            "Ver fragmentos recuperados",
+            key="jn-ver-fragmentos",
+            help=(
+                "Muestra bajo cada respuesta los fragmentos exactos de la base "
+                "documental con los que se ha construido."
+            ),
+        )
+
         # -- Pie ---------------------------------------------------------------
         st.markdown(
             """
