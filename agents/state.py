@@ -13,8 +13,14 @@ Diseño del estado:
   - 'messages'            : historial de conversación (acumulativo).
   - 'intencion_detectada' : tipo de petición identificada por el router.
   - 'destino'             : ciudad principal del viaje (por defecto Jaén).
-  - 'ubicacion_actual'    : coordenadas del último punto visitado o del
-                            centro de la ciudad como punto de partida.
+  - 'ubicacion_actual'    : punto de referencia desde el que se miden las
+                            distancias. Además de 'lat' y 'lon' lleva el
+                            'nombre' con que enseñárselo al turista y el
+                            'origen' ('defecto' o 'mensaje'). Lo escribe el
+                            agente geo en cada turno: hasta entonces era un
+                            campo de solo lectura que nadie actualizaba, y
+                            "cerca del Parque del Bulevar" acababa midiendo
+                            distancias desde la Catedral.
   - 'itinerario_actual'   : plan de viaje estructurado por días que el
                             agente planificador va completando de forma
                             incremental a lo largo de la conversación.
@@ -22,6 +28,19 @@ Diseño del estado:
                             motor de recuperación geo-semántica (ChromaDB),
                             que sirven de base de conocimiento local para
                             que los agentes generen respuestas fundamentadas.
+  - 'ultimo_tipo_geo'     : tipo de sitio de la última búsqueda geo
+                            ('lugar', 'restaurante' u 'hotel'). Los mensajes
+                            de seguimiento ("dime otros", "Conde duque") no
+                            dicen qué se busca, y darlos por 'lugar' hacía
+                            que se recuperaran monumentos y el modelo se
+                            inventara los restaurantes que le faltaban.
+  - 'ultima_consulta_geo' : texto de la última consulta con contenido, para
+                            reutilizarlo como embedding cuando el mensaje
+                            nuevo no describe nada ("dime otros").
+  - 'sitios_recomendados' : claves canónicas de lo ya enseñado en esta
+                            tanda. Permite que "dame otros" devuelva otros
+                            de verdad, en vez de repetir los mismos cinco y
+                            obligar al modelo a inventar.
   - 'candidatos_itinerario': las mismas entidades recuperadas por el
                             planificador pero en forma estructurada
                             ({nombre, tipo, texto}). El validador las usa para
@@ -47,6 +66,9 @@ class AgentState(TypedDict):
     itinerario_actual: dict
     contexto_recuperado: list[str]
     candidatos_itinerario: list[dict]
+    ultimo_tipo_geo: str
+    ultima_consulta_geo: str
+    sitios_recomendados: list[str]
 
 
 def estado_inicial():
@@ -55,8 +77,14 @@ def estado_inicial():
         "intencion_detectada":  "",
         "destino":              "Jaén",
         "ubicacion_actual":     {
-            "lat": 37.765,   # Plaza de Santa María — centro histórico de Jaén
-            "lon": -3.790,
+            "lat":    37.765,   # Plaza de Santa María — centro histórico
+            "lon":    -3.790,
+            "nombre": "el centro histórico (entorno de la Catedral y la Plaza de Santa María)",
+            # 'defecto' mientras nadie diga desde dónde busca; el agente geo lo
+            # pone en 'mensaje' cuando el turista nombra una zona. Se guarda
+            # porque cambia lo que hay que contarle: con 'defecto' hay que
+            # avisarle de que se ha supuesto el centro, y con 'mensaje' no.
+            "origen": "defecto",
         },
         "itinerario_actual":    {
             "destino": "Jaén",
@@ -64,4 +92,7 @@ def estado_inicial():
         },
         "contexto_recuperado":  [],
         "candidatos_itinerario": [],
+        "ultimo_tipo_geo":      "",
+        "ultima_consulta_geo":  "",
+        "sitios_recomendados":  [],
     }
