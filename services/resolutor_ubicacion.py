@@ -53,6 +53,7 @@ import logging
 import re
 import unicodedata
 
+from services.geo_utils import dentro_de_jaen
 from services.limpieza_texto import nombre_presentable
 from services.motor_busqueda_geo import (
     _get_coleccion,
@@ -73,17 +74,6 @@ PUNTO_POR_DEFECTO: dict = {
     "lon":    -3.790,
     "origen": "defecto",
 }
-
-# Marco geográfico de Jaén y su término municipal, generoso a propósito para
-# no dejar fuera la periferia (Jabalcuz, Puente Tablas, Los Cañones).
-#
-# No es una comodidad: la geocodificación con Nominatim dejó puntos claramente
-# equivocados en la base. "Plaza de la Constitución" —una plaza del centro—
-# está indexada en 37,4589 / -3,9212, a más de 35 km; "Antiguo Hospital San
-# Juan de Dios" cae en Córdoba. Sin este filtro, "cerca de la Plaza de la
-# Constitución" ordenaría los restaurantes por su distancia a un punto perdido
-# en la sierra. Descartándolo, la consulta cae al repliegue honesto.
-_BBOX_JAEN: tuple[float, float, float, float] = (37.68, 37.86, -3.90, -3.70)
 
 # Número máximo de palabras que se leen detrás de un marcador locativo.
 _MAX_PALABRAS_REFERENCIA: int = 6
@@ -223,16 +213,6 @@ def _sin_acentos(texto: str) -> str:
     )
 
 
-def _dentro_de_jaen(lat: float, lon: float) -> bool:
-    """Comprueba que unas coordenadas caen dentro del marco de Jaén."""
-    lat_min, lat_max, lon_min, lon_max = _BBOX_JAEN
-    return lat_min <= lat <= lat_max and lon_min <= lon <= lon_max
-
-
-# ---------------------------------------------------------------------------
-# 1. Extracción de la frase locativa
-# ---------------------------------------------------------------------------
-
 def extraer_referencia_locativa(texto: str) -> str | None:
     """
     Devuelve la zona o el monumento que el turista usa como referencia.
@@ -339,7 +319,7 @@ def _construir_mapa_referencias() -> dict[str, dict]:
             continue
 
         lat, lon = float(lat), float(lon)
-        if not _dentro_de_jaen(lat, lon):
+        if not dentro_de_jaen(lat, lon):
             # Se anota la clave, no se olvida sin más: si el turista nombra
             # justo una de estas, hay que poder decirle que el sitio se
             # conoce pero sus coordenadas no sirven, en vez de callarse y

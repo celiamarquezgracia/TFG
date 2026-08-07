@@ -58,6 +58,10 @@ from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from agents.state import AgentState
+from services.formateador_itinerario import (
+    ID_MENSAJE_ITINERARIO,
+    resumen_itinerario,
+)
 from services.motor_busqueda_geo import buscar_por_cercania
 
 load_dotenv()
@@ -816,25 +820,19 @@ def agente_itinerario(state: AgentState) -> dict:
     itinerario_dict = _itinerario_a_dict(itinerario_generado)
 
     # -- 8. Construir mensaje informativo para el turista -------------------
-    dias_generados = list(itinerario_dict["dias"].keys())
-    num_actividades = sum(
-        len(actvs) for actvs in itinerario_dict["dias"].values()
-    )
+    # Este mensaje es PROVISIONAL: cuenta las paradas del borrador, y el
+    # validador todavía va a completar los días que el LLM ha dejado a medias.
+    # Se emite con un id fijo para que el validador lo sustituya con el
+    # recuento definitivo en lugar de añadir un segundo mensaje.
+    # El modo viaja DENTRO del itinerario porque el validador vuelve a redactar
+    # este mensaje y no tiene otra forma de saber si el turista pedía un plan
+    # nuevo o una edición: para cuando se ejecuta, 'itinerario_actual' ya es el
+    # plan recién generado y el anterior se ha perdido.
+    itinerario_dict["edicion"] = hay_itinerario_previo
 
-    if hay_itinerario_previo:
-        contenido_aviso = (
-            f"✅ He actualizado tu itinerario por **{destino}** "
-            f"con los cambios solicitados. "
-            f"El plan cubre **{len(dias_generados)} día(s)** "
-            f"({', '.join(dias_generados)}) con {num_actividades} actividades en total."
-        )
-    else:
-        contenido_aviso = (
-            f"✅ He generado tu itinerario por **{destino}** "
-            f"para **{len(dias_generados)} día(s)** "
-            f"({', '.join(dias_generados)}) con {num_actividades} actividades. "
-            f"¡Espero que disfrutes la visita! Puedes pedirme cambios cuando quieras."
-        )
+    contenido_aviso = resumen_itinerario(
+        destino, itinerario_dict["dias"], actualizado=hay_itinerario_previo
+    )
 
     logger.info("[ItineraryAgent] Completado. %s", contenido_aviso[:80])
 
@@ -843,5 +841,7 @@ def agente_itinerario(state: AgentState) -> dict:
         "itinerario_actual":     itinerario_dict,
         "contexto_recuperado":   textos_chunks,
         "candidatos_itinerario": candidatos,
-        "messages":              [AIMessage(content=contenido_aviso)],
+        "messages":              [
+            AIMessage(content=contenido_aviso, id=ID_MENSAJE_ITINERARIO)
+        ],
     }

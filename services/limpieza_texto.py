@@ -72,6 +72,10 @@ _ETIQUETAS_A_PROSA: tuple[tuple[str, str], ...] = (
     (r"Tipos de comidas\s*,?\s*",         "sirve "),
     (r"Servicios\s*:\s*",                 "ofrece "),
     (r"Rango de precio\s*:\s*",           "precio "),
+    # "Horario:" NO se elimina, a propósito. El scraper metió bajo ese campo
+    # el texto de presentación de algunos monumentos, así que la etiqueta
+    # aparece encabezando descripciones que no hablan de horarios. Se probó a
+    # quitarla y se decidió dejarla: el campo indica de dónde sale el dato.
     (r"Caracter[ií]sticas\s*:\s*",        ""),
     (r"Descripci[oó]n\s*:\s*",            ""),
     (r"VENTAJAS\s*,?\s*",                 ""),

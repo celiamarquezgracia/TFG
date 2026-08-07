@@ -1,3 +1,15 @@
+# Identificador del mensaje con el que se le anuncia el plan al turista.
+#
+# Lo emite el PLANIFICADOR y lo vuelve a emitir el VALIDADOR con el mismo id,
+# de modo que el reducer 'add_messages' de LangGraph lo sustituya en lugar de
+# añadir un segundo mensaje. Hace falta porque el recuento cambia entre los dos
+# nodos: el planificador aprovecha muy pocas de las entidades que se le ofrecen
+# —en una ejecución real, 4 actividades para un plan de tres días— y es el
+# validador el que completa los días hasta las 21 paradas que acaba viendo el
+# turista. Sin esta sustitución, el mensaje anunciaba 4 mientras el panel
+# mostraba 21.
+ID_MENSAJE_ITINERARIO: str = "itinerario-resumen"
+
 _TIPO_EMOJI: dict[str, str] = {
     "lugar":       "🏛️",
     "restaurante": "🍴",
@@ -12,6 +24,50 @@ _TIPO_ETIQUETA: dict[str, str] = {
 
 # Velocidad media a pie asumida para estimar el tiempo de desplazamiento
 _VELOCIDAD_PASO_KM_MIN: float = 5.0 / 60.0  # 5 km/h → 0.0833 km/min
+
+
+def resumen_itinerario(destino, dias, actualizado=False):
+    """
+    Redacta el mensaje con el que se le anuncia el plan al turista.
+
+    Vive aquí, y no en un agente, porque lo escriben dos nodos distintos: el
+    planificador con su borrador y el validador con el plan definitivo, que es
+    el que ve el turista en el panel. Contar en un solo sitio evita que los dos
+    números se separen.
+
+    Se habla de "paradas" y no de "actividades" para usar la misma palabra que
+    la cabecera del panel lateral.
+
+    Parámetros
+    ----------
+    destino     : str   Ciudad del viaje.
+    dias        : dict  {nombre del día: [actividades]}.
+    actualizado : bool  True si se está editando un plan anterior.
+
+    Retorna
+    -------
+    str  Mensaje en Markdown.
+    """
+    nombres_dias = list(dias.keys())
+    paradas = sum(len(actividades) for actividades in dias.values())
+
+    plural_dia    = "s" if len(nombres_dias) != 1 else ""
+    plural_parada = "s" if paradas != 1 else ""
+    detalle = (
+        f"**{len(nombres_dias)} día{plural_dia}** ({', '.join(nombres_dias)}) "
+        f"con {paradas} parada{plural_parada}"
+    )
+
+    if actualizado:
+        return (
+            f"✅ He actualizado tu itinerario por **{destino}** con los cambios "
+            f"solicitados. El plan cubre {detalle}."
+        )
+
+    return (
+        f"✅ He generado tu itinerario por **{destino}** para {detalle}. "
+        f"¡Espero que disfrutes la visita! Puedes pedirme cambios cuando quieras."
+    )
 
 
 def _linea_desplazamiento(distancia_km):

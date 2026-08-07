@@ -38,13 +38,18 @@ Dependencias:
   - services.motor_busqueda_geo   (normalizar_nombre_entidad)
 """
 
+import itertools
 import logging
 import re
 import unicodedata
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 
-from services.geo_utils import calcular_distancia_haversine
+from services.formateador_itinerario import (
+    ID_MENSAJE_ITINERARIO,
+    resumen_itinerario,
+)
+from services.geo_utils import calcular_distancia_haversine, dentro_de_jaen
 from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
@@ -79,6 +84,28 @@ _MINUTOS_TRASLADO = 30
 # la tarde), así que no genera visitas que luego haya que descartar.
 _VISITAS_POR_DIA = 4
 _COMIDAS_POR_DIA = 2
+
+# Tope de visitas que se reordenan probando TODAS las permutaciones. Con 6 son
+# 720 ordenaciones, cuestión de milisegundos, y el resultado es el óptimo en
+# vez de una aproximación voraz. Un día no llega a tener más: el reparto
+# horario recorta antes por falta de hueco.
+_MAX_VISITAS_PERMUTABLES = 6
+
+# Distancia por debajo de la cual dos paradas se consideran el mismo sitio.
+#
+# El valor sale de mirar la distribución real de distancias entre las 42
+# entidades de tipo 'lugar' con coordenadas fiables. Los pares que quedarían
+# fusionados según el umbral son: 10 a 0 m, 13 a 25 m, 17 a 50 m, 18 a 75 m,
+# 22 a 100 m y 45 a 150 m. Hasta 100 m la cifra crece despacio y a partir de
+# ahí se dispara, de modo que 50 m recoge el complejo del Palacio de
+# Villardompardo entero —los Baños Árabes en el mismo punto, el Museo de Artes
+# y Costumbres Populares a 16 m y el propio palacio a 30 m— sin llegar a
+# fusionar la Plaza del Pósito con la Plaza Deán Mazas, que distan 85 m y son
+# dos plazas distintas.
+#
+# Es una cura por código de un problema de los datos: lo limpio sería unificar
+# esas entidades en el JSON y reindexar.
+_METROS_MISMO_SITIO = 50.0
 
 # Ventana en la que se pueden colocar VISITAS.
 _INICIO_JORNADA = 9 * 60           # 09:00
@@ -269,6 +296,223 @@ def _seleccionar_comidas(
     return seleccion
 
 
+def _bloques_visitas(
+    hay_almuerzo: bool,
+    hay_cena: bool,
+    inicio_dia: int,
+    fin_dia: int,
+) -> list[tuple[int, int]]:
+    """
+    Devuelve los tramos del día en los que caben visitas.
+
+    Son dos: la mañana hasta el almuerzo y la tarde entre el almuerzo y la
+    cena. Se recortan a la ventana real del viaje, de modo que quien llega por
+    la tarde no tiene bloque de mañana y quien se va pronto no tiene el de
+    tarde. Los tramos que no dan ni para una visita se descartan.
+
+    Vive aparte porque lo necesitan dos pasos distintos: el reparto horario,
+    que coloca las visitas, y la reordenación por ruta, que necesita saber
+    cuántas caben antes del almuerzo para repartirlas entre los dos tramos.
+
+    Parámetros
+    ----------
+    hay_almuerzo : bool  Si el día tiene almuerzo programado.
+    hay_cena     : bool  Si el día tiene cena programada.
+    inicio_dia   : int   Minuto a partir del cual se puede programar.
+    fin_dia      : int   Minuto hasta el que se puede programar.
+
+    Retorna
+    -------
+    list[tuple[int, int]]  Tramos (inicio, fin) en minutos.
+    """
+    duracion = _DURACION_POR_TIPO["lugar"]
+
+    fin_manana   = _FRANJA_ALMUERZO[0] if hay_almuerzo else _FRANJA_CENA[0]
+    tope_visitas = min(fin_dia, _FIN_JORNADA)
+
+    bloques: list[tuple[int, int]] = [
+        (max(inicio_dia, _INICIO_JORNADA), min(fin_manana, tope_visitas)),
+    ]
+
+    if hay_almuerzo:
+        inicio_tarde = (
+            _FRANJA_ALMUERZO[0] + _DURACION_POR_TIPO["restaurante"] + _MINUTOS_TRASLADO
+        )
+        fin_tarde = _FRANJA_CENA[0] if hay_cena else _FIN_JORNADA
+        bloques.append((max(inicio_tarde, inicio_dia), min(fin_tarde, tope_visitas)))
+
+    return [(i, f) for i, f in bloques if f - i >= duracion]
+
+
+def _capacidad_manana(
+    hay_almuerzo: bool,
+    hay_cena: bool,
+    inicio_dia: int,
+    fin_dia: int,
+) -> int:
+    """
+    Cuántas visitas caben en el primer tramo del día, antes del almuerzo.
+
+    Es el punto de corte que separa las visitas de la mañana de las de la
+    tarde, y la reordenación por ruta lo necesita para saber por dónde parte
+    la secuencia al insertar el almuerzo como anclaje.
+
+    Retorna
+    -------
+    int  Número de visitas que caben en el tramo de mañana.
+    """
+    bloques = _bloques_visitas(hay_almuerzo, hay_cena, inicio_dia, fin_dia)
+    if not bloques:
+        return 0
+
+    inicio, fin = bloques[0]
+    paso = _DURACION_POR_TIPO["lugar"] + _MINUTOS_TRASLADO
+    caben = 0
+    instante = inicio
+    while instante + _DURACION_POR_TIPO["lugar"] <= fin:
+        caben += 1
+        instante += paso
+    return caben
+
+
+def _coordenadas_fiables(
+    nombre: str,
+    mapa: dict[str, tuple[float, float]],
+) -> tuple[float, float] | None:
+    """
+    Devuelve las coordenadas de una entidad solo si son creíbles.
+
+    Es 'buscar_coordenadas' con una comprobación añadida: que el punto caiga
+    dentro del marco geográfico de Jaén. La geocodificación automática dejó
+    doce entidades mal situadas, y la Plaza de la Constitución —una plaza del
+    centro— figura a más de treinta kilómetros. Sin este filtro, que el
+    planificador incluyera una de ellas metía en el itinerario un tramo de 35
+    km entre dos paradas que están a cinco minutos andando.
+
+    Cuando las coordenadas no son fiables se devuelve None, que es como se
+    tratan las entidades que directamente no las tienen: no se inventa una
+    distancia.
+
+    Parámetros
+    ----------
+    nombre : str   Nombre de la entidad tal como aparece en el itinerario.
+    mapa   : dict  Mapa devuelto por 'construir_mapa_coordenadas'.
+
+    Retorna
+    -------
+    tuple[float, float] | None  Coordenadas fiables, o None.
+    """
+    coords = buscar_coordenadas(nombre, mapa)
+    if coords is None or not dentro_de_jaen(coords[0], coords[1]):
+        return None
+    return coords
+
+
+def _longitud_ruta(
+    puntos: list[tuple[float, float] | None],
+) -> float:
+    """
+    Suma las distancias entre puntos consecutivos, saltándose los huecos.
+
+    Las paradas sin coordenadas fiables no rompen la cadena: se ignoran y el
+    tramo se mide entre las dos que sí las tienen. De lo contrario, un solo
+    monumento sin geolocalizar dejaría el resto del día sin ordenar.
+
+    Parámetros
+    ----------
+    puntos : list[tuple[float, float] | None]  Coordenadas en orden de visita.
+
+    Retorna
+    -------
+    float  Kilómetros totales del recorrido.
+    """
+    total = 0.0
+    anterior: tuple[float, float] | None = None
+
+    for punto in puntos:
+        if punto is None:
+            continue
+        if anterior is not None:
+            total += calcular_distancia_haversine(
+                anterior[0], anterior[1], punto[0], punto[1]
+            )
+        anterior = punto
+
+    return total
+
+
+def _ordenar_visitas_por_ruta(
+    visitas: list[dict],
+    anclas: list[tuple[float, float] | None],
+    capacidad_manana: int,
+    mapa: dict[str, tuple[float, float]],
+) -> list[dict]:
+    """
+    Reordena las visitas de un día para minimizar el recorrido a pie.
+
+    Es la 'navegación indexada' del diseño: cada parada se elige en función de
+    dónde queda la anterior, en lugar de respetar el orden en que las escribió
+    el planificador, que no tiene ninguna noción del plano de la ciudad.
+
+    La reordenación NO es libre. Las comidas van a franja española fija y el
+    alojamiento cierra el día, así que actúan de anclajes: el recorrido que se
+    evalúa es
+
+        origen → visitas de mañana → almuerzo → visitas de tarde → cena → hotel
+
+    y solo se permutan las visitas entre esos puntos fijos. El alojamiento
+    entra en la cuenta aunque no se pueda mover: dejarlo fuera hacía que se
+    optimizara un recorrido distinto del que después se mide, y algún día
+    acababa siendo más largo que antes de reordenarlo.
+
+    Con seis visitas o menos se prueban TODAS las ordenaciones posibles (720
+    como mucho, cuestión de milisegundos), de modo que el resultado es el
+    óptimo y no una aproximación voraz. Por encima de ese número se conserva
+    el orden recibido: un día con siete visitas ya se recorta antes por falta
+    de hueco, así que el caso no llega a darse en la práctica.
+
+    Parámetros
+    ----------
+    visitas          : list[dict]  Actividades de tipo 'lugar' del día.
+    anclas           : list        Coordenadas de [origen, almuerzo, cena,
+                                   alojamiento], con None donde no haya ancla.
+    capacidad_manana : int         Cuántas visitas caben antes del almuerzo.
+    mapa             : dict        Mapa de coordenadas.
+
+    Retorna
+    -------
+    list[dict]  Las mismas visitas, en el orden que acorta el recorrido.
+    """
+    if len(visitas) < 2 or len(visitas) > _MAX_VISITAS_PERMUTABLES or not mapa:
+        return visitas
+
+    coords = [_coordenadas_fiables(v.get("nombre", ""), mapa) for v in visitas]
+
+    # Sin al menos dos paradas ubicables no hay nada que optimizar.
+    if sum(1 for c in coords if c is not None) < 2:
+        return visitas
+
+    origen, almuerzo, cena, hotel = (list(anclas) + [None] * 4)[:4]
+    corte = max(0, min(capacidad_manana, len(visitas)))
+
+    def recorrido(orden: tuple[int, ...]) -> float:
+        puntos: list[tuple[float, float] | None] = [origen]
+        puntos += [coords[i] for i in orden[:corte]]
+        puntos.append(almuerzo)
+        puntos += [coords[i] for i in orden[corte:]]
+        puntos.append(cena)
+        puntos.append(hotel)
+        return _longitud_ruta(puntos)
+
+    indices = tuple(range(len(visitas)))
+    mejor = min(itertools.permutations(indices), key=recorrido)
+
+    if mejor == indices:
+        return visitas
+
+    return [visitas[i] for i in mejor]
+
+
 def _repartir_visitas(
     visitas: list[dict],
     hay_almuerzo: bool,
@@ -302,20 +546,7 @@ def _repartir_visitas(
     duracion = _DURACION_POR_TIPO["lugar"]
     traslado = _MINUTOS_TRASLADO
 
-    # Los bloques se recortan a la ventana del día: si el turista llega por la
-    # tarde no hay bloque de mañana, y si se va pronto no hay bloque de tarde.
-    fin_manana = _FRANJA_ALMUERZO[0] if hay_almuerzo else _FRANJA_CENA[0]
-    tope_visitas = min(fin_dia, _FIN_JORNADA)
-    bloques: list[tuple[int, int]] = [
-        (max(inicio_dia, _INICIO_JORNADA), min(fin_manana, tope_visitas)),
-    ]
-    if hay_almuerzo:
-        # Tarde: desde que termina el almuerzo hasta la cena (o el fin del día).
-        inicio_tarde = _FRANJA_ALMUERZO[0] + _DURACION_POR_TIPO["restaurante"] + traslado
-        fin_tarde = _FRANJA_CENA[0] if hay_cena else _FIN_JORNADA
-        bloques.append((max(inicio_tarde, inicio_dia), min(fin_tarde, tope_visitas)))
-
-    bloques = [(i, f) for i, f in bloques if f - i >= duracion]
+    bloques = _bloques_visitas(hay_almuerzo, hay_cena, inicio_dia, fin_dia)
 
     colocadas: list[dict] = []
     pendientes = list(visitas)
@@ -336,6 +567,8 @@ def _completar_dia(
     candidatos: list[dict],
     usados: set[str],
     excluidas: set[str] | None = None,
+    mapa: dict[str, tuple[float, float]] | None = None,
+    ocupados: list[tuple[float, float]] | None = None,
 ) -> tuple[list[dict], int]:
     """
     Rellena un día escaso con entidades recuperadas que el LLM no aprovechó.
@@ -356,6 +589,10 @@ def _completar_dia(
                               Se actualiza in situ.
     excluidas   : set[str]    Claves que el turista ha rechazado y que, por
                               tanto, no deben reponerse aunque haya hueco.
+    mapa        : dict | None Mapa de coordenadas, para no reponer un sitio que
+                              ya está en el plan bajo otro nombre.
+    ocupados    : dict | None {tipo: [coordenadas]} ya presentes en el plan.
+                              Se actualiza in situ, igual que 'usados'.
 
     Retorna
     -------
@@ -379,11 +616,23 @@ def _completar_dia(
             if candidato.get("tipo") != tipo:
                 continue
 
-            clave = normalizar_nombre_entidad(candidato.get("nombre", ""))
+            nombre_candidato = candidato.get("nombre", "")
+            clave = normalizar_nombre_entidad(nombre_candidato)
             if not clave or clave in usados or clave in (excluidas or set()):
                 continue
 
+            # Rellenar con un sitio que ya está en el plan bajo otro nombre
+            # sería peor que dejar el hueco: el turista vería dos paradas de
+            # hora y media separadas por cero metros.
+            coords = _coordenadas_fiables(nombre_candidato, mapa) if mapa else None
+            del_tipo = ocupados.setdefault(tipo, []) if ocupados is not None else []
+            if _demasiado_cerca(coords, del_tipo):
+                continue
+
             usados.add(clave)
+            if coords is not None:
+                del_tipo.append(coords)
+
             completadas.append({
                 "hora":        "",          # la asigna el reparto horario
                 "tipo":        tipo,
@@ -427,6 +676,8 @@ def _reconstruir_dia(
     actividades: list[dict],
     inicio_dia: int = _INICIO_JORNADA,
     fin_dia: int = _FIN_DIA,
+    mapa: dict[str, tuple[float, float]] | None = None,
+    origen: tuple[float, float] | None = None,
 ) -> tuple[list[dict], list[str]]:
     """
     Aplica todas las reglas de composición a las actividades de un día.
@@ -437,6 +688,12 @@ def _reconstruir_dia(
     inicio_dia  : int         Minuto a partir del cual empieza la jornada.
                               Distinto de 09:00 cuando el turista llega tarde.
     fin_dia     : int         Minuto en el que termina la jornada.
+    mapa        : dict | None Mapa de coordenadas. Si se indica, las visitas se
+                              reordenan para acortar el recorrido a pie.
+    origen      : tuple | None
+                  Punto desde el que arranca el día: la ubicación del turista
+                  el primer día, y el alojamiento de la noche anterior en los
+                  siguientes.
 
     Retorna
     -------
@@ -462,6 +719,33 @@ def _reconstruir_dia(
 
     hay_almuerzo = any(_a_minutos(c["hora"]) == _FRANJA_ALMUERZO[0] for c in comidas_ok)
     hay_cena     = any(_a_minutos(c["hora"]) == _FRANJA_CENA[0]     for c in comidas_ok)
+
+    # -- Navegación indexada: cada visita se elige por dónde queda la anterior
+    # Va ANTES del reparto horario porque este consume la lista en orden: las
+    # primeras llenan la mañana y el resto la tarde, así que reordenar aquí
+    # decide a la vez el orden y en qué bloque cae cada parada.
+    if mapa:
+        almuerzo = next(
+            (c for c in comidas_ok if _a_minutos(c["hora"]) == _FRANJA_ALMUERZO[0]),
+            None,
+        )
+        cena = next(
+            (c for c in comidas_ok if _a_minutos(c["hora"]) == _FRANJA_CENA[0]),
+            None,
+        )
+        anclas = [
+            origen,
+            _coordenadas_fiables(almuerzo.get("nombre", ""), mapa) if almuerzo else None,
+            _coordenadas_fiables(cena.get("nombre", ""), mapa) if cena else None,
+            # El alojamiento cierra el día: no se mueve, pero su tramo cuenta.
+            _coordenadas_fiables(hoteles[0].get("nombre", ""), mapa) if hoteles else None,
+        ]
+        visitas_ordenadas = _ordenar_visitas_por_ruta(
+            visitas, anclas, _capacidad_manana(hay_almuerzo, hay_cena, inicio_dia, fin_dia), mapa
+        )
+        if visitas_ordenadas is not visitas:
+            correcciones.append("visitas reordenadas para acortar el recorrido")
+        visitas = visitas_ordenadas
 
     # -- Regla 5: reprogramar las visitas para que no solapen ---------------
     visitas_ok, descartadas = _repartir_visitas(
@@ -811,42 +1095,116 @@ def _unificar_hotel(
     return noches, anadido
 
 
-def _eliminar_repetidos(dias: dict[str, list[dict]]) -> tuple[dict[str, list[dict]], int]:
+def _demasiado_cerca(
+    coords: tuple[float, float] | None,
+    ocupados: list[tuple[float, float]],
+) -> bool:
+    """
+    Indica si un punto coincide con otro ya incluido en el itinerario.
+
+    Es la deduplicación POR POSICIÓN, que hace falta porque la de por nombre no
+    llega: "Catedral de la Asunción" y "Pasear por la Plaza de Santa María"
+    son claves distintas y están indexadas en las MISMAS coordenadas, así que
+    el plan mandaba a las dos como paradas separadas de hora y media cada una.
+
+    No es un caso aislado. De las 42 entidades de tipo 'lugar' con coordenadas
+    fiables hay cuatro grupos que ocupan un punto idéntico —San Ildefonso con
+    tres nombres, el Camarín de Jesús con tres, los Baños Árabes con tres y la
+    Catedral con dos—, más el Museo de Artes y Costumbres Populares a 16 m y
+    el Palacio de Villardompardo a 30 m, que son el mismo edificio.
+
+    La comparación se hace SOLO ENTRE PARADAS DEL MISMO TIPO. Sin esa
+    condición se descartaban monumentos por estar pegados a un restaurante:
+    el Bagá y la Basílica de San Ildefonso distan 37 metros, y el plan perdía
+    la basílica por haber colocado antes el restaurante. Un bar junto a una
+    iglesia no es la iglesia; el problema que se quiere resolver es que la
+    misma entidad esté indexada con varios nombres, y eso ocurre dentro de un
+    tipo, no entre tipos.
+
+    Parámetros
+    ----------
+    coords   : tuple | None  Coordenadas de la parada candidata.
+    ocupados : list          Coordenadas ya aceptadas DE ESE MISMO TIPO.
+
+    Retorna
+    -------
+    bool  True si la parada repite un punto ya presente en el plan.
+    """
+    if coords is None:
+        return False
+
+    return any(
+        calcular_distancia_haversine(coords[0], coords[1], lat, lon) * 1000
+        <= _METROS_MISMO_SITIO
+        for lat, lon in ocupados
+    )
+
+
+def _eliminar_repetidos(
+    dias: dict[str, list[dict]],
+    mapa: dict[str, tuple[float, float]] | None = None,
+) -> tuple[dict[str, list[dict]], int]:
     """
     Elimina entidades repetidas en el conjunto del itinerario.
 
-    La comparación usa la misma normalización que el motor de búsqueda, así
-    que "Basílica de San Ildefonso" y "Admirar la Basílica de San Ildefonso"
-    cuentan como la misma parada. Se conserva siempre la primera aparición.
+    Se descarta por dos motivos. Por NOMBRE, con la misma normalización que el
+    motor de búsqueda, así que "Basílica de San Ildefonso" y "Admirar la
+    Basílica de San Ildefonso" cuentan como la misma parada. Y por POSICIÓN,
+    porque las fuentes scrapeadas indexaron varios sitios con nombres que no
+    se parecen en nada y las mismas coordenadas exactas.
+
+    Se conserva siempre la primera aparición.
 
     Parámetros
     ----------
     dias : dict[str, list[dict]]  Itinerario por días.
+    mapa : dict | None            Mapa de coordenadas. Sin él solo se compara
+                                  por nombre, como antes.
 
     Retorna
     -------
     tuple[dict[str, list[dict]], int]  Itinerario limpio y número de descartes.
     """
     vistos: set[str] = set()
+    ocupados: dict[str, list[tuple[float, float]]] = {}
     limpio: dict[str, list[dict]] = {}
     descartados = 0
 
     for dia, actividades in dias.items():
         conservadas: list[dict] = []
         for actividad in actividades:
-            clave = normalizar_nombre_entidad(actividad.get("nombre", ""))
-            # El hotel puede repetirse: se duerme varias noches en el mismo sitio.
-            if actividad.get("tipo") != "hotel" and clave in vistos:
+            nombre = actividad.get("nombre", "")
+            tipo   = actividad.get("tipo", "")
+            clave  = normalizar_nombre_entidad(nombre)
+
+            # El hotel puede repetirse: se duerme varias noches en el mismo
+            # sitio, y además está en el punto donde acaba cada jornada.
+            if tipo == "hotel":
+                vistos.add(clave)
+                conservadas.append(actividad)
+                continue
+
+            coords = _coordenadas_fiables(nombre, mapa) if mapa else None
+            del_tipo = ocupados.setdefault(tipo, [])
+
+            if clave in vistos or _demasiado_cerca(coords, del_tipo):
                 descartados += 1
                 continue
+
             vistos.add(clave)
+            if coords is not None:
+                del_tipo.append(coords)
             conservadas.append(actividad)
+
         limpio[dia] = conservadas
 
     return limpio, descartados
 
 
-def _recalcular_distancias(dias: dict[str, list[dict]]) -> int:
+def _recalcular_distancias(
+    dias: dict[str, list[dict]],
+    mapa: dict[str, tuple[float, float]] | None = None,
+) -> int:
     """
     Recalcula 'distancia_desde_anterior_km' sobre el orden ya definitivo.
 
@@ -863,7 +1221,8 @@ def _recalcular_distancias(dias: dict[str, list[dict]]) -> int:
     -------
     int  Número de tramos con distancia real (> 0 km).
     """
-    mapa = construir_mapa_coordenadas()
+    if mapa is None:
+        mapa = construir_mapa_coordenadas()
     if not mapa:
         logger.warning("[ValidatorAgent] Sin mapa de coordenadas: distancias a 0.")
         return 0
@@ -874,7 +1233,10 @@ def _recalcular_distancias(dias: dict[str, list[dict]]) -> int:
         coords_anterior: tuple[float, float] | None = None
 
         for actividad in actividades:
-            coords = buscar_coordenadas(actividad.get("nombre", ""), mapa)
+            # Coordenadas comprobadas: una entidad mal geocodificada metía en
+            # el itinerario un tramo de decenas de kilómetros entre dos
+            # paradas del centro.
+            coords = _coordenadas_fiables(actividad.get("nombre", ""), mapa)
 
             if coords_anterior is None or coords is None:
                 actividad["distancia_desde_anterior_km"] = 0.0
@@ -891,6 +1253,40 @@ def _recalcular_distancias(dias: dict[str, list[dict]]) -> int:
                 coords_anterior = coords
 
     return tramos
+
+
+def _ultima_parada_ubicable(
+    dias: dict[str, list[dict]],
+    mapa: dict[str, tuple[float, float]],
+) -> tuple[str, tuple[float, float]] | None:
+    """
+    Localiza la última parada del itinerario que tenga coordenadas fiables.
+
+    Se recorre hacia atrás porque el cierre del día suele ser el alojamiento,
+    y si ese no se puede situar interesa la anterior antes que rendirse.
+
+    Parámetros
+    ----------
+    dias : dict[str, list[dict]]  Itinerario ya corregido.
+    mapa : dict                   Mapa de coordenadas.
+
+    Retorna
+    -------
+    tuple[str, tuple[float, float]] | None
+        Nombre y coordenadas de la última parada ubicable, o None si el plan
+        está vacío o ninguna parada tiene coordenadas utilizables.
+    """
+    if not mapa:
+        return None
+
+    for actividades in reversed(list(dias.values())):
+        for actividad in reversed(actividades):
+            nombre = actividad.get("nombre", "")
+            coords = _coordenadas_fiables(nombre, mapa)
+            if coords is not None:
+                return nombre, coords
+
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -1007,10 +1403,15 @@ def agente_validador(state):
     if tipos_corregidos:
         correcciones_totales.append(f"{tipos_corregidos} tipo(s) de parada corregidos")
 
+    # El mapa se construye UNA vez: recorre la colección entera y lo necesitan
+    # la deduplicación por posición, la reordenación por ruta de cada día y el
+    # cálculo final de distancias.
+    mapa_coords = construir_mapa_coordenadas()
+
     # -- 2. Entidades repetidas en todo el plan ----------------------------
     # Se hace ANTES de componer: si se quitaran paradas después, un día podría
     # quedarse con más comidas que visitas y romper la invariante ya aplicada.
-    dias_sin_repes, descartados = _eliminar_repetidos(dias)
+    dias_sin_repes, descartados = _eliminar_repetidos(dias, mapa_coords)
     if descartados:
         correcciones_totales.append(f"{descartados} parada(s) repetida(s) eliminada(s)")
 
@@ -1042,6 +1443,33 @@ def agente_validador(state):
     dias_corregidos: dict[str, list[dict]] = {}
     anadidas_totales = 0
 
+    # Puntos que el plan ya ocupa, agrupados POR TIPO. El relleno no debe
+    # reponer un sitio que ya está presente con otro nombre y las mismas
+    # coordenadas, pero un restaurante y un monumento vecinos son cosas
+    # distintas aunque compartan acera.
+    puntos_ocupados: dict[str, list[tuple[float, float]]] = {}
+    for actividades_dia in dias_sin_repes.values():
+        for actividad_previa in actividades_dia:
+            tipo_previo = actividad_previa.get("tipo", "")
+            if tipo_previo == "hotel":
+                continue
+            coords_previas = _coordenadas_fiables(
+                actividad_previa.get("nombre", ""), mapa_coords
+            )
+            if coords_previas is not None:
+                puntos_ocupados.setdefault(tipo_previo, []).append(coords_previas)
+
+    # Punto desde el que arranca cada día. El primero sale de donde esté el
+    # turista; los siguientes, del alojamiento de la noche anterior. Es la
+    # 'navegación indexada' del diseño: el origen avanza con el plan en vez de
+    # quedarse clavado en el punto de la consulta inicial.
+    ubicacion = state.get("ubicacion_actual") or {}
+    origen_dia: tuple[float, float] | None = (
+        (ubicacion["lat"], ubicacion["lon"])
+        if ubicacion.get("lat") is not None and ubicacion.get("lon") is not None
+        else None
+    )
+
     for indice, (dia, actividades) in enumerate(dias_sin_repes.items()):
         es_primero = indice == 0
         es_ultimo  = indice == len(nombres_dias) - 1
@@ -1050,13 +1478,23 @@ def agente_validador(state):
         fin_dia    = salida  if (es_ultimo  and salida  is not None) else _FIN_DIA
 
         completadas, anadidas = _completar_dia(
-            list(actividades), candidatos, usados, rechazadas
+            list(actividades), candidatos, usados, rechazadas,
+            mapa_coords, puntos_ocupados,
         )
         anadidas_totales += anadidas
 
-        corregidas, correcciones = _reconstruir_dia(completadas, inicio_dia, fin_dia)
+        corregidas, correcciones = _reconstruir_dia(
+            completadas, inicio_dia, fin_dia, mapa_coords, origen_dia
+        )
         dias_corregidos[dia] = corregidas
         correcciones_totales.extend(f"{dia}: {c}" for c in correcciones)
+
+        # El día siguiente empieza donde acabó este.
+        for actividad in reversed(corregidas):
+            coords = _coordenadas_fiables(actividad.get("nombre", ""), mapa_coords)
+            if coords is not None:
+                origen_dia = coords
+                break
 
     if anadidas_totales:
         correcciones_totales.append(
@@ -1083,7 +1521,7 @@ def agente_validador(state):
         correcciones_totales.append(f"{descripciones} descripción(es) tomadas del contexto")
 
     # -- 6. Distancias sobre el orden definitivo ---------------------------
-    tramos = _recalcular_distancias(dias_corregidos)
+    tramos = _recalcular_distancias(dias_corregidos, mapa_coords)
     logger.info("[ValidatorAgent] %d tramo(s) con distancia real calculada.", tramos)
 
     # -- 7. Horarios de apertura -------------------------------------------
@@ -1101,6 +1539,38 @@ def agente_validador(state):
     else:
         logger.info("[ValidatorAgent] El itinerario ya cumplía todas las restricciones.")
 
-    return {
+    # La última parada del plan queda como ubicación del turista. Así, una
+    # pregunta de seguimiento al agente geo ("¿y dónde ceno?") mide desde donde
+    # termina el itinerario y no desde el punto en el que se pidió el plan.
+    # El plan que ve el turista es este, no el borrador del planificador, así
+    # que el mensaje que lo anuncia se rehace aquí con el recuento definitivo.
+    # Va con el MISMO id que emitió el planificador: 'add_messages' sustituye
+    # el mensaje en lugar de añadir uno nuevo. Sin esto, el aviso hablaba de
+    # las 4 paradas del borrador mientras el panel mostraba las 21 finales.
+    salida_estado: dict = {
         "itinerario_actual": {**itinerario, "dias": dias_corregidos},
+        "messages": [AIMessage(
+            content=resumen_itinerario(
+                itinerario.get("destino", "Jaén"),
+                dias_corregidos,
+                actualizado=bool(itinerario.get("edicion")),
+            ),
+            id=ID_MENSAJE_ITINERARIO,
+        )],
     }
+
+    ultima = _ultima_parada_ubicable(dias_corregidos, mapa_coords)
+    if ultima is not None:
+        nombre_ultima, (lat_ultima, lon_ultima) = ultima
+        salida_estado["ubicacion_actual"] = {
+            "lat":    lat_ultima,
+            "lon":    lon_ultima,
+            "nombre": nombre_ultima,
+            "origen": "itinerario",
+        }
+        logger.info(
+            "[ValidatorAgent] Ubicación avanzada a la última parada: '%s'.",
+            nombre_ultima,
+        )
+
+    return salida_estado

@@ -249,6 +249,15 @@ _REFERENCIA_POR_DEFECTO = (
     "la primera frase: has tomado ese punto como partida."
 )
 
+# Tercer caso: el turista tiene un itinerario y no ha nombrado ninguna zona.
+# La referencia es la última parada de su plan, que no es una suposición como
+# el centro histórico ni algo que acabe de decir: hay que nombrarla como lo
+# que es, o el turista no entiende de dónde salen las distancias.
+_REFERENCIA_ITINERARIO = (
+    "{nombre}, que es la última parada de su itinerario. Menciónalo así, para "
+    "que entienda que las distancias salen del final de su plan."
+)
+
 # Respuesta cuando el turista sí nombra una zona pero no se puede situar en el
 # mapa. No se invoca al LLM: con un contexto calculado desde el sitio
 # equivocado, cualquier respuesta suya sería una recomendación con distancias
@@ -632,10 +641,10 @@ def agente_geo(state: AgentState) -> dict:
     lat_turista    = ubicacion.get("lat", PUNTO_POR_DEFECTO["lat"])
     lon_turista    = ubicacion.get("lon", PUNTO_POR_DEFECTO["lon"])
     nombre_origen  = ubicacion.get("nombre", PUNTO_POR_DEFECTO["nombre"])
-    plantilla_ref  = (
-        _REFERENCIA_INDICADA if ubicacion.get("origen") == "mensaje"
-        else _REFERENCIA_POR_DEFECTO
-    )
+    plantilla_ref  = {
+        "mensaje":    _REFERENCIA_INDICADA,
+        "itinerario": _REFERENCIA_ITINERARIO,
+    }.get(ubicacion.get("origen", ""), _REFERENCIA_POR_DEFECTO)
 
     logger.info(
         "[GeoAgent] Punto de referencia: '%s' (lat=%.4f, lon=%.4f, origen=%s)",

@@ -20,6 +20,10 @@ observados en ejecución:
                        antes: es la comprobación de no regresión.
   5. PARADAS RECHAZADAS: lo que el turista descarta por su nombre no se repone
                        al rellenar los días, pero "añade X" sigue funcionando.
+  6. REORDENACIÓN POR RUTA: las visitas se reordenan para acortar el camino
+                       a pie, pero el recorrido NUNCA puede salir más largo
+                       que el original, y los anclajes (comidas en franja,
+                       alojamiento al cierre) no se mueven.
 
 Necesita ChromaDB en local (para el mapa de coordenadas), pero NO el servidor
 de modelos: no se llama al LLM en ningún momento.
@@ -36,7 +40,13 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 from langchain_core.messages import HumanMessage
 
-from agents.validator_agent import _entidades_rechazadas, agente_validador
+from agents.validator_agent import (
+    _entidades_rechazadas,
+    _recalcular_distancias,
+    _reconstruir_dia,
+    agente_validador,
+)
+from services.motor_busqueda_geo import construir_mapa_coordenadas
 
 ANCHO = 72
 
@@ -167,6 +177,94 @@ def main() -> None:
         obtenido = _entidades_rechazadas([HumanMessage(content=mensaje)], candidatos)
         fallos += comprobar(obtenido == esperado,
                             f"{sorted(obtenido)!s:28s} <- {mensaje[:46]!r}")
+
+    # -- 6. Navegación indexada: el recorrido no puede empeorar -------------
+    print(f"\n{'─' * ANCHO}\n  6. Reordenación por ruta\n{'─' * ANCHO}")
+
+    mapa = construir_mapa_coordenadas()
+    if not mapa:
+        print("  ⚠  ChromaDB no disponible: bloque omitido.")
+    else:
+        # Cuatro monumentos reales del centro, en un orden que zigzaguea a
+        # propósito: el Castillo está en el cerro y los otros tres abajo.
+        visitas = [
+            parada("09:00 - 10:30", "lugar", "Castillo de Santa Catalina"),
+            parada("11:00 - 12:30", "lugar", "Baños Árabes"),
+            parada("16:00 - 17:30", "lugar", "Mirador de la Cruz"),
+            parada("18:00 - 19:30", "lugar", "Basílica de San Ildefonso"),
+        ]
+        dia = visitas + [
+            parada("14:00 - 15:30", "restaurante", "Bagá"),
+            parada("21:00 - 22:30", "restaurante", "Yakibérico"),
+            parada("23:00 - 00:00", "hotel",       "Hotel Xauen"),
+        ]
+
+        sin_ruta,  _ = _reconstruir_dia(list(dia), mapa=None)
+        con_ruta,  _ = _reconstruir_dia(list(dia), mapa=mapa)
+
+        _recalcular_distancias({"lunes": sin_ruta},  mapa)
+        _recalcular_distancias({"lunes": con_ruta},  mapa)
+
+        km = lambda paradas: sum(p["distancia_desde_anterior_km"] for p in paradas)
+        km_sin, km_con = km(sin_ruta), km(con_ruta)
+        print(f"    recorrido sin reordenar: {km_sin:.2f} km")
+        print(f"    recorrido reordenado:    {km_con:.2f} km")
+
+        # La invariante que de verdad importa: NUNCA puede salir peor, porque
+        # el orden original está entre las permutaciones que se evalúan.
+        fallos += comprobar(km_con <= km_sin + 1e-9,
+                            "el recorrido reordenado no es más largo que el original")
+
+        # Los anclajes no se mueven: comidas en franja y hotel al cierre.
+        horas_comidas = [p["hora"][:5] for p in con_ruta if p["tipo"] == "restaurante"]
+        fallos += comprobar(sorted(horas_comidas) == ["14:00", "21:00"],
+                            "las comidas siguen en franja española")
+        fallos += comprobar(con_ruta[-1]["tipo"] == "hotel",
+                            "el alojamiento sigue cerrando el día")
+        fallos += comprobar(
+            {p["nombre"] for p in con_ruta} == {p["nombre"] for p in sin_ruta},
+            "no se añade ni se pierde ninguna parada al reordenar")
+
+    # -- 7. Un mismo sitio con varios nombres -------------------------------
+    print(f"\n{'─' * ANCHO}\n  7. Deduplicación por posición\n{'─' * ANCHO}")
+
+    if not construir_mapa_coordenadas():
+        print("  ⚠  ChromaDB no disponible: bloque omitido.")
+    else:
+        # Nombres DISTINTOS indexados en coordenadas idénticas o casi. Sin la
+        # deduplicación por posición el plan mandaba a las dos como paradas
+        # separadas de hora y media, a cero metros una de otra.
+        dias = validar(
+            {"Sábado": [
+                parada("09:00 - 10:30", "lugar", "Catedral de la Asunción"),
+                parada("11:00 - 12:30", "lugar", "Pasear por la Plaza de Santa María"),
+                parada("14:00 - 15:30", "restaurante", "Bagá"),
+                parada("16:00 - 17:30", "lugar", "Basílica de San Ildefonso"),
+                parada("18:00 - 19:30", "lugar", "Iglesia y plaza San Ildefonso"),
+                parada("19:00 - 20:30", "lugar", "Baños Árabes"),
+                parada("20:00 - 21:00", "lugar", "Palacio de Villardompardo"),
+                parada("21:00 - 22:30", "restaurante", "Yakibérico"),
+                parada("23:00 - 00:00", "hotel", "Hotel Xauen"),
+            ]},
+            "Organízame el sábado en Jaén",
+        )
+        resumir(dias)
+        nombres = {a["nombre"] for a in dias["Sábado"]}
+
+        for uno, otro in (
+            ("Catedral de la Asunción",   "Pasear por la Plaza de Santa María"),
+            ("Basílica de San Ildefonso", "Iglesia y plaza San Ildefonso"),
+            ("Baños Árabes",              "Palacio de Villardompardo"),
+        ):
+            fallos += comprobar(not {uno, otro} <= nombres,
+                                f"no coexisten «{uno[:26]}» y «{otro[:26]}»")
+
+        # El monumento NO debe caerse por tener un restaurante a 37 metros:
+        # la comparación de posición es solo entre paradas del mismo tipo.
+        fallos += comprobar("Basílica de San Ildefonso" in nombres,
+                            "San Ildefonso sobrevive pese al Bagá a 37 m")
+        fallos += comprobar("Bagá" in nombres,
+                            "el restaurante vecino también se conserva")
 
     print("\n" + "=" * ANCHO)
     if fallos:
