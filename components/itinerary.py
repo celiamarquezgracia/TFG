@@ -21,7 +21,11 @@ import html
 
 import streamlit as st
 
-from services.formateador_itinerario import formatear_itinerario_a_markdown
+from services.formateador_itinerario import (
+    formatear_itinerario_a_markdown,
+    minutos_libres,
+    texto_tiempo_libre,
+)
 
 # ---------------------------------------------------------------------------
 # Configuración
@@ -197,6 +201,17 @@ def render_panel_itinerario(itinerario: dict) -> None:
                 distancia = actividad.get("distancia_desde_anterior_km", 0.0) or 0.0
                 if i > 0 and distancia > 0:
                     bloques.append(_texto_tramo(float(distancia)))
+
+                # Los ratos sin nada programado se nombran en lugar de dejar un
+                # salto de horas sin explicación. No son paradas del plan: se
+                # calculan al pintar y no tocan el itinerario.
+                if i > 0:
+                    libres = minutos_libres(actividades[i - 1], actividad, distancia)
+                    if libres:
+                        bloques.append(
+                            f'<div class="jn-libre">{_esc(texto_tiempo_libre(libres))}'
+                            "</div>"
+                        )
 
                 bloques.append(
                     _html_parada(actividad, es_ultima=(i == len(actividades) - 1))

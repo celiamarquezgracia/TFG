@@ -54,6 +54,7 @@ from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
     construir_mapa_coordenadas,
+    construir_mapa_duraciones,
     normalizar_nombre_entidad,
 )
 from services.restricciones_tiempo import verificar_apertura
@@ -106,6 +107,31 @@ _MAX_VISITAS_PERMUTABLES = 6
 # Es una cura por código de un problema de los datos: lo limpio sería unificar
 # esas entidades en el JSON y reindexar.
 _METROS_MISMO_SITIO = 50.0
+
+# Tipos a los que se aplica la deduplicación por posición.
+#
+# SOLO los lugares, y esto no es una restricción menor. El problema que se
+# resuelve es que las guías scrapeadas titulan el mismo monumento de varias
+# formas ("Baños Árabes", "Palacio de Villadompardo (Baños Árabes)"), y eso
+# ocurre únicamente en el catálogo de lugares. Los restaurantes vienen de
+# TripAdvisor con nombres únicos, y en el centro de Jaén están literalmente
+# pegados: La Espuela a 15 m de La Maestra, Restaurante Plaza Vieja a 18 m de
+# Gastrobar Al Cielo, La Cruz Chica a 12 m de Los Barriles. Aplicarles el
+# filtro dejaba sin comidas los últimos días del plan, porque cada restaurante
+# colocado bloqueaba a todos sus vecinos: en un plan de tres días, el domingo
+# se quedaba sin almuerzo ni cena teniendo cinco candidatos libres.
+_TIPOS_CON_DEDUP_POSICION: frozenset[str] = frozenset({"lugar"})
+
+# Minutos que se reservan a un espacio abierto cuando no hay duración en los
+# datos. Una plaza o un mirador son sitios de paso: darles la hora y media de
+# un monumento dejaba el día lleno de huecos muertos.
+_MINUTOS_ESPACIO_ABIERTO = 20
+
+# Palabras que identifican un espacio abierto por el nombre de la parada.
+_PALABRAS_ESPACIO_ABIERTO: frozenset[str] = frozenset({
+    "plaza", "plazuela", "parque", "jardin", "jardines", "mirador",
+    "arco", "puerta", "fuente", "alameda", "bulevar", "paseo",
+})
 
 # Ventana en la que se pueden colocar VISITAS.
 _INICIO_JORNADA = 9 * 60           # 09:00
@@ -325,8 +351,9 @@ def _bloques_visitas(
     -------
     list[tuple[int, int]]  Tramos (inicio, fin) en minutos.
     """
-    duracion = _DURACION_POR_TIPO["lugar"]
-
+    # El tramo se conserva si da para la visita MÁS CORTA posible. Antes se
+    # exigía que cupiera hora y media, así que un hueco de 40 minutos se
+    # descartaba entero aunque pudieran encajar dos plazas de veinte.
     fin_manana   = _FRANJA_ALMUERZO[0] if hay_almuerzo else _FRANJA_CENA[0]
     tope_visitas = min(fin_dia, _FIN_JORNADA)
 
@@ -341,37 +368,74 @@ def _bloques_visitas(
         fin_tarde = _FRANJA_CENA[0] if hay_cena else _FIN_JORNADA
         bloques.append((max(inicio_tarde, inicio_dia), min(fin_tarde, tope_visitas)))
 
-    return [(i, f) for i, f in bloques if f - i >= duracion]
+    return [(i, f) for i, f in bloques if f - i >= _MINUTOS_ESPACIO_ABIERTO]
 
 
-def _capacidad_manana(
-    hay_almuerzo: bool,
-    hay_cena: bool,
-    inicio_dia: int,
-    fin_dia: int,
-) -> int:
+def _duracion_visita(nombre: str, duraciones: dict[str, int] | None) -> int:
     """
-    Cuántas visitas caben en el primer tramo del día, antes del almuerzo.
+    Minutos que se reservan para una visita concreta.
 
-    Es el punto de corte que separa las visitas de la mañana de las de la
-    tarde, y la reordenación por ruta lo necesita para saber por dónde parte
-    la secuencia al insertar el almuerzo como anclaje.
+    Prioridad: el dato real indexado y, si no lo hay, un valor por defecto
+    según lo que sea el sitio.
+
+    De las 79 entidades de tipo 'lugar' solo 35 traen la duración en la base.
+    Aplicar a todas las demás la hora y media de antes trataba igual a la
+    Plaza Deán Mazas que al Castillo de Santa Catalina. Los espacios abiertos
+    —plazas, parques, miradores, arcos, puertas y fuentes— son sitios de paso
+    y se les reservan veinte minutos; el resto conserva la hora y media, que
+    es una aproximación razonable (la mediana de las duraciones conocidas es
+    de una hora).
+
+    Es una heurística por el NOMBRE, y como tal puede fallar en algún caso;
+    el arreglo de fondo sería completar la duración en los datos.
+
+    Parámetros
+    ----------
+    nombre     : str          Nombre de la parada.
+    duraciones : dict | None  Mapa {clave canónica → minutos}.
 
     Retorna
     -------
-    int  Número de visitas que caben en el tramo de mañana.
+    int  Minutos de la visita.
     """
-    bloques = _bloques_visitas(hay_almuerzo, hay_cena, inicio_dia, fin_dia)
-    if not bloques:
-        return 0
+    if duraciones:
+        minutos = duraciones.get(normalizar_nombre_entidad(nombre))
+        if minutos:
+            return minutos
 
-    inicio, fin = bloques[0]
-    paso = _DURACION_POR_TIPO["lugar"] + _MINUTOS_TRASLADO
+    palabras = set(re.findall(r"\w+", _sin_acentos(nombre)))
+    if palabras & _PALABRAS_ESPACIO_ABIERTO:
+        return _MINUTOS_ESPACIO_ABIERTO
+
+    return _DURACION_POR_TIPO["lugar"]
+
+
+def _capacidad_bloque(duraciones: list[int], inicio: int, fin: int) -> int:
+    """
+    Cuántas visitas de la lista caben en un tramo, EN ESE ORDEN.
+
+    Con duraciones reales el número ya no es fijo: en la misma mañana caben
+    cuatro plazas de veinte minutos o una sola visita al Castillo. Por eso el
+    corte entre mañana y tarde depende de qué visitas sean y en qué orden
+    vayan, y hay que recalcularlo para cada ordenación que se evalúa.
+
+    Parámetros
+    ----------
+    duraciones : list[int]  Minutos de cada visita, en el orden previsto.
+    inicio     : int        Minuto en que empieza el tramo.
+    fin        : int        Minuto en que termina el tramo.
+
+    Retorna
+    -------
+    int  Cuántas de las primeras visitas caben.
+    """
     caben = 0
     instante = inicio
-    while instante + _DURACION_POR_TIPO["lugar"] <= fin:
+    for minutos in duraciones:
+        if instante + minutos > fin:
+            break
         caben += 1
-        instante += paso
+        instante += minutos + _MINUTOS_TRASLADO
     return caben
 
 
@@ -444,8 +508,9 @@ def _longitud_ruta(
 def _ordenar_visitas_por_ruta(
     visitas: list[dict],
     anclas: list[tuple[float, float] | None],
-    capacidad_manana: int,
+    bloque_manana: tuple[int, int] | None,
     mapa: dict[str, tuple[float, float]],
+    duraciones: dict[str, int] | None = None,
 ) -> list[dict]:
     """
     Reordena las visitas de un día para minimizar el recorrido a pie.
@@ -473,11 +538,15 @@ def _ordenar_visitas_por_ruta(
 
     Parámetros
     ----------
-    visitas          : list[dict]  Actividades de tipo 'lugar' del día.
-    anclas           : list        Coordenadas de [origen, almuerzo, cena,
-                                   alojamiento], con None donde no haya ancla.
-    capacidad_manana : int         Cuántas visitas caben antes del almuerzo.
-    mapa             : dict        Mapa de coordenadas.
+    visitas       : list[dict]  Actividades de tipo 'lugar' del día.
+    anclas        : list        Coordenadas de [origen, almuerzo, cena,
+                                alojamiento], con None donde no haya ancla.
+    bloque_manana : tuple | None (inicio, fin) del tramo de mañana. El corte
+                                entre mañana y tarde se calcula DENTRO de cada
+                                permutación, porque con duraciones reales
+                                depende de qué visitas vayan primero.
+    mapa          : dict        Mapa de coordenadas.
+    duraciones    : dict | None Duraciones reales indexadas.
 
     Retorna
     -------
@@ -493,9 +562,13 @@ def _ordenar_visitas_por_ruta(
         return visitas
 
     origen, almuerzo, cena, hotel = (list(anclas) + [None] * 4)[:4]
-    corte = max(0, min(capacidad_manana, len(visitas)))
+    minutos = [_duracion_visita(v.get("nombre", ""), duraciones) for v in visitas]
 
     def recorrido(orden: tuple[int, ...]) -> float:
+        corte = (
+            _capacidad_bloque([minutos[i] for i in orden], *bloque_manana)
+            if bloque_manana else 0
+        )
         puntos: list[tuple[float, float] | None] = [origen]
         puntos += [coords[i] for i in orden[:corte]]
         puntos.append(almuerzo)
@@ -519,6 +592,7 @@ def _repartir_visitas(
     hay_cena: bool,
     inicio_dia: int = _INICIO_JORNADA,
     fin_dia: int = _FIN_DIA,
+    duraciones: dict[str, int] | None = None,
 ) -> tuple[list[dict], int]:
     """
     Reprograma las visitas en los huecos libres alrededor de las comidas.
@@ -538,14 +612,13 @@ def _repartir_visitas(
     hay_cena     : bool        Si el día tiene cena programada.
     inicio_dia   : int         Minuto a partir del cual se puede programar.
     fin_dia      : int         Minuto hasta el que se puede programar.
+    duraciones   : dict | None Mapa {clave canónica → minutos} de las
+                               duraciones reales indexadas.
 
     Retorna
     -------
     tuple[list[dict], int]  Visitas recolocadas y número de descartes.
     """
-    duracion = _DURACION_POR_TIPO["lugar"]
-    traslado = _MINUTOS_TRASLADO
-
     bloques = _bloques_visitas(hay_almuerzo, hay_cena, inicio_dia, fin_dia)
 
     colocadas: list[dict] = []
@@ -553,11 +626,18 @@ def _repartir_visitas(
 
     for inicio_bloque, fin_bloque in bloques:
         instante = inicio_bloque
-        while pendientes and instante + duracion <= fin_bloque:
+        while pendientes:
+            # Cada parada dura lo suyo: media hora en San Bartolomé, dos en el
+            # Castillo. Antes se reservaba hora y media para todas, así que una
+            # visita de treinta minutos dejaba una hora muerta detrás.
+            minutos = _duracion_visita(pendientes[0].get("nombre", ""), duraciones)
+            if instante + minutos > fin_bloque:
+                break
+
             visita = dict(pendientes.pop(0))
-            visita["hora"] = _a_texto(instante, duracion)
+            visita["hora"] = _a_texto(instante, minutos)
             colocadas.append(visita)
-            instante += duracion + traslado
+            instante += minutos + _MINUTOS_TRASLADO
 
     return colocadas, len(pendientes)
 
@@ -624,7 +704,10 @@ def _completar_dia(
             # Rellenar con un sitio que ya está en el plan bajo otro nombre
             # sería peor que dejar el hueco: el turista vería dos paradas de
             # hora y media separadas por cero metros.
-            coords = _coordenadas_fiables(nombre_candidato, mapa) if mapa else None
+            coords = (
+                _coordenadas_fiables(nombre_candidato, mapa)
+                if mapa and tipo in _TIPOS_CON_DEDUP_POSICION else None
+            )
             del_tipo = ocupados.setdefault(tipo, []) if ocupados is not None else []
             if _demasiado_cerca(coords, del_tipo):
                 continue
@@ -678,6 +761,7 @@ def _reconstruir_dia(
     fin_dia: int = _FIN_DIA,
     mapa: dict[str, tuple[float, float]] | None = None,
     origen: tuple[float, float] | None = None,
+    duraciones: dict[str, int] | None = None,
 ) -> tuple[list[dict], list[str]]:
     """
     Aplica todas las reglas de composición a las actividades de un día.
@@ -740,8 +824,11 @@ def _reconstruir_dia(
             # El alojamiento cierra el día: no se mueve, pero su tramo cuenta.
             _coordenadas_fiables(hoteles[0].get("nombre", ""), mapa) if hoteles else None,
         ]
+        bloques_dia = _bloques_visitas(hay_almuerzo, hay_cena, inicio_dia, fin_dia)
         visitas_ordenadas = _ordenar_visitas_por_ruta(
-            visitas, anclas, _capacidad_manana(hay_almuerzo, hay_cena, inicio_dia, fin_dia), mapa
+            visitas, anclas,
+            bloques_dia[0] if bloques_dia else None,
+            mapa, duraciones,
         )
         if visitas_ordenadas is not visitas:
             correcciones.append("visitas reordenadas para acortar el recorrido")
@@ -749,7 +836,7 @@ def _reconstruir_dia(
 
     # -- Regla 5: reprogramar las visitas para que no solapen ---------------
     visitas_ok, descartadas = _repartir_visitas(
-        visitas, hay_almuerzo, hay_cena, inicio_dia, fin_dia
+        visitas, hay_almuerzo, hay_cena, inicio_dia, fin_dia, duraciones
     )
     if descartadas:
         correcciones.append(f"{descartadas} visita(s) descartadas por falta de hueco")
@@ -1184,7 +1271,11 @@ def _eliminar_repetidos(
                 conservadas.append(actividad)
                 continue
 
-            coords = _coordenadas_fiables(nombre, mapa) if mapa else None
+            aplica_posicion = tipo in _TIPOS_CON_DEDUP_POSICION
+            coords = (
+                _coordenadas_fiables(nombre, mapa)
+                if mapa and aplica_posicion else None
+            )
             del_tipo = ocupados.setdefault(tipo, [])
 
             if clave in vistos or _demasiado_cerca(coords, del_tipo):
@@ -1407,6 +1498,7 @@ def agente_validador(state):
     # la deduplicación por posición, la reordenación por ruta de cada día y el
     # cálculo final de distancias.
     mapa_coords = construir_mapa_coordenadas()
+    duraciones_visita = construir_mapa_duraciones()
 
     # -- 2. Entidades repetidas en todo el plan ----------------------------
     # Se hace ANTES de componer: si se quitaran paradas después, un día podría
@@ -1451,7 +1543,7 @@ def agente_validador(state):
     for actividades_dia in dias_sin_repes.values():
         for actividad_previa in actividades_dia:
             tipo_previo = actividad_previa.get("tipo", "")
-            if tipo_previo == "hotel":
+            if tipo_previo not in _TIPOS_CON_DEDUP_POSICION:
                 continue
             coords_previas = _coordenadas_fiables(
                 actividad_previa.get("nombre", ""), mapa_coords
@@ -1484,7 +1576,8 @@ def agente_validador(state):
         anadidas_totales += anadidas
 
         corregidas, correcciones = _reconstruir_dia(
-            completadas, inicio_dia, fin_dia, mapa_coords, origen_dia
+            completadas, inicio_dia, fin_dia, mapa_coords, origen_dia,
+            duraciones_visita,
         )
         dias_corregidos[dia] = corregidas
         correcciones_totales.extend(f"{dia}: {c}" for c in correcciones)

@@ -246,6 +246,116 @@ def construir_mapa_coordenadas() -> dict[str, tuple[float, float]]:
         return {}
 
 
+# Duraciones admisibles para una visita, en minutos. El tope inferior descarta
+# los dos valores basura del scraper ("3 -  31d", "7 -  30d", que son días de
+# un seguro de viaje y de una tarjeta eSIM de Civitatis).
+_MIN_DURACION_VISITA = 10
+_MAX_DURACION_VISITA = 240
+
+# Formas en que las guías escriben la duración, de la más específica a la más
+# general: "1h 30m" tiene que probarse antes que "1 hora", o esta última
+# capturaría solo la primera cifra.
+_PATRONES_DURACION: tuple[tuple[re.Pattern, "callable"], ...] = (
+    (re.compile(r"(\d+)\s*h\s*(\d+)\s*m"),      lambda c: int(c.group(1)) * 60 + int(c.group(2))),
+    (re.compile(r"(\d+)\s*horas?\s*y\s*media"), lambda c: int(c.group(1)) * 60 + 30),
+    (re.compile(r"(\d+)\s*horas?"),             lambda c: int(c.group(1)) * 60),
+    (re.compile(r"(\d+)\s*minutos?"),           lambda c: int(c.group(1))),
+    (re.compile(r"(\d+)\s*h\b"),                lambda c: int(c.group(1)) * 60),
+)
+
+_PATRON_CAMPO_DURACION = re.compile(
+    r"Duraci[oó]n de la visita\s*:\s*([^.\n]+)", re.I
+)
+
+
+def _duracion_a_minutos(texto: str) -> int | None:
+    """
+    Interpreta el valor del campo "Duración de la visita" en minutos.
+
+    Las fuentes lo escriben de formas distintas ("30 minutos", "1 hora y
+    media", "1h 30m", "2 horas") y a veces como rango ("1h 30m - 2h"). En los
+    rangos se toma el EXTREMO SUPERIOR: si la visita se alarga respecto a lo
+    planificado el resto del día se desmonta, mientras que si se acorta solo
+    sobra tiempo.
+
+    Parámetros
+    ----------
+    texto : str  Valor del campo tal como aparece en el chunk.
+
+    Retorna
+    -------
+    int | None  Minutos, o None si no se puede interpretar o es absurdo.
+    """
+    limpio = (texto or "").lower().strip()
+
+    # "3 -  31d": el scraper coló ahí la vigencia en días de dos productos de
+    # Civitatis que no son visitas.
+    if re.search(r"\d\s*d\b", limpio):
+        return None
+
+    valores: list[int] = []
+    for parte in re.split(r"\s*-\s*", limpio):
+        for patron, convertir in _PATRONES_DURACION:
+            coincidencia = patron.search(parte)
+            if coincidencia:
+                valores.append(convertir(coincidencia))
+                break
+
+    if not valores:
+        return None
+
+    minutos = max(valores)
+    if not _MIN_DURACION_VISITA <= minutos <= _MAX_DURACION_VISITA:
+        return None
+    return minutos
+
+
+def construir_mapa_duraciones() -> dict[str, int]:
+    """
+    Devuelve un diccionario {nombre_entidad normalizado → minutos de visita}.
+
+    La duración viene en el propio texto indexado, en un chunk dedicado del
+    tipo "Lugar: Catedral de la Asunción. Duracion de la visita: 1 hora y
+    media", así que no hace falta reindexar nada para aprovecharla.
+
+    Se construye igual que 'construir_mapa_coordenadas' y por el mismo motivo:
+    lo necesita el validador para dar a cada parada el tiempo que de verdad
+    lleva, en lugar de la hora y media fija que se aplicaba a todas. Medido
+    sobre las 35 entidades interpretables, esa constante se desviaba de la
+    duración real en 39 minutos de media.
+
+    Retorna
+    -------
+    dict[str, int]  Mapa de nombres canónicos a minutos. Vacío si falla.
+    """
+    try:
+        coleccion  = _get_coleccion()
+        resultados = coleccion.get(include=["documents", "metadatas"])
+
+        mapa: dict[str, int] = {}
+        for documento, meta in zip(
+            resultados.get("documents", []), resultados.get("metadatas", [])
+        ):
+            nombre = meta.get("nombre_entidad", "")
+            if not nombre:
+                continue
+
+            coincidencia = _PATRON_CAMPO_DURACION.search(documento or "")
+            if not coincidencia:
+                continue
+
+            minutos = _duracion_a_minutos(coincidencia.group(1))
+            if minutos is not None:
+                mapa.setdefault(normalizar_nombre_entidad(nombre), minutos)
+
+        logger.info("[Motor] Duraciones de visita recuperadas: %d", len(mapa))
+        return mapa
+
+    except Exception as exc:
+        logger.warning("[Motor] No se pudo construir el mapa de duraciones: %s", exc)
+        return {}
+
+
 def buscar_coordenadas(
     nombre: str,
     mapa: dict[str, tuple[float, float]],

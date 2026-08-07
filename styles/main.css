@@ -629,6 +629,23 @@
   color: var(--jn-ink-3);
 }
 .jn-leg svg { flex-shrink: 0; opacity: .55; }
+
+/* Tiempo libre entre dos paradas. El plan llena primero la mañana, así que los
+   días de visitas cortas dejan un salto hasta la cena, que va anclada a las
+   21:00. No es un fallo del itinerario —un viaje necesita ratos libres— pero
+   sin nombrarlo la línea de tiempo parecía tener un agujero. */
+.jn-libre {
+  grid-column: 2;
+  margin: -4px 0 12px;
+  padding: 5px 12px;
+  border: 1px dashed var(--jn-line-2);
+  border-radius: var(--jn-r-sm);
+  background: transparent;
+  font-size: .72rem;
+  font-style: italic;
+  color: var(--jn-ink-3);
+  text-align: center;
+}
 .jn-plan-empty {
   font-size: .85rem;
   color: var(--jn-ink-3);

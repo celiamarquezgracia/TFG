@@ -1,3 +1,5 @@
+import re
+
 # Identificador del mensaje con el que se le anuncia el plan al turista.
 #
 # Lo emite el PLANIFICADOR y lo vuelve a emitir el VALIDADOR con el mismo id,
@@ -24,6 +26,90 @@ _TIPO_ETIQUETA: dict[str, str] = {
 
 # Velocidad media a pie asumida para estimar el tiempo de desplazamiento
 _VELOCIDAD_PASO_KM_MIN: float = 5.0 / 60.0  # 5 km/h → 0.0833 km/min
+
+# Hueco a partir del cual se anuncia como tiempo libre. Por debajo de una hora
+# es el margen normal entre dos paradas y nombrarlo solo añadiría ruido.
+MINUTOS_HUECO_MINIMO: int = 60
+
+_PATRON_HORA_FRANJA = re.compile(r"(\d{1,2}):(\d{2})")
+
+
+def minutos_libres(actividad_previa, actividad, distancia_km=0.0):
+    """
+    Minutos de hueco entre dos paradas, descontado el desplazamiento.
+
+    El plan reparte las visitas llenando primero la mañana, así que los días
+    con visitas cortas terminan pronto por la tarde y queda un salto hasta la
+    cena, que va anclada a las 21:00 por la franja española. Ese hueco no es
+    un fallo —un viaje necesita ratos libres—, pero sin nombrarlo la línea de
+    tiempo parecía tener un agujero.
+
+    Se calcula sobre las horas ya asignadas y NO altera el itinerario: las
+    paradas siguen siendo las que son. Es información para quien lo lee.
+
+    Parámetros
+    ----------
+    actividad_previa : dict   Parada anterior, de la que se toma la hora de fin.
+    actividad        : dict   Parada siguiente, de la que se toma la de inicio.
+    distancia_km     : float  Distancia entre ambas, para descontar el paseo.
+
+    Retorna
+    -------
+    int  Minutos libres, o 0 si no llegan al mínimo o no se pueden calcular.
+    """
+    fin_previa   = _minuto_de(actividad_previa.get("hora"), final=True)
+    inicio_actual = _minuto_de(actividad.get("hora"), final=False)
+
+    if fin_previa is None or inicio_actual is None:
+        return 0
+
+    hueco = inicio_actual - fin_previa
+    if hueco <= 0:
+        return 0
+
+    # El paseo entre las dos paradas no es tiempo libre.
+    andando = int(distancia_km / _VELOCIDAD_PASO_KM_MIN) if distancia_km else 0
+    libres = hueco - andando
+
+    return libres if libres >= MINUTOS_HUECO_MINIMO else 0
+
+
+def texto_tiempo_libre(minutos):
+    """
+    Expresa un hueco en horas y minutos, en lenguaje corriente.
+
+    Parámetros
+    ----------
+    minutos : int  Minutos libres.
+
+    Retorna
+    -------
+    str  Por ejemplo "3 h 30 min libres" o "45 min libres".
+    """
+    horas, resto = divmod(minutos, 60)
+
+    if horas and resto:
+        return f"{horas} h {resto} min libres"
+    if horas:
+        return f"{horas} h {'libre' if horas == 1 else 'libres'}"
+    return f"{resto} min libres"
+
+
+def _minuto_de(franja, final=False):
+    """Extrae el minuto de inicio o de fin de una franja "HH:MM - HH:MM"."""
+    if not franja:
+        return None
+
+    horas = _PATRON_HORA_FRANJA.findall(str(franja))
+    if not horas:
+        return None
+
+    indice = -1 if final else 0
+    if final and len(horas) < 2:
+        return None
+
+    hora, minuto = horas[indice]
+    return int(hora) * 60 + int(minuto)
 
 
 def resumen_itinerario(destino, dias, actualizado=False):
@@ -138,6 +224,14 @@ def formatear_itinerario_a_markdown(itinerario_dict):
             if i > 0 and distancia > 0.0:
                 secciones.append(_linea_desplazamiento(distancia))
                 secciones.append("")
+
+            # Igual que en el panel: los ratos sin nada programado se nombran,
+            # para que el salto de horas no parezca un olvido del plan.
+            if i > 0:
+                libres = minutos_libres(actividades[i - 1], actividad, distancia)
+                if libres:
+                    secciones.append(f"*⏳ {texto_tiempo_libre(libres)}*")
+                    secciones.append("")
 
             secciones.append(_bloque_actividad(actividad))
             secciones.append("")

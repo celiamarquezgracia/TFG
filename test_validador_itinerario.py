@@ -24,9 +24,16 @@ observados en ejecución:
                        a pie, pero el recorrido NUNCA puede salir más largo
                        que el original, y los anclajes (comidas en franja,
                        alojamiento al cierre) no se mueven.
+  7. MISMO SITIO, VARIOS NOMBRES: "Catedral de la Asunción" y "Pasear por la
+                       Plaza de Santa María" están indexadas en las mismas
+                       coordenadas y salían como dos paradas separadas.
+  8. DURACIÓN POR PARADA: cada visita ocupa lo que de verdad lleva (media
+                       hora en San Bartolomé, dos en el Castillo) en vez de
+                       la hora y media fija que se reservaba a todas, que
+                       dejaba huecos muertos detrás de las visitas cortas.
 
-Necesita ChromaDB en local (para el mapa de coordenadas), pero NO el servidor
-de modelos: no se llama al LLM en ningún momento.
+Necesita ChromaDB en local (para los mapas de coordenadas y de duraciones),
+pero NO el servidor de modelos: no se llama al LLM en ningún momento.
 
 Ejecutar desde la raíz del proyecto:
     python test_validador_itinerario.py
@@ -41,12 +48,16 @@ sys.stdout.reconfigure(encoding="utf-8")
 from langchain_core.messages import HumanMessage
 
 from agents.validator_agent import (
+    _a_minutos,
     _entidades_rechazadas,
     _recalcular_distancias,
     _reconstruir_dia,
     agente_validador,
 )
-from services.motor_busqueda_geo import construir_mapa_coordenadas
+from services.motor_busqueda_geo import (
+    construir_mapa_coordenadas,
+    construir_mapa_duraciones,
+)
 
 ANCHO = 72
 
@@ -88,6 +99,12 @@ def resumir(dias: dict) -> None:
     for nombre_dia, actividades in dias.items():
         linea = " | ".join(f"{a['hora'][:5]} {a['tipo'][:4]}" for a in actividades)
         print(f"    {nombre_dia:10s}: {linea}")
+
+
+def _minutos_de_franja(hora: str) -> int:
+    """Minutos que dura una franja "HH:MM - HH:MM"."""
+    inicio, fin = (_a_minutos(p) for p in hora.split(" - "))
+    return (fin - inicio) % (24 * 60)
 
 
 def comprobar(condicion: bool, descripcion: str) -> int:
@@ -265,6 +282,72 @@ def main() -> None:
                             "San Ildefonso sobrevive pese al Bagá a 37 m")
         fallos += comprobar("Bagá" in nombres,
                             "el restaurante vecino también se conserva")
+
+        # Y NO se aplica a los restaurantes. En el centro están pegados unos a
+        # otros (La Espuela a 15 m de La Maestra, Plaza Vieja a 18 m de
+        # Gastrobar Al Cielo), así que filtrarlos por posición dejaba sin
+        # comidas los últimos días del plan.
+        dias = validar(
+            {
+                "Viernes": [parada("09:00 - 10:30", "lugar", "Catedral de la Asunción"),
+                            parada("14:00 - 15:30", "restaurante", "La Maestra")],
+                "Sábado":  [parada("09:00 - 10:30", "lugar", "Refugio antiaéreo de Jaén")],
+                "Domingo": [parada("09:00 - 10:30", "lugar", "Mirador de la Cruz")],
+            },
+            "Organízame un fin de semana en Jaén",
+            [{"nombre": n, "tipo": "lugar", "texto": n + "."} for n in (
+                "Mercado de San Francisco", "Plaza del Pósito", "Iglesia de San Juan",
+                "Basílica de San Ildefonso", "Iglesia de San Bartolomé",
+                "Real Convento de Santo Domingo", "Museo de Jaén",
+                "Palacio Provincial de Jaén", "Puerta del Ángel",
+            )] + [{"nombre": n, "tipo": "restaurante", "texto": n + "."} for n in (
+                "La Maestra", "Grazie Mille", "Gastrobar Al Cielo", "La Cruz Chica",
+                "Los Barriles", "La Espuela",
+            )],
+        )
+        for nombre_dia, actividades in dias.items():
+            comidas = sum(1 for a in actividades if a["tipo"] == "restaurante")
+            fallos += comprobar(comidas == 2,
+                                f"{nombre_dia} conserva almuerzo y cena ({comidas})")
+
+    # -- 8. Duración real de cada visita ------------------------------------
+    print(f"\n{'─' * ANCHO}\n  8. Duración por parada\n{'─' * ANCHO}")
+
+    if not construir_mapa_duraciones():
+        print("  ⚠  ChromaDB no disponible: bloque omitido.")
+    else:
+        dias = validar(
+            {"Sábado": [
+                parada("09:00 - 10:30", "lugar", "Iglesia de San Bartolomé"),
+                parada("11:00 - 12:30", "lugar", "Plaza Deán Mazas"),
+                parada("12:00 - 13:30", "lugar", "Castillo de Santa Catalina"),
+                parada("14:00 - 15:30", "restaurante", "Bagá"),
+                parada("16:00 - 17:30", "lugar", "Convento de Santa Teresa"),
+                parada("21:00 - 22:30", "restaurante", "Yakibérico"),
+                parada("23:00 - 00:00", "hotel", "Hotel Xauen"),
+            ]},
+            "Organízame el sábado en Jaén",
+        )
+        minutos = {a["nombre"]: _minutos_de_franja(a["hora"]) for a in dias["Sábado"]}
+        for nombre, esperado, motivo in (
+            ("Castillo de Santa Catalina", 120, "dato real: 2 horas"),
+            ("Iglesia de San Bartolomé",    30, "dato real: 30 minutos"),
+            ("Convento de Santa Teresa",    15, "dato real: 15 minutos"),
+            ("Plaza Deán Mazas",            20, "sin dato: espacio abierto"),
+        ):
+            fallos += comprobar(minutos.get(nombre) == esperado,
+                                f"{nombre[:30]:30s} {minutos.get(nombre)} min  ({motivo})")
+
+        # Sin solapes: cada parada empieza después de que acabe la anterior.
+        horas = sorted(
+            (_a_minutos(a["hora"]), _minutos_de_franja(a["hora"]))
+            for a in dias["Sábado"] if a["tipo"] != "hotel"
+        )
+        sin_solapes = all(
+            inicio >= horas[i - 1][0] + horas[i - 1][1]
+            for i, (inicio, _) in enumerate(horas) if i
+        )
+        fallos += comprobar(sin_solapes, "ninguna parada solapa con la anterior")
 
     print("\n" + "=" * ANCHO)
     if fallos:
