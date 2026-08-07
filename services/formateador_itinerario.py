@@ -156,21 +156,36 @@ def resumen_itinerario(destino, dias, actualizado=False):
     )
 
 
-def _linea_desplazamiento(distancia_km):
+def _linea_desplazamiento(distancia_km, con_cuesta=False):
+    """
+    Describe el desplazamiento hasta la siguiente parada.
+
+    La distancia es geodésica —línea recta entre coordenadas, sin calles ni
+    pendientes—, así que el texto lo dice en lugar de prometer un trayecto
+    que no se ha calculado. Los tramos que salvan el desnivel del cerro de
+    Santa Catalina se marcan aparte: ahí el tiempo a pie no significa nada.
+    """
     minutos_estimados = int(distancia_km / _VELOCIDAD_PASO_KM_MIN)
+
+    if con_cuesta:
+        return (
+            f"*🚗 Desplazamiento: {round(distancia_km, 1)} km en línea recta "
+            f"hasta el siguiente punto. Se sube al cerro de Santa Catalina, "
+            f"con fuerte desnivel: mejor en coche.*"
+        )
 
     if distancia_km < 1.0:
         metros = int(round(distancia_km * 1000))
         return (
-            f"*🚶 Desplazamiento: {metros} metros hasta el siguiente punto "
-            f"(aprox. {minutos_estimados} min a pie)*"
+            f"*🚶 Desplazamiento: {metros} metros en línea recta hasta el "
+            f"siguiente punto (aprox. {minutos_estimados} min a pie)*"
         )
-    else:
-        kms = round(distancia_km, 1)
-        return (
-            f"*🚗 Desplazamiento: {kms} km hasta el siguiente punto "
-            f"(aprox. {minutos_estimados} min en coche)*"
-        )
+
+    kms = round(distancia_km, 1)
+    return (
+        f"*🚗 Desplazamiento: {kms} km en línea recta hasta el siguiente "
+        f"punto (aprox. {minutos_estimados} min en coche)*"
+    )
 
 
 def _bloque_actividad(actividad):
@@ -222,7 +237,9 @@ def formatear_itinerario_a_markdown(itinerario_dict):
         for i, actividad in enumerate(actividades):
             distancia = actividad.get("distancia_desde_anterior_km", 0.0)
             if i > 0 and distancia > 0.0:
-                secciones.append(_linea_desplazamiento(distancia))
+                secciones.append(_linea_desplazamiento(
+                    distancia, bool(actividad.get("tramo_con_cuesta"))
+                ))
                 secciones.append("")
 
             # Igual que en el panel: los ratos sin nada programado se nombran,

@@ -89,20 +89,37 @@ def _normalizar_actividades(contenido) -> list[dict]:
     ]
 
 
-def _texto_tramo(distancia_km: float) -> str:
-    """Describe el desplazamiento entre dos paradas consecutivas."""
-    minutos = max(1, round(distancia_km / _KM_POR_MINUTO_A_PIE))
+def _texto_tramo(distancia_km: float, con_cuesta: bool = False) -> str:
+    """
+    Describe el desplazamiento entre dos paradas consecutivas.
+
+    La distancia es geodésica: la línea recta entre las dos coordenadas, sin
+    calles ni pendientes. Por eso el texto dice "en línea recta" y no promete
+    un trayecto que el sistema no ha calculado.
+
+    Cuando el tramo sube o baja del cerro de Santa Catalina, el tiempo a pie
+    deja de tener sentido —entre la Catedral y el Castillo hay 876 metros en
+    recta y unos 200 de desnivel— y se recomienda el coche sea cual sea la
+    distancia.
+    """
+    if con_cuesta:
+        return (
+            f'<div class="jn-leg">{_ICONO_COCHE}'
+            f"{round(distancia_km, 1)} km en línea recta · cuesta del cerro, "
+            "mejor en coche</div>"
+        )
 
     if distancia_km < _UMBRAL_COCHE_KM:
+        minutos = max(1, round(distancia_km / _KM_POR_MINUTO_A_PIE))
         metros = int(round(distancia_km * 1000))
         return (
             f'<div class="jn-leg">{_ICONO_PIE}'
-            f"{metros} m · unos {minutos} min a pie</div>"
+            f"{metros} m en línea recta · unos {minutos} min a pie</div>"
         )
 
     return (
         f'<div class="jn-leg">{_ICONO_COCHE}'
-        f"{round(distancia_km, 1)} km · mejor en coche</div>"
+        f"{round(distancia_km, 1)} km en línea recta · mejor en coche</div>"
     )
 
 
@@ -200,7 +217,10 @@ def render_panel_itinerario(itinerario: dict) -> None:
                 # El tramo se dibuja ANTES de la parada a la que conduce.
                 distancia = actividad.get("distancia_desde_anterior_km", 0.0) or 0.0
                 if i > 0 and distancia > 0:
-                    bloques.append(_texto_tramo(float(distancia)))
+                    bloques.append(_texto_tramo(
+                        float(distancia),
+                        bool(actividad.get("tramo_con_cuesta")),
+                    ))
 
                 # Los ratos sin nada programado se nombran en lugar de dejar un
                 # salto de horas sin explicación. No son paradas del plan: se

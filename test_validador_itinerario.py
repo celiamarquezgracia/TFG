@@ -349,6 +349,31 @@ def main() -> None:
         )
         fallos += comprobar(sin_solapes, "ninguna parada solapa con la anterior")
 
+    # -- 9. Tramos que salvan el desnivel del cerro -------------------------
+    print(f"\n{'─' * ANCHO}\n  9. Cuesta del cerro de Santa Catalina\n{'─' * ANCHO}")
+
+    mapa = construir_mapa_coordenadas()
+    if not mapa:
+        print("  ⚠  ChromaDB no disponible: bloque omitido.")
+    else:
+        dia = [
+            parada("09:00 - 10:30", "lugar", "Catedral de la Asunción"),
+            parada("11:00 - 13:00", "lugar", "Castillo de Santa Catalina"),
+            parada("13:30 - 13:50", "lugar", "Mirador de la Cruz"),
+            parada("16:00 - 16:30", "lugar", "Iglesia de San Juan"),
+        ]
+        _recalcular_distancias({"Domingo": dia}, mapa)
+        cuesta = {a["nombre"]: a.get("tramo_con_cuesta") for a in dia}
+
+        # 876 m en línea recta pero 200 de desnivel: no son 11 min andando.
+        fallos += comprobar(cuesta["Castillo de Santa Catalina"] is True,
+                            "Catedral → Castillo se marca como cuesta")
+        fallos += comprobar(cuesta["Iglesia de San Juan"] is True,
+                            "Mirador → San Juan se marca como cuesta")
+        # Dentro del propio cerro sí se anda: 202 m entre castillo y mirador.
+        fallos += comprobar(cuesta["Mirador de la Cruz"] is False,
+                            "Castillo → Mirador NO se marca (202 m, en llano)")
+
     print("\n" + "=" * ANCHO)
     if fallos:
         print(f"  {fallos} comprobación(es) FALLIDA(s).")

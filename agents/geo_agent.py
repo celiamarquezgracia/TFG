@@ -59,6 +59,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 
 from agents.state import AgentState
+from services.geo_utils import tramo_con_cuesta
 from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import buscar_por_cercania, normalizar_nombre_entidad
 from services.resolutor_ubicacion import (
@@ -222,7 +223,7 @@ PUNTO DE REFERENCIA: {punto_referencia}
 
 REGLAS OBLIGATORIAS:
 1. TRANSPARENCIA ESPACIAL (CRÍTICO): Todas las distancias del CONTEXTO están medidas desde el PUNTO DE REFERENCIA indicado arriba. Nómbralo en tu primera frase tal como aparece ahí. NO lo sustituyas por otro sitio ni añadas suposiciones sobre dónde se encuentra el turista. Si en el historial aparece cualquier otro lugar, plaza o monumento, NO es el punto de referencia y las distancias NO están medidas desde él: no lo menciones como si lo fuera.
-2. Indica la distancia de cada sitio entre paréntesis al inicio del elemento de forma sutil. Evita frases repetitivas.
+2. Indica la distancia de cada sitio entre paréntesis al inicio del elemento de forma sutil. Evita frases repetitivas. Si el CONTEXTO advierte de que un sitio salva el desnivel del cerro de Santa Catalina, dilo también: ese trayecto no se hace andando.
 3. Usa EXCLUSIVAMENTE la información del CONTEXTO proporcionado. No inventes datos.
 4. Responde en el mismo idioma que el usuario y mantén el orden del contexto.
 5. PREFERENCIA DE PRECIO: Si el usuario mencionó una preferencia de precio (barato, económico, caro, etc.), tenla en cuenta para ordenar o destacar las opciones del contexto que más encajen. No inventes precios que no aparezcan en el contexto.
@@ -461,7 +462,11 @@ def _extraer_ultimo_mensaje_usuario(messages: list) -> str:
     return ""
 
 
-def _formatear_contexto_geo(chunks: list[dict]) -> str:
+def _formatear_contexto_geo(
+    chunks: list[dict],
+    lat_origen: float | None = None,
+    lon_origen: float | None = None,
+) -> str:
     """
     Convierte la lista de chunks en un bloque de texto para el prompt del LLM.
 
@@ -472,11 +477,20 @@ def _formatear_contexto_geo(chunks: list[dict]) -> str:
     se usaban antes: el modelo los reproducía literalmente en la respuesta al
     turista, corchetes incluidos.
 
+    Los tramos que salvan el desnivel del cerro de Santa Catalina se anotan en
+    la propia línea. La distancia es geodésica, así que "a 552 metros" describe
+    igual un paseo por el casco histórico que la bajada del castillo a la
+    Iglesia de la Magdalena, que son 200 metros de desnivel por carretera de
+    curvas. Se anota AQUÍ, en el contexto, y no como una regla del prompt,
+    porque el modelo copia lo que ve y no cumple lo que se le pide.
+
     Parámetros
     ----------
-    chunks : list[dict]
-        Resultados de 'buscar_por_cercania', con claves:
-        'nombre', 'distancia_km' y 'texto'.
+    chunks     : list[dict]
+        Resultados de 'buscar_por_cercania', con claves 'nombre',
+        'distancia_km', 'texto' y, si las hay, 'lat' y 'lon'.
+    lat_origen : float | None  Coordenadas del punto de referencia, para poder
+    lon_origen : float | None  detectar los tramos con cuesta.
 
     Retorna
     -------
@@ -494,6 +508,14 @@ def _formatear_contexto_geo(chunks: list[dict]) -> str:
             distancia_str = f"a {int(round(distancia_km * 1000))} metros"
         else:
             distancia_str = f"a {round(distancia_km, 1)} km"
+
+        if (
+            lat_origen is not None
+            and chunk.get("lat") is not None
+            and tramo_con_cuesta(lat_origen, lon_origen, chunk["lat"], chunk["lon"])
+        ):
+            distancia_str += " en línea recta, pero salvando el desnivel del "
+            distancia_str += "cerro de Santa Catalina: no se va andando, mejor en coche"
 
         nombre = chunk["nombre"]
         detalle = limpiar_texto_chunk(chunk.get("texto", ""), nombre, _MAX_DETALLE)
@@ -727,7 +749,7 @@ def agente_geo(state: AgentState) -> dict:
         }
 
     # -- 6. Preparar contexto enriquecido con distancias reales -------------
-    contexto_texto = _formatear_contexto_geo(chunks)
+    contexto_texto = _formatear_contexto_geo(chunks, lat_turista, lon_turista)
     textos_chunks  = [chunk["texto"] for chunk in chunks]
 
     # -- 7. Instanciar el LLM configurado como conserje GPS -----------------

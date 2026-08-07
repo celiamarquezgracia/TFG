@@ -49,7 +49,11 @@ from services.formateador_itinerario import (
     ID_MENSAJE_ITINERARIO,
     resumen_itinerario,
 )
-from services.geo_utils import calcular_distancia_haversine, dentro_de_jaen
+from services.geo_utils import (
+    calcular_distancia_haversine,
+    dentro_de_jaen,
+    tramo_con_cuesta,
+)
 from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
@@ -1331,12 +1335,24 @@ def _recalcular_distancias(
 
             if coords_anterior is None or coords is None:
                 actividad["distancia_desde_anterior_km"] = 0.0
+                actividad["tramo_con_cuesta"] = False
             else:
                 distancia = calcular_distancia_haversine(
                     coords_anterior[0], coords_anterior[1],
                     coords[0],          coords[1],
                 )
                 actividad["distancia_desde_anterior_km"] = round(distancia, 3)
+
+                # Los tramos que suben o bajan del cerro de Santa Catalina se
+                # marcan aquí, que es donde se conocen las coordenadas. La
+                # distancia en línea recta los describe fatal: 876 metros
+                # entre la Catedral y el Castillo, con 200 de desnivel por
+                # medio, no son once minutos andando.
+                actividad["tramo_con_cuesta"] = tramo_con_cuesta(
+                    coords_anterior[0], coords_anterior[1],
+                    coords[0],          coords[1],
+                )
+
                 if distancia > 0:
                     tramos += 1
 

@@ -506,6 +506,12 @@ def buscar_por_cercania(
             "distancia_km": round(distancia_km, 3),
             "similitud":    round(similitud, 3),
             "texto":        documento,
+            # Las coordenadas viajan con el candidato porque quien lo presenta
+            # necesita algo más que la distancia: un tramo de 550 metros es un
+            # paseo en el casco histórico y una bajada de 200 metros de
+            # desnivel si sale del cerro de Santa Catalina.
+            "lat":          float(lat) if lat is not None else None,
+            "lon":          float(lon) if lon is not None else None,
         })
 
     # 4. Ordenar según el modo
