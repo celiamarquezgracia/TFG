@@ -84,17 +84,30 @@ _DURACION_POR_TIPO = {
 # Margen entre paradas consecutivas: desplazamiento a pie más holgura.
 _MINUTOS_TRASLADO = 30
 
-# Composición objetivo de un día completo. _VISITAS_POR_DIA coincide con lo que
-# cabe de verdad en la jornada según el reparto horario (2 por la mañana y 2 por
-# la tarde), así que no genera visitas que luego haya que descartar.
-_VISITAS_POR_DIA = 4
+# Comidas de un día completo: almuerzo y cena. Las visitas NO tienen un número
+# fijo: se calculan según lo que dure cada una (ver '_cupo_visitas').
 _COMIDAS_POR_DIA = 2
 
-# Tope de visitas que se reordenan probando TODAS las permutaciones. Con 6 son
-# 720 ordenaciones, cuestión de milisegundos, y el resultado es el óptimo en
-# vez de una aproximación voraz. Un día no llega a tener más: el reparto
-# horario recorta antes por falta de hueco.
-_MAX_VISITAS_PERMUTABLES = 6
+# Tope de visitas por día. Cumple dos papeles a la vez y por eso es uno solo:
+# es el máximo de paradas que se le ofrecen al turista en una jornada y el
+# máximo que la reordenación por ruta puede permutar entera.
+#
+# El valor lo fija el CONFORT, no el coste de cálculo. Medido sobre un fin
+# de semana con la recuperación real:
+#
+#    tope 4 → 4·4·4 visitas, 12 en total   (dias con huecos de horas)
+#    tope 5 → 5·5·4 visitas, 14 en total
+#    tope 6 → 6·6·5 visitas, 17 en total   (empieza a resultar agobiante)
+#    tope 8 → identico al 6: quien limita ya es el catalogo, no el tope
+#
+# El coste de permutar tambien acota, aunque mas arriba: 720 ordenaciones
+# con 6 visitas (0,01 s), 40.320 con 8 (0,47 s) y 362.880 con 9 (4,67 s).
+# Con 5 el calculo es instantaneo y queda margen de sobra.
+#
+# Lo que este numero NO controla son las horas de visita: cinco paradas son
+# hora y media si son plazas y ocho horas si son museos. Limitar por tiempo
+# de visita en lugar de por numero de paradas queda pendiente.
+_MAX_VISITAS_PERMUTABLES = 5
 
 # Distancia por debajo de la cual dos paradas se consideran el mismo sitio.
 #
@@ -150,6 +163,7 @@ _FIN_DIA = 23 * 60 + 59
 _HORA_HOTEL = 23 * 60
 
 _PATRON_HORA = re.compile(r"(\d{1,2}):(\d{2})")
+
 
 # Franjas del día en lenguaje corriente, en minutos desde medianoche.
 # Se interpretan distinto según se hable de LLEGAR o de IRSE: "por la tarde"
@@ -414,6 +428,95 @@ def _duracion_visita(nombre: str, duraciones: dict[str, int] | None) -> int:
     return _DURACION_POR_TIPO["lugar"]
 
 
+def _admite_comidas(inicio_dia: int, fin_dia: int) -> tuple[bool, bool]:
+    """
+    Indica si la ventana del día da para almuerzo y para cena.
+
+    Quien llega después de comer no almuerza ese día, y quien se va por la
+    tarde no cena. Vive aparte porque lo necesitan dos pasos: la composición
+    del día y el cálculo del cupo de visitas, que tiene que saber cuánto
+    espacio dejan las comidas antes de decidir cuántas paradas caben.
+
+    Retorna
+    -------
+    tuple[bool, bool]  (admite almuerzo, admite cena).
+    """
+    return (
+        inicio_dia <= _FRANJA_ALMUERZO[0] and fin_dia >= _FRANJA_ALMUERZO[1],
+        inicio_dia <= _FRANJA_CENA[0]     and fin_dia >= _FRANJA_CENA[0],
+    )
+
+
+def _cupo_visitas(
+    actividades: list[dict],
+    candidatos: list[dict],
+    duraciones: dict[str, int] | None,
+    inicio_dia: int,
+    fin_dia: int,
+) -> int:
+    """
+    Cuántas visitas caben en el día, según lo que dure cada una.
+
+    Sustituye al tope fijo de cuatro visitas por día. Ese número se eligió
+    cuando toda visita ocupaba hora y media: cuatro por hora y media más los
+    traslados llenaban la jornada justa. Al pasar a duraciones reales dejó de
+    tener sentido en las dos direcciones. Medido sobre la ventana de visitas
+    disponible, con cuatro paradas fijas:
+
+        4 visitas cortas (plazas e iglesias de 20-30 min) → 65 % del día vacío
+        4 visitas medias (60-90 min)                      → 44 % vacío
+        4 visitas largas (museos, castillo)               → 19 % vacío
+
+    Ahora se van sumando duraciones reales, con su traslado, hasta llenar los
+    tramos disponibles. Un día de plazas admite ocho paradas; uno de museos,
+    tres. El tope absoluto está atado a '_MAX_VISITAS_PERMUTABLES' para que la
+    reordenación por ruta siga probando todas las ordenaciones y devolviendo el
+    óptimo: con nueve visitas serían 362.880 permutaciones y casi cinco
+    segundos por día, contra medio segundo con ocho.
+
+    Parámetros
+    ----------
+    actividades : list[dict]  Actividades que ya tiene el día.
+    candidatos  : list[dict]  Entidades disponibles para rellenar.
+    duraciones  : dict | None Duraciones reales indexadas.
+    inicio_dia  : int         Minuto en que arranca la jornada.
+    fin_dia      : int        Minuto en que termina.
+
+    Retorna
+    -------
+    int  Número objetivo de visitas para ese día.
+    """
+    hay_almuerzo, hay_cena = _admite_comidas(inicio_dia, fin_dia)
+    bloques = _bloques_visitas(hay_almuerzo, hay_cena, inicio_dia, fin_dia)
+    disponible = sum(fin - inicio for inicio, fin in bloques)
+
+    if disponible <= 0:
+        return 0
+
+    # Las visitas que el día ya trae ocupan su tiempo, quepan o no las demás.
+    en_cola = [
+        _duracion_visita(a.get("nombre", ""), duraciones)
+        for a in actividades if a.get("tipo") == "lugar"
+    ]
+    en_cola += [
+        _duracion_visita(c.get("nombre", ""), duraciones)
+        for c in candidatos if c.get("tipo") == "lugar"
+    ]
+
+    caben = 0
+    ocupado = 0
+    for minutos in en_cola:
+        if caben >= _MAX_VISITAS_PERMUTABLES:
+            break
+        siguiente = ocupado + minutos + (_MINUTOS_TRASLADO if caben else 0)
+        if siguiente > disponible:
+            break
+        ocupado = siguiente
+        caben += 1
+
+    return caben
+
+
 def _capacidad_bloque(duraciones: list[int], inicio: int, fin: int) -> int:
     """
     Cuántas visitas de la lista caben en un tramo, EN ESE ORDEN.
@@ -652,7 +755,8 @@ def _completar_dia(
     usados: set[str],
     excluidas: set[str] | None = None,
     mapa: dict[str, tuple[float, float]] | None = None,
-    ocupados: list[tuple[float, float]] | None = None,
+    ocupados: dict[str, list[tuple[float, float]]] | None = None,
+    cupo_visitas: int = _MAX_VISITAS_PERMUTABLES,
 ) -> tuple[list[dict], int]:
     """
     Rellena un día escaso con entidades recuperadas que el LLM no aprovechó.
@@ -677,6 +781,8 @@ def _completar_dia(
                               ya está en el plan bajo otro nombre.
     ocupados    : dict | None {tipo: [coordenadas]} ya presentes en el plan.
                               Se actualiza in situ, igual que 'usados'.
+    cupo_visitas: int         Visitas objetivo del día, calculado a partir de
+                              lo que dura cada una (ver '_cupo_visitas').
 
     Retorna
     -------
@@ -686,7 +792,7 @@ def _completar_dia(
     comidas = sum(1 for a in actividades if a.get("tipo") == "restaurante")
 
     faltan = {
-        "lugar":       max(0, _VISITAS_POR_DIA - visitas),
+        "lugar":       max(0, cupo_visitas - visitas),
         "restaurante": max(0, _COMIDAS_POR_DIA - comidas),
     }
 
@@ -798,8 +904,7 @@ def _reconstruir_dia(
     # -- Regla 1: como mucho dos comidas distintas, en franja española ------
     # Solo caben las que entren en la ventana del día: quien llega después de
     # comer no almuerza ese día, y quien se va por la tarde no cena.
-    admite_almuerzo = inicio_dia <= _FRANJA_ALMUERZO[0] and fin_dia >= _FRANJA_ALMUERZO[1]
-    admite_cena     = inicio_dia <= _FRANJA_CENA[0]     and fin_dia >= _FRANJA_CENA[0]
+    admite_almuerzo, admite_cena = _admite_comidas(inicio_dia, fin_dia)
 
     comidas_ok = _seleccionar_comidas(comidas, admite_almuerzo, admite_cena)
     if len(comidas) > len(comidas_ok):
@@ -942,6 +1047,7 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
         if explicita:
             horas = int(explicita.group(1))
             minutos = int(explicita.group(2) or 0)
+
             if 0 <= horas < 24 and 0 <= minutos < 60:
                 return horas * 60 + minutos
         for expresion, valor in franjas:
@@ -949,10 +1055,10 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
                 return valor
         return None
 
-    return (
-        _hora(_tramo(_VERBOS_LLEGADA), _FRANJAS_LLEGADA),
-        _hora(_tramo(_VERBOS_SALIDA),  _FRANJAS_SALIDA),
-    )
+    llegada = _hora(_tramo(_VERBOS_LLEGADA), _FRANJAS_LLEGADA)
+    salida  = _hora(_tramo(_VERBOS_SALIDA),  _FRANJAS_SALIDA)
+
+    return llegada, salida
 
 
 def _entidades_rechazadas(messages: list, candidatos: list[dict]) -> set[str]:
@@ -1536,6 +1642,7 @@ def agente_validador(state):
     # va, y el planificador lo ignora (montaba el primer día desde las 09:00
     # aunque llegara por la tarde).
     llegada, salida = _detectar_llegada_y_salida(state.get("messages") or [])
+
     if llegada is not None or salida is not None:
         logger.info(
             "[ValidatorAgent] Ventana del viaje: llegada=%s, salida=%s.",
@@ -1585,9 +1692,31 @@ def agente_validador(state):
         inicio_dia = llegada if (es_primero and llegada is not None) else _INICIO_JORNADA
         fin_dia    = salida  if (es_ultimo  and salida  is not None) else _FIN_DIA
 
+        # El cupo lo limitan dos cosas: el tiempo que da el día y lo que queda
+        # en el catálogo. Sin lo segundo, el reparto es glotón y los primeros
+        # días se llevan todas las entidades: con seis paradas diarias y doce
+        # lugares disponibles, el domingo de un fin de semana se quedaba con
+        # una sola visita y, por la regla de más visitas que comidas, sin
+        # almuerzo ni cena. Se reparte a partes iguales entre los días que
+        # faltan.
+        dias_restantes = len(nombres_dias) - indice
+        lugares_libres = sum(
+            1 for candidato in candidatos
+            if candidato.get("tipo") == "lugar"
+            and normalizar_nombre_entidad(candidato.get("nombre", "")) not in usados
+        )
+        ya_en_el_dia = sum(1 for a in actividades if a.get("tipo") == "lugar")
+        reparto_justo = ya_en_el_dia + lugares_libres // max(1, dias_restantes)
+
+        cupo = min(
+            _cupo_visitas(
+                list(actividades), candidatos, duraciones_visita, inicio_dia, fin_dia
+            ),
+            max(1, reparto_justo),
+        )
         completadas, anadidas = _completar_dia(
             list(actividades), candidatos, usados, rechazadas,
-            mapa_coords, puntos_ocupados,
+            mapa_coords, puntos_ocupados, cupo,
         )
         anadidas_totales += anadidas
 

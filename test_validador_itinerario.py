@@ -31,6 +31,12 @@ observados en ejecución:
                        hora en San Bartolomé, dos en el Castillo) en vez de
                        la hora y media fija que se reservaba a todas, que
                        dejaba huecos muertos detrás de las visitas cortas.
+  9. CUESTA DEL CERRO: los tramos que suben o bajan de Santa Catalina se
+                       marcan, porque la distancia en línea recta los
+                       describe como un paseo de once minutos.
+ 10. HORAS DEL RELOJ DE 12: "nos vamos a las 8 de la tarde" se leía como
+                       las 08:00, la ventana del viaje quedaba invertida y
+                       el turista recibía un itinerario COMPLETAMENTE VACÍO.
 
 Necesita ChromaDB en local (para los mapas de coordenadas y de duraciones),
 pero NO el servidor de modelos: no se llama al LLM en ningún momento.

@@ -78,13 +78,38 @@ _MODEL_CHAT: str = "15 - Apertus-8B-Instruct-2509 - A new swiss model from Septe
 # suficiente variedad para no repetir sitios ni inventárselos: con 4 lugares en
 # el contexto era imposible construir un plan de 3 días (18 actividades) sin
 # alucinar. Los valores se multiplican por el número de días detectado.
-_LUGARES_POR_DIA:     int = 5
+_LUGARES_POR_DIA:     int = 8
 _RESTAURANTES_POR_DIA: int = 3
 
 # Topes absolutos, para no saturar la ventana de contexto en planes muy largos.
-_MAX_LUGARES:      int = 18
+_MAX_LUGARES:      int = 24
 _MAX_RESTAURANTES: int = 10
 _MAX_HOTELES:      int = 4
+
+# Cuántas entidades de cada tipo se le enseñan AL MODELO, por día de plan.
+#
+# Es un número distinto del que se recupera, y a propósito. El planificador
+# aprovecha muy pocas de las que se le ofrecen —en una ejecución real, 4
+# paradas para un plan de tres días— y quien acaba llenando los días es el
+# validador, tirando de 'candidatos_itinerario'. Así que la bolsa de relleno
+# puede crecer sin que crezca el prompt.
+#
+# Y el prompt NO puede crecer: el despliegue rechaza la petición de entrada
+# cuando la suma del contexto y 'max_tokens' se pasa, y devuelve un 502 del
+# proxy que parece una caída de infraestructura. Estos son exactamente los
+# valores con los que se recuperaba antes de ampliar la bolsa, de modo que el
+# prompt queda igual de grande que estaba.
+_EN_PROMPT_POR_DIA: dict[str, int] = {
+    "lugar":       5,
+    "restaurante": 3,
+    "hotel":       2,
+}
+
+_MAX_EN_PROMPT: dict[str, int] = {
+    "lugar":       18,
+    "restaurante": 10,
+    "hotel":        2,
+}
 
 # Pool de chunks que se pide a ChromaDB antes de deduplicar por entidad.
 # Es el parámetro crítico: la base guarda varios chunks por entidad, así que un
@@ -564,7 +589,28 @@ def _construir_contexto_completo(
     textos:     list[str]  = []
     candidatos: list[dict] = []
 
+    # Todo lo recuperado va a 'candidatos' —de ahí rellena el validador— pero
+    # solo las primeras de cada tipo entran en el prompt. Las listas vienen
+    # ordenadas por cercanía, así que al modelo se le enseñan las más próximas.
+    tope_prompt = {
+        tipo: min(_MAX_EN_PROMPT[tipo], _EN_PROMPT_POR_DIA[tipo] * num_dias)
+        for tipo in _EN_PROMPT_POR_DIA
+    }
+    en_prompt: dict[str, int] = {}
+
     for chunk in todos_chunks:
+        tipo = chunk["tipo"]
+        candidatos.append({
+            "nombre": chunk["nombre"],
+            "tipo":   tipo,
+            "texto":  chunk["texto"],
+        })
+
+        vistas = en_prompt.get(tipo, 0)
+        if vistas >= tope_prompt.get(tipo, 0):
+            continue
+        en_prompt[tipo] = vistas + 1
+
         distancia_km = chunk["distancia_km"]
         if distancia_km < 1.0:
             dist_str = f"{int(round(distancia_km * 1000))} m del centro"
@@ -575,11 +621,6 @@ def _construir_contexto_completo(
             f"• [{chunk['nombre']} | {dist_str}]\n  {chunk['texto']}"
         )
         textos.append(chunk["texto"])
-        candidatos.append({
-            "nombre": chunk["nombre"],
-            "tipo":   chunk["tipo"],
-            "texto":  chunk["texto"],
-        })
 
     return "\n\n".join(bloques), textos, candidatos
 
