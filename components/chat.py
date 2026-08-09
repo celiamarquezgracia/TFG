@@ -25,8 +25,6 @@ from datetime import datetime
 
 import streamlit as st
 
-from services.limpieza_texto import extraer_nombre_entidad, mismo_sitio
-
 # ---------------------------------------------------------------------------
 # Etiquetas de presentación
 # ---------------------------------------------------------------------------
@@ -171,69 +169,25 @@ def render_mensaje_usuario(texto: str, indice: int | str) -> None:
         )
 
 
-def _nombres_de_fuentes(fuentes: list[str]) -> list[str]:
+def _render_fragmentos(fuentes: list[str], indice: int | str) -> None:
     """
-    Devuelve los nombres de las entidades que fundamentan una respuesta.
+    Muestra los fragmentos en bruto que fundamentan la respuesta.
 
-    Todos los chunks se indexaron con la misma cabecera ("Restaurante: Grazie
-    Mille."), así que el nombre se saca de ahí. Se conserva el orden de
-    recuperación y se descartan los repetidos: una misma entidad puede aportar
-    varios fragmentos y citarla dos veces no dice nada.
+    Es la prueba visible del RAG: deja ver que lo que dice el asistente sale de
+    la base documental y no del modelo. Queda detrás del interruptor de la
+    barra lateral y apagado por defecto —entre la conversación desentonaba—,
+    pero hay que poder enseñarlo al defender el trabajo.
 
-    Parámetros
-    ----------
-    fuentes : list[str]  Textos de los chunks recuperados.
-
-    Retorna
-    -------
-    list[str]  Nombres únicos, en el orden en que se recuperaron.
-    """
-    nombres: list[str] = []
-    for fragmento in fuentes:
-        nombre = extraer_nombre_entidad(fragmento)
-        if not nombre:
-            continue
-        # No basta con comparar el nombre exacto: la misma entidad está
-        # titulada de varias formas en las fuentes scrapeadas, y los Baños
-        # Árabes se citaban tres veces seguidas con tres nombres distintos.
-        if any(mismo_sitio(nombre, ya) for ya in nombres):
-            continue
-        nombres.append(nombre)
-    return nombres
-
-
-def _render_fuentes(fuentes: list[str], indice: int | str) -> None:
-    """
-    Cita las entidades en las que se apoya la respuesta.
-
-    Es el gesto de transparencia del sistema: deja ver que lo que dice el
-    asistente sale de la base documental y no del modelo.
-
-    Se citan por NOMBRE y no con un enlace porque es la atribución que los
-    datos soportan de verdad. Los 66 restaurantes y los 19 hoteles traen su
-    URL de TripAdvisor en el JSON de origen, pero los 'lugares' —que son el
-    grueso del contenido cultural— no tienen enlace por entidad, y una
-    interfaz que unas veces enlaza y otras no se lee peor que una que cita
-    siempre igual. (Las URL, además, se perdieron al construir los chunks: no
-    hay ni una en la colección.)
-
-    El volcado de los fragmentos en bruto queda detrás del interruptor de la
-    barra lateral: entre la conversación desentonaba, pero hay que poder
-    enseñarlo al defender el trabajo.
+    Hasta el 2026-08-09 se citaban además las entidades por nombre, en una fila
+    de etiquetas sobre el pie de metadatos. Se quitó por criterio de
+    presentación: en las respuestas del planificador la lista crecía hasta
+    catorce o quince nombres y ocupaba más que la propia respuesta, repitiendo
+    lo que el itinerario ya nombra parada a parada. La atribución por nombre no
+    admitía enlaces —las URL de TripAdvisor no llegaron a los chunks—, así que
+    aportaba poco más que ruido visual.
     """
     if not fuentes:
         return
-
-    nombres = _nombres_de_fuentes(fuentes)
-    if nombres:
-        etiquetas = "".join(
-            f'<span class="jn-fuente">{_esc(nombre)}</span>' for nombre in nombres
-        )
-        st.markdown(
-            f'<div class="jn-fuentes"><span class="jn-fuentes-k">Fuentes</span>'
-            f"{etiquetas}</div>",
-            unsafe_allow_html=True,
-        )
 
     if not st.session_state.get("jn-ver-fragmentos"):
         return
@@ -256,7 +210,7 @@ def _render_fuentes(fuentes: list[str], indice: int | str) -> None:
 
 def render_mensaje_asistente(mensaje: dict, indice: int | str) -> None:
     """
-    Dibuja una respuesta del asistente: texto, metadatos y fuentes.
+    Dibuja una respuesta del asistente: texto, fragmentos y metadatos.
 
     Parámetros
     ----------
@@ -270,9 +224,7 @@ def render_mensaje_asistente(mensaje: dict, indice: int | str) -> None:
 
         fuentes = mensaje.get("fuentes") or []
 
-        # Las fuentes van pegadas a la respuesta, antes que los metadatos: son
-        # parte de lo que se le cuenta al turista, no instrumentación.
-        _render_fuentes(fuentes, indice)
+        _render_fragmentos(fuentes, indice)
 
         # -- Pie de metadatos ------------------------------------------------
         piezas: list[str] = []

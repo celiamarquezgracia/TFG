@@ -132,14 +132,17 @@ Claves de la implementación:
   `values` el estado completo (se toma el último). Con la intención que devuelve el router se
   anticipa el nodo siguiente, así el indicador cuenta lo que está pasando y no lo que ya pasó.
   Hay repliegue a `grafo.invoke()` si el streaming falla.
-- Cada respuesta lleva pie de metadatos (ruta del grafo, nº de fragmentos, latencia) y una línea de
-  **fuentes con el NOMBRE de las entidades** consultadas. Se citan por nombre y no con enlace
-  porque es la atribución que los datos soportan: restaurantes y hoteles traen su URL de
-  TripAdvisor en el JSON, pero los `lugares` no, y además ninguna URL llegó a los chunks. Las
-  variantes del mismo sitio se colapsan al citar.
-  El **volcado de los fragmentos en bruto** vive ahora tras un interruptor de la barra lateral
-  ("Ver fragmentos recuperados", apagado por defecto): entre la conversación desentonaba, pero
-  sigue siendo la prueba visible del RAG y hay que poder enseñarlo al defender el trabajo.
+- Cada respuesta lleva pie de metadatos (ruta del grafo, nº de fragmentos, latencia). La atribución
+  visible es solo esa: el **volcado de los fragmentos en bruto** vive tras un interruptor de la
+  barra lateral ("Ver fragmentos recuperados", apagado por defecto), que sigue siendo la prueba
+  visible del RAG y hay que poder enseñarlo al defender el trabajo.
+  Entre el 2026-08-06 y el 2026-08-09 hubo además una **línea de fuentes con el NOMBRE de las
+  entidades** consultadas, sobre el pie. Se retiró por presentación: en las respuestas del
+  planificador crecía hasta quince nombres —ocupaba más que la propia respuesta— y repetía lo que
+  el itinerario ya nombra parada a parada. Tampoco admitía enlaces (las URL de TripAdvisor de
+  restaurantes y hoteles nunca llegaron a los chunks, y los `lugares` no tienen), así que aportaba
+  poco más que ruido. **Si se reconsidera, el código está en el historial** (`components/chat.py`,
+  `_nombres_de_fuentes` + `_render_fuentes`, y las reglas `.jn-fuentes*` de `styles/main.css`).
 - No hay pantalla de bienvenida con botón "Comenzar": el propio estado vacío hace de portada y las
   sugerencias arrancan la conversación.
 - Estado de sesión: `estado`, `mensajes`, `pendiente`, `ultima_latencia`. El turno va en dos fases

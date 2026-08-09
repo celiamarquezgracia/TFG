@@ -375,35 +375,6 @@
 }
 
 /* Pie de metadatos de cada respuesta */
-/* Fuentes de la respuesta: las entidades de la base documental en las que se
-   apoya. Sustituyen al desplegable con el volcado de los chunks, que quedaba
-   a medio camino entre una cita y una consola de depuración. Ese volcado
-   sigue disponible tras el interruptor de la barra lateral. */
-.jn-fuentes {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 14px;
-  font-size: .74rem;
-  line-height: 1.6;
-}
-.jn-fuentes-k {
-  margin-right: 2px;
-  font-size: .68rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--jn-ink-3);
-}
-.jn-fuente {
-  padding: 2px 9px;
-  border: 1px solid var(--jn-line);
-  border-radius: 999px;
-  background: var(--jn-surface);
-  color: var(--jn-ink-2);
-}
-
 .jn-meta {
   display: flex;
   align-items: center;
