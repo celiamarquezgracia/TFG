@@ -21,6 +21,7 @@ import html
 
 import streamlit as st
 
+from services.exportador_pdf import itinerario_a_pdf
 from services.formateador_itinerario import (
     formatear_itinerario_a_markdown,
     minutos_libres,
@@ -240,13 +241,28 @@ def render_panel_itinerario(itinerario: dict) -> None:
             st.markdown("".join(bloques), unsafe_allow_html=True)
 
         # -- Acciones --------------------------------------------------------
-        col_exportar, col_limpiar = st.columns([3, 2], gap="small")
+        col_pdf, col_md, col_limpiar = st.columns([3, 3, 2], gap="small")
+        nombre_base = f"itinerario-{str(destino).lower().replace(' ', '-')}"
 
-        with col_exportar:
+        with col_pdf:
+            # El PDF es el formato con el que el turista se lleva el plan
+            # encima, así que va primero. Se genera al vuelo desde la misma
+            # estructura de datos que pinta el panel.
             st.download_button(
-                label="Descargar plan",
+                label="Descargar PDF",
+                data=itinerario_a_pdf(itinerario),
+                file_name=f"{nombre_base}.pdf",
+                mime="application/pdf",
+                key="jn-export-pdf",
+                use_container_width=True,
+                type="primary",
+            )
+
+        with col_md:
+            st.download_button(
+                label="Markdown",
                 data=formatear_itinerario_a_markdown(itinerario).encode("utf-8"),
-                file_name=f"itinerario-{str(destino).lower().replace(' ', '-')}.md",
+                file_name=f"{nombre_base}.md",
                 mime="text/markdown",
                 key="jn-export",
                 use_container_width=True,

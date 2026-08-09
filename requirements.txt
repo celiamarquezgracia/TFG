@@ -37,3 +37,9 @@ requests>=2.28.0
 
 # Interfaz web
 streamlit>=1.35.0
+
+# Exportacion del itinerario a PDF. Se eligio frente a weasyprint o
+# wkhtmltopdf porque no necesita binarios externos (GTK ni ejecutables), y
+# frente a fpdf2 porque sus fuentes estandar cubren el simbolo del euro, que
+# aparece en el rango de precio de los restaurantes.
+reportlab>=4.0.0
