@@ -164,6 +164,13 @@ _HORA_HOTEL = 23 * 60
 
 _PATRON_HORA = re.compile(r"(\d{1,2}):(\d{2})")
 
+# Marcas de que una hora del reloj de 12 va por la tarde o por la noche. Se
+# buscan justo DETRÁS del número ("a las 8 de la tarde"), no en toda la frase:
+# en "llego por la tarde a las 9 de la mañana" mandaría la que acompaña al
+# número, que es la que el turista está precisando.
+_PATRON_MERIDIANO_TARDE = re.compile(
+    r"^\s*(?:de|por)\s+la\s+(?:tarde|noche)|^\s*(?:pm|p\.m\.)"
+)
 
 # Franjas del día en lenguaje corriente, en minutos desde medianoche.
 # Se interpretan distinto según se hable de LLEGAR o de IRSE: "por la tarde"
@@ -1048,6 +1055,15 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
             horas = int(explicita.group(1))
             minutos = int(explicita.group(2) or 0)
 
+            # El reloj de 12 horas: "a las 8 de la tarde" son las 20:00, no
+            # las 8. Sin esto, "llegamos a las 10 de la mañana y nos vamos a
+            # las 8 de la tarde" daba una ventana de 10:00 a 08:00 —negativa—,
+            # el día se quedaba sin ningún tramo donde colocar visitas y el
+            # turista recibía un itinerario COMPLETAMENTE VACÍO.
+            resto = tramo[explicita.end():]
+            if horas < 12 and _PATRON_MERIDIANO_TARDE.search(resto):
+                horas += 12
+
             if 0 <= horas < 24 and 0 <= minutos < 60:
                 return horas * 60 + minutos
         for expresion, valor in franjas:
@@ -1642,6 +1658,18 @@ def agente_validador(state):
     # va, y el planificador lo ignora (montaba el primer día desde las 09:00
     # aunque llegara por la tarde).
     llegada, salida = _detectar_llegada_y_salida(state.get("messages") or [])
+
+    # Salvaguarda: una ventana invertida no acota el día, lo anula. Si la
+    # salida cae antes que la llegada es que la frase se ha interpretado mal,
+    # y en ese caso vale infinitamente más un plan de día completo que el
+    # itinerario vacío que salía antes. Se descarta la ventana entera, porque
+    # no hay forma de saber cuál de los dos extremos es el equivocado.
+    if llegada is not None and salida is not None and salida <= llegada:
+        logger.warning(
+            "[ValidatorAgent] Ventana del viaje incoherente (%s a %s): se ignora.",
+            _a_texto(llegada, 0)[:5], _a_texto(salida, 0)[:5],
+        )
+        llegada = salida = None
 
     if llegada is not None or salida is not None:
         logger.info(

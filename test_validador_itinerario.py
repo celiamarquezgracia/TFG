@@ -55,6 +55,7 @@ from langchain_core.messages import HumanMessage
 
 from agents.validator_agent import (
     _a_minutos,
+    _detectar_llegada_y_salida,
     _entidades_rechazadas,
     _recalcular_distancias,
     _reconstruir_dia,
@@ -379,6 +380,50 @@ def main() -> None:
         # Dentro del propio cerro sí se anda: 202 m entre castillo y mirador.
         fallos += comprobar(cuesta["Mirador de la Cruz"] is False,
                             "Castillo → Mirador NO se marca (202 m, en llano)")
+
+    # -- 10. Horas del reloj de 12 y ventanas incoherentes ------------------
+    print(f"\n{'─' * ANCHO}\n  10. \"A las 8 de la tarde\"\n{'─' * ANCHO}")
+
+    # El caso real que devolvía un itinerario COMPLETAMENTE VACÍO: la salida se
+    # leía como las 08:00, la ventana quedaba invertida y no había ni un tramo
+    # donde colocar una visita.
+    casos_hora: list[tuple[str, int | None, int | None]] = [
+        ("Llegamos a las 10 de la mañana y nos vamos a las 8 de la tarde",
+         10 * 60, 20 * 60),
+        ("Llego a las 9 de la noche",           21 * 60, None),
+        ("Llego a las 8 de la mañana",           8 * 60, None),
+        ("Llego a las 16:30 y me voy a las 20:00", 16 * 60 + 30, 20 * 60),
+        # Sin número sigue funcionando la tabla de franjas, como antes.
+        ("Llego el viernes por la tarde y me voy el domingo por la tarde",
+         16 * 60, 18 * 60),
+        ("Organízame un fin de semana en Jaén",  None, None),
+    ]
+    for mensaje, esperado_llegada, esperado_salida in casos_hora:
+        llegada, salida = _detectar_llegada_y_salida([HumanMessage(content=mensaje)])
+        correcto = llegada == esperado_llegada and salida == esperado_salida
+        fallos += comprobar(correcto, f"{str(llegada):>5} → {str(salida):>5}  {mensaje[:42]!r}")
+
+    dias = validar(
+        {"Sábado": [parada("10:00 - 11:30", "lugar", "Catedral de la Asunción")]},
+        "Organízame un sábado en Jaén. Llegamos a las 10 de la mañana "
+        "y nos vamos a las 8 de la tarde",
+        [{"nombre": n, "tipo": "lugar", "texto": n + "."} for n in (
+            "Mercado de San Francisco", "Palacio del Condestable Iranzo",
+            "Palacio Provincial de Jaén", "Plaza del Pósito",
+        )] + [{"nombre": n, "tipo": "restaurante", "texto": n + "."} for n in (
+            "La Cruz Chica", "Los Barriles",
+        )],
+    )
+    resumir(dias)
+    paradas_sabado = dias["Sábado"]
+    fallos += comprobar(len(paradas_sabado) > 0,
+                        f"el plan NO sale vacío ({len(paradas_sabado)} paradas)")
+    fallos += comprobar(
+        all(_a_minutos(a["hora"]) >= 10 * 60 for a in paradas_sabado),
+        "ninguna parada empieza antes de la llegada")
+    fallos += comprobar(
+        not any(a["hora"].startswith("21:00") for a in paradas_sabado),
+        "no hay cena: a las 21:00 el turista ya se ha ido")
 
     print("\n" + "=" * ANCHO)
     if fallos:
