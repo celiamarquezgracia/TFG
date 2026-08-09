@@ -164,6 +164,11 @@ _HORA_HOTEL = 23 * 60
 
 _PATRON_HORA = re.compile(r"(\d{1,2}):(\d{2})")
 
+# Días de la semana sin acentos, para localizar la franja que los acompaña.
+_DIAS_DE_LA_SEMANA: tuple[str, ...] = (
+    "lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo",
+)
+
 # Marcas de que una hora del reloj de 12 va por la tarde o por la noche. Se
 # buscan justo DETRÁS del número ("a las 8 de la tarde"), no en toda la frase:
 # en "llego por la tarde a las 9 de la mañana" mandaría la que acompaña al
@@ -1074,7 +1079,50 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
     llegada = _hora(_tramo(_VERBOS_LLEGADA), _FRANJAS_LLEGADA)
     salida  = _hora(_tramo(_VERBOS_SALIDA),  _FRANJAS_SALIDA)
 
+    # Sin verbo tampoco hay que rendirse. "Organízame un itinerario para
+    # viernes POR LA TARDE y sábado completo" acota el primer día igual de
+    # claro que "llego el viernes por la tarde", pero no dice "llego", así que
+    # la restricción se perdía entera y el plan arrancaba el viernes a las
+    # 09:00. Se busca la franja pegada al primer día nombrado.
+    if llegada is None:
+        llegada = _franja_del_primer_dia(texto)
+
     return llegada, salida
+
+
+def _franja_del_primer_dia(texto: str) -> int | None:
+    """
+    Busca una franja horaria pegada al primer día de la semana que se nombre.
+
+    Solo se mira el PRIMER día nombrado, porque es el único que puede acotar
+    el arranque del plan: lo que diga del último se interpreta como salida y
+    de eso se ocupa el tramo de los verbos.
+
+    Parámetros
+    ----------
+    texto : str  Mensaje del turista, en minúsculas y sin acentos.
+
+    Retorna
+    -------
+    int | None  Minuto de inicio, o None si no hay día o no lleva franja.
+    """
+    posiciones = [
+        (texto.find(dia), dia) for dia in _DIAS_DE_LA_SEMANA
+        if texto.find(dia) != -1
+    ]
+    if not posiciones:
+        return None
+
+    inicio, dia = min(posiciones)
+    # Solo lo que viene inmediatamente detrás del día: "viernes por la tarde".
+    # Si se mirara toda la frase, el "sábado completo" de después podría
+    # colarse como franja del viernes.
+    resto = texto[inicio + len(dia):inicio + len(dia) + 24]
+
+    for expresion, valor in _FRANJAS_LLEGADA:
+        if expresion in resto:
+            return valor
+    return None
 
 
 def _entidades_rechazadas(messages: list, candidatos: list[dict]) -> set[str]:

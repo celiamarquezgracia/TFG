@@ -425,6 +425,44 @@ def main() -> None:
         not any(a["hora"].startswith("21:00") for a in paradas_sabado),
         "no hay cena: a las 21:00 el turista ya se ha ido")
 
+    # -- 11. La franja pegada al día, sin verbo de llegada -------------------
+    print(f"\n{'─' * ANCHO}\n  11. \"Para viernes por la tarde y sábado completo\"\n{'─' * ANCHO}")
+
+    # El turista no dice "llego": dice "para viernes por la tarde". La
+    # restricción se perdía entera y el viernes arrancaba a las 09:00.
+    casos_franja: list[tuple[str, int | None]] = [
+        ("Organízame un itinerario para viernes por la tarde y sábado completo", 16 * 60),
+        ("Plan para el sábado por la mañana",                                     9 * 60),
+        # Del último día se ocupa el tramo de los verbos, no este.
+        ("Organízame el sábado completo y el domingo por la mañana",             None),
+        ("Organízame un fin de semana en Jaén",                                  None),
+    ]
+    for mensaje, esperado in casos_franja:
+        llegada, _ = _detectar_llegada_y_salida([HumanMessage(content=mensaje)])
+        fallos += comprobar(llegada == esperado,
+                            f"llegada={str(llegada):>5}  {mensaje[:46]!r}")
+
+    dias = validar(
+        {"Viernes": [parada("09:00 - 10:30", "lugar", "Plaza del Pósito")],
+         "Sábado":  [parada("09:00 - 10:30", "lugar", "Arco de San Lorenzo")]},
+        "Organízame un itinerario para viernes por la tarde y sábado completo",
+        [{"nombre": n, "tipo": "lugar", "texto": n + "."} for n in (
+            "Palacio Provincial de Jaén", "Iglesia de la Merced",
+            "Convento de Santa Teresa", "Mercado de San Francisco",
+        )] + [{"nombre": n, "tipo": "restaurante", "texto": n + "."} for n in (
+            "La Cruz Chica", "Grazie Mille", "La Maestra",
+        )],
+    )
+    resumir(dias)
+    fallos += comprobar(list(dias.keys()) == ["Viernes", "Sábado"],
+                        f"el plan tiene los dos días ({list(dias.keys())})")
+    fallos += comprobar(
+        all(_a_minutos(a["hora"]) >= 16 * 60 for a in dias["Viernes"]),
+        "el viernes no empieza antes de las 16:00")
+    fallos += comprobar(
+        dias["Sábado"][0]["hora"].startswith("09:00"),
+        "el sábado sí arranca por la mañana")
+
     print("\n" + "=" * ANCHO)
     if fallos:
         print(f"  {fallos} comprobación(es) FALLIDA(s).")

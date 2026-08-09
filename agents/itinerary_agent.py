@@ -50,6 +50,7 @@ import logging
 import os
 import re
 import time
+import unicodedata
 from typing import Literal
 
 from dotenv import load_dotenv
@@ -274,6 +275,50 @@ _NUMEROS_ESCRITOS: dict[str, int] = {
 # Un fin de semana turístico abarca de viernes a domingo.
 _DIAS_FIN_DE_SEMANA: tuple[str, ...] = ("Viernes", "Sábado", "Domingo")
 
+# Los siete días, en orden, para reconocerlos cuando el turista los nombra uno
+# a uno ("para viernes por la tarde y sábado completo"). Se guardan sin acentos
+# porque el texto se normaliza antes de compararlo.
+_DIAS_SEMANA: tuple[tuple[str, str], ...] = (
+    ("lunes",     "Lunes"),
+    ("martes",    "Martes"),
+    ("miercoles", "Miércoles"),
+    ("jueves",    "Jueves"),
+    ("viernes",   "Viernes"),
+    ("sabado",    "Sábado"),
+    ("domingo",   "Domingo"),
+)
+
+
+def _sin_acentos(texto: str) -> str:
+    """Devuelve el texto en minúsculas y sin tildes ni diacríticos."""
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def _dias_nombrados(texto: str) -> list[str]:
+    """
+    Devuelve los días de la semana que el turista nombra, en orden natural.
+
+    Se buscan en el orden de la semana y no en el de aparición en la frase,
+    porque el plan tiene que ir de lunes a domingo aunque el turista los cite
+    al revés ("el sábado y el viernes").
+
+    Parámetros
+    ----------
+    texto : str  Petición del turista, ya en minúsculas y sin acentos.
+
+    Retorna
+    -------
+    list[str]  Nombres con su forma de presentación, sin repetir.
+    """
+    return [
+        presentable
+        for clave, presentable in _DIAS_SEMANA
+        if re.search(rf"\b{clave}\b", texto)
+    ]
+
 
 def _detectar_num_dias(mensaje: str) -> int:
     """
@@ -307,6 +352,13 @@ def _detectar_num_dias(mensaje: str) -> int:
     for palabra, valor in _NUMEROS_ESCRITOS.items():
         if re.search(rf"\b{palabra}\s+(d[íi]as?|jornadas?)\b", texto):
             return max(1, min(5, valor))
+
+    # Días nombrados uno a uno: "para viernes por la tarde y sábado completo".
+    # Sin esto la petición se tomaba como de UN solo día y el turista recibía
+    # medio plan: el sábado entero desaparecía sin ningún aviso.
+    nombrados = _dias_nombrados(_sin_acentos(texto))
+    if nombrados:
+        return max(1, min(5, len(nombrados)))
 
     return 1
 
@@ -441,6 +493,13 @@ def _nombres_dias_esperados(mensaje: str, num_dias: int) -> list[str] | None:
 
     if ("fin de semana" in texto or "finde" in texto) and num_dias == len(_DIAS_FIN_DE_SEMANA):
         return list(_DIAS_FIN_DE_SEMANA)
+
+    # Si el turista los ha nombrado, se usan sus nombres: pedir "viernes y
+    # sábado" y recibir "Día 1" y "Día 2" desconcierta, y el modelo los bautiza
+    # a su antojo.
+    nombrados = _dias_nombrados(_sin_acentos(texto))
+    if len(nombrados) == num_dias:
+        return nombrados
 
     return None
 
