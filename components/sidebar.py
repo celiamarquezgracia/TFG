@@ -73,7 +73,7 @@ def render_sidebar(
         filas: list[str] = [_fila("Destino", estado.get("destino", "Jaén"))]
 
         intencion = estado.get("intencion_detectada", "")
-        filas.append(_fila("Última ruta", _INTENCION.get(intencion, "—")))
+        filas.append(_fila("Última intención", _INTENCION.get(intencion, "—")))
 
         # Cada turno son dos mensajes (pregunta y respuesta)
         n_mensajes = len(estado.get("messages", []))
