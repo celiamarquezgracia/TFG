@@ -457,6 +457,25 @@ propia en una sesión futura.
 - **Los 30 minutos fijos de traslado se quedan**, aunque estén medidos como irreales (mediana real
   9 min; sobra tiempo en el 83 % de los tramos y falta en el 17 %).
 - **El tope de paradas es 5**, elegido por confort tras ver la tabla de 4/5/6/8.
+- **El nodo `knowledge` busca SOLO en `tipo='lugar'`, y así se queda.** No es un descuido ni un
+  valor por defecto que nadie revisó: sin el filtro, la recuperación se degradaba y el modelo
+  alucinaba. Caso concreto que lo motivó: pidiendo información de la Catedral, el primer documento
+  recuperado era un restaurante o un hotel. Los chunks de restaurantes y hoteles son casi la mitad
+  de la base (245 de 550) y están llenos de nombres de sitios, así que con una consulta corta se
+  cuelan por encima del monumento por el que se preguntaba.
+
+  **El precio está medido** (evaluación del 2026-08-10): una pregunta por los servicios de un hotel
+  o las características de un restaurante no puede recuperar nunca su chunk desde este nodo, y por
+  eso el multiagente saca 0,80 de acierto de recuperación frente al 1,00 del RAG sin filtro. Es un
+  compromiso consciente: se pierde eso a cambio de que las preguntas por monumentos —el uso real
+  del asistente— recuperen bien.
+
+  **Cuidado con el argumento fácil**: que el RAG ingenuo sacara 1,00 sin filtrar NO prueba que el
+  filtro sobre. Las diez preguntas informativas del conjunto vienen del golden dataset y son largas
+  y explícitas ("¿qué tesoros religiosos y elementos arquitectónicos destacados se pueden encontrar
+  en la Catedral de Jaén?"); con una consulta así el chunk correcto gana aunque compita con toda la
+  base. El caso que rompía es el contrario, la consulta corta y vaga, y ese NO está en el conjunto.
+  Si alguna vez se reabre, hay que medirlo con consultas de dos o tres palabras.
 
 ### La EVALUACIÓN, hecha (2026-08-10)
 
@@ -503,10 +522,13 @@ caso ya conocido: `pregunta_libre` enviada a `geo`.
    "cuánto pone la arquitectura y cuánto el modelo".
 2. **El RAG ingenuo escribe planes con buena pinta cuyas paradas no existen**: 0,10 y 0,00 de
    paradas respaldadas por la base, frente a 1,00 y 0,90.
-3. **En pregunta libre no sale empate: sale peor.** Acierto de recuperación 1,00 en el RAG ingenuo
-   y 0,80 en el multiagente, con los dos modelos. La causa está localizada y es del sistema: el
-   nodo `knowledge` filtra siempre por `tipo='lugar'`, así que una pregunta por el aparcamiento de
-   un hotel no puede recuperar nunca su chunk. Hay que reportarlo así.
+3. **En pregunta libre no sale empate: sale peor**, y es el precio de una decisión, no un fallo.
+   Acierto de recuperación 1,00 en el RAG ingenuo y 0,80 en el multiagente, con los dos modelos.
+   La causa está localizada: el nodo `knowledge` filtra por `tipo='lugar'` **a propósito**, porque
+   sin el filtro alucinaba y devolvía un restaurante como primer documento al preguntar por la
+   Catedral (ver "Decisiones de Celia"). Se cuenta como compromiso consciente y ahora cuantificado:
+   se pierde poder contestar por los servicios de un hotel a cambio de recuperar bien en el uso
+   principal. **No proponer quitarlo.**
 4. **El validador aplica 5,8 correcciones por plan con Apertus y 4,5 con el modelo grande.** Mide
    directamente cuánto compensa el andamiaje al modelo.
 5. **El modelo grande no es más fiable en lo frágil**: devuelve una respuesta VACÍA en unos tres de
@@ -584,12 +606,6 @@ Tres corolarios más, aprendidos en agosto de 2026 y todos con caso reproducible
   candidato a fallar por lo mismo.
 - ~~El agente geo no fija `max_retries=0`~~ — **resuelto** (2026-08-10). Lo pone ahora la fábrica
   de `config.py` para todos los nodos.
-- **El nodo `knowledge` solo busca en `tipo='lugar'`.** Lo destapó la evaluación: preguntar por el
-  aparcamiento del Hotel Condestable Iranzo o por las características de un restaurante no puede
-  recuperar nunca su chunk, y el RAG ingenuo —que no filtra— sí las acierta. Es la única causa de
-  que el multiagente saque 0,80 de acierto de recuperación frente al 1,00 del baseline. Quitar el
-  filtro en este nodo es un cambio de una línea, pero cambia el comportamiento del sistema, así que
-  **decide Celia**.
 - **El router manda a `geo` mensajes que no son peticiones de recomendación** ("¿te puedo dar un
   restaurante como referencia?"), y `geo` solo sabe recomendar, así que responde con una lista.
   Arreglarlo toca el router, que afecta a los cuatro nodos.
