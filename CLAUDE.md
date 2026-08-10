@@ -202,6 +202,32 @@ mochileandoporelmundo, elmesondespeñaperros, andalucia.org. Geocodificación co
 - `chroma_db2/b4d17566-.../` es un índice HNSW **huérfano** de una colección anterior; el segmento
   vectorial activo es `ff6781d4-...`. No borrar sin comprobar antes.
 
+### ⚠️ La búsqueda NO es reproducible si se piden pocos candidatos (medido el 2026-08-10)
+
+ChromaDB 0.4.14 abre el índice HNSW con `hnsw:search_ef` = 10, y hnswlib explora `max(ef, k)`
+nodos. Pidiendo cinco chunks la exploración es tan estrecha que **el resultado depende de cómo haya
+quedado el grafo al cargarlo — y el grafo se reconstruye en cada arranque**, así que la misma
+pregunta devuelve cosas distintas en ejecuciones distintas. (De ahí también que
+`chroma_db2/.../length.bin` aparezca modificado en `git status` cada dos por tres.)
+
+Medido con las diez preguntas informativas del conjunto de evaluación, seis ejecuciones desde cero,
+quedándose siempre con los cinco primeros:
+
+| Candidatos pedidos | Resultados distintos en 6 ejecuciones | Sale el chunk esperado |
+|--------------------|---------------------------------------|------------------------|
+| 5   | 5 | 57 de 60 |
+| 15  | 5 | 58 de 60 |
+| 50  | 2 | 59 de 60 |
+| 150 | **1 (idéntico siempre)** | **60 de 60** |
+
+El agente geo y el planificador ya pedían 150 por otro motivo —deduplicar y encontrar entidades con
+coordenadas—, así que estaban protegidos de casualidad. `knowledge_agent.py` pedía 15 y era el
+único expuesto; **desde el 2026-08-10 pide 150 también**.
+
+Esto le da un segundo argumento a la bolsa grande, y conviene contarlo en la memoria: no es solo
+para tener más candidatos entre los que elegir, es que **con pocos la búsqueda ni siquiera encuentra
+lo que hay**.
+
 ### 3.1 Calidad real de los datos (medido el 2026-08-09)
 
 Esto condiciona **lo que el sistema puede prometer**, y buena parte del código existe para
@@ -238,33 +264,54 @@ Todo va contra endpoints OpenAI-compatible externos. Variables en `TFG/.env`:
 | `URL_UJA` + `TOKEN_UJA`  | Servidor de la UJA: reranker Qwen3 y juez Gemma |
 
 - **LLM principal**: `"15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025"`
-  (el nombre largo **es** el id del modelo). Está hardcodeado como `_MODEL_CHAT` en 4 archivos:
-  `conversational_agent.py`, `knowledge_agent.py`, `geo_agent.py`, `itinerary_agent.py`.
+  (el nombre largo **es** el id del modelo). Desde el 2026-08-10 vive en un solo sitio,
+  **`config.py`**, y ya no está duplicado en los cuatro agentes. Se cambia de dos formas:
+  con la variable de entorno `MODELO_CHAT` (para lanzar la app entera contra otro modelo) o con
+  `config.usar_modelo_chat()` en caliente (lo que usan los guiones de evaluación para recorrer
+  varios modelos sin volver a levantar ChromaDB). Los agentes leen el modelo al instanciar el LLM,
+  no al importarse. `config.crear_llm_chat()` es además la fábrica común: pone modelo y
+  credenciales, y `max_retries=0` por defecto.
 - **Embeddings**: `alias-qwen3-8b-embeddings` (4096 dims).
 - **Reranker** (solo en evaluación): `Qwen3-Reranker-0.6B` vía endpoint `/score` de la UJA.
 - Temperaturas: router 0 · conversación 0.7 · knowledge/geo 0.2 · itinerario 0.1.
 
 ### ⚠️ Límite de `max_tokens` (medido, no suponer)
 
-El despliegue **rechaza la petición de entrada** cuando `max_tokens` es demasiado alto: devuelve un
+**El tope depende del modelo, y por motivos opuestos.** Medido con el prompt del planificador
+(~8.600 caracteres), tres peticiones por valor:
+
+| `max_tokens` | Apertus-8B | GPT-OSS-120b |
+|--------------|------------|--------------|
+| 1500 | **3/3** | — |
+| 2500 | **3/3** | 2/3 |
+| 4000 | 1/3 | **3/3** |
+| 6000 | 0/3 | **3/3** |
+| 8000 | — | **3/3** |
+
+A Apertus el despliegue le **rechaza la petición de entrada** cuando el tope es alto: devuelve un
 error del servidor **en 0,1-0,3 s** que el proxy disfraza de `502 Proxy Error - Error reading from
-remote server`. Despista mucho, porque parece una caída de infraestructura y no lo es. Medido con el
-prompt del planificador (~8.600 caracteres):
+remote server`, y parece una caída de infraestructura sin serlo. Al modelo grande no le rechazan
+nada: **no le cabe la respuesta**, el JSON sale cortado y no se puede leer. Por eso a uno hay que
+bajarle el número y al otro subírselo.
 
-| `max_tokens` | peticiones correctas |
-|--------------|----------------------|
-| 6000 | 0/3 |
-| 4000 | 1/3 |
-| 2500 | **3/3** |
-| 1500 | **3/3** |
+El valor vive en `config.tope_planificador()`, con la tabla por modelo; un modelo sin medir usa el
+conservador (2500). Un itinerario de Apertus ocupa entre 690 y 1.500 tokens de salida. **Si hace
+falta más longitud con ese modelo, hay que generar por partes en varias llamadas.**
 
-`itinerary_agent.py` usa 2500, y un itinerario real ocupa entre 690 y 1.500 tokens de salida. **Si
-hace falta más longitud, hay que generar por partes en varias llamadas, no subir este número.** El
-cliente va además con `max_retries=0`: con los reintentos internos activos se multiplicaban con los
-propios (3 × 3 = 9 peticiones) y un turno fallido llegó a durar 435 s.
+**Ojo con el diagnóstico del modelo grande**: subir de 4000 NO arregla su plan de cuatro días. Con
+4000, 8000 y 12000 falla una de cada tres, y ampliar el plazo de espera de 60 s a 150 s tampoco lo
+cambia (2/3 en los dos casos). Lo que devuelve en esos fallos es una **respuesta vacía**, no un JSON
+truncado — el agente distingue los dos casos en el log. Es del modelo: Apertus entregó plan en las
+diez peticiones del conjunto de evaluación.
 
-El endpoint tiene también un **limitador de ráfagas** (`429 Too Many Requests`): al lanzar pruebas
-en serie conviene espaciarlas unos segundos o los fallos se confunden con bugs del código.
+Los clientes van con `max_retries=0` (lo pone la fábrica de `config.py`): con los reintentos
+internos activos se multiplicaban con los propios (3 × 3 = 9 peticiones) y un turno fallido llegó a
+durar 435 s.
+
+El endpoint tiene también un **limitador de ráfagas** (`429 Too Many Requests`), y muerde de verdad:
+en la primera tanda de evaluación el RAG de comparación —que contesta en 2-4 s, mucho más rápido que
+un turno del grafo— agotó el cupo en la pregunta 11 y se llevó por delante los veinte turnos
+siguientes. Al lanzar pruebas en serie hay que espaciarlas **cuatro segundos**, no uno.
 
 ---
 
@@ -344,9 +391,11 @@ modelos**, así que sirven de red de seguridad rápida antes de tocar nada:
 | `test_itinerary_formatter.py` | Itinerario → Markdown |
 | `test_geo_agente.py` | Tipo de entidad, normalización, extracción y resolución de la zona de referencia, coordenadas corruptas, herencia de tipo y peticiones de continuación — **105 casos** |
 | `test_validador_itinerario.py` | Invariantes del validador, en **12 bloques**: composición, tipos, alojamiento, ventana del viaje, paradas rechazadas, reordenación por ruta, deduplicación por posición, duración por parada, cuesta del cerro, reloj de 12 horas, días nombrados y sustitución de paradas |
+| `test_metricas_evaluacion.py` | Las métricas de la evaluación: extracción de nombres de sitios, correspondencia con las entidades indexadas, reconstrucción del plan desde el texto y validez estructural — **35 casos** |
 
 `test_geo_agente.py` necesita ChromaDB en local a partir del bloque 6;
-`test_validador_itinerario.py` lo necesita para los mapas de coordenadas y duraciones. Los demás
+`test_validador_itinerario.py` lo necesita para los mapas de coordenadas y duraciones, y
+`test_metricas_evaluacion.py` para el inventario de entidades. Los demás
 (`test_busqueda.py`, `test_geo_retrieval.py`, `test_chroma_filtro.py`, `test_hnsw.py`,
 `test_sqlite.py`, `check_schema.py`) sí requieren Chroma y/o el servidor de embeddings.
 
@@ -357,6 +406,8 @@ modelos**, así que sirven de red de seguridad rápida antes de tocar nada:
 > Actualizado el **2026-08-10**. Todo fusionado y subido a `main`. Las ramas
 > `rediseno-interfaz`, `mejora-itinerario`, `punto-referencia-geo`, `navegacion-indexada` y
 > `arreglo-respuesta-itinerario` ya están contenidas en ella.
+>
+> **Sin fusionar**: `evaluacion-multiagente`, con el marco de evaluación y `config.py`.
 
 ### La edición del itinerario (2026-08-10)
 
@@ -407,37 +458,77 @@ propia en una sesión futura.
   9 min; sobra tiempo en el 83 % de los tramos y falta en el 17 %).
 - **El tope de paradas es 5**, elegido por confort tras ver la tabla de 4/5/6/8.
 
-### Lo único grande que queda: la EVALUACIÓN
+### La EVALUACIÓN, hecha (2026-08-10)
 
-Es lo que pidió el tutor y **no está empezada**. La idea: el conjunto de evaluación debe tener
-preguntas respondibles por cada agente y compararse con una búsqueda vectorial simple.
+Era lo que pidió el tutor y lo único grande que faltaba. Está en **`evaluacion/`**, con su
+`README.md` explicando el diseño, y las métricas tienen suite propia
+(`test_metricas_evaluacion.py`, 35 casos). Los JSON de cada tanda quedan en
+`evaluacion/resultados/`.
 
-El argumento que hay que defender es que el multi-agente **no** se justifica por dar mejores
-respuestas informativas —ahí el nodo `knowledge` *es* búsqueda vectorial y saldrá empate, y así hay
-que reportarlo— sino por cubrir consultas que un RAG de un solo paso no puede atender: orden por
-distancia física y salida estructurada multi-día.
+| Fichero | Qué es |
+|---|---|
+| `preguntas.py` | 40 preguntas etiquetadas, diez por intención |
+| `baseline_rag.py` | El RAG ingenuo de un solo paso, término de comparación |
+| `metricas.py` | Menciones fuera de la base, distancia real, validez estructural |
+| `evaluar_router.py` | Matriz 4×4 de enrutado |
+| `evaluar_sistema.py` | El 2×2: dos arquitecturas × dos modelos |
 
-Diseño acordado (~2 días): 30-40 preguntas a mano (~10-12 por intención; las de `pregunta_libre`
-salen gratis muestreando `JSON/conjunto_evaluacion_final.json`), precisión de enrutado del router
-(matriz 4×4) y sistema completo contra un *baseline* de RAG ingenuo, con métricas **automáticas sin
-juez LLM**: distancia media al punto de referencia para geo, validez estructural para itinerario, y
-Hit@k reutilizando `embeddings/recuperacion_final.py` para pregunta libre.
+Las de `pregunta_libre` salen de `JSON/conjunto_evaluacion_final.json` filtrando las que preguntan
+por hechos y no por sitios cercanos; las otras treinta están escritas a mano, porque de un chunk no
+sale "planifícame el sábado".
 
-**Ampliación hablada el 2026-08-09: comparar contra otro modelo.** No como ranking —un 122B gana a
-un 8B y eso no defiende nada— sino como variable de control, en un 2×2 de {Apertus-8B, modelo
-grande} × {RAG ingenuo, multi-agente}. La pregunta que responde es *cuánto pone la arquitectura y
-cuánto el modelo*. El servidor alemán sirve **31 modelos** (`GPT-OSS-120b`, `Qwen3.5-122B`,
-`Qwen3.5-397B`, `GLM-5.2`, `DeepSeek-V4-Flash`, `Kimi-K3-1M`…); con **uno solo** basta.
+**Resultados de la tanda final** (120 turnos, ningún error; `sistema_20260810_1810.json`):
 
-Métricas que esto añade, todas sin juez:
-- **Tasa de alucinación automática**: comprobar que cada nombre de la respuesta existe en ChromaDB.
-  Se puede hacer con `normalizar_nombre_entidad` y hay tres casos reales documentados.
-- **Correcciones que aplica el validador**, por modelo: mide directamente cuánto compensa la
-  arquitectura al modelo. Ya está instrumentado, el nodo las cuenta.
+Router — Apertus-8B **38/40** (0,950), GPT-OSS-120b **39/40** (0,975). Los tres fallos son el mismo
+caso ya conocido: `pregunta_libre` enviada a `geo`.
 
-Prerrequisito: **`_MODEL_CHAT` está hardcodeado en 4 agentes**; sin un `config.py` con override por
-variable de entorno no se puede barrer modelos. Y el `max_tokens` está medido para Apertus: habrá
-que remedirlo por modelo (ver §4).
+| Recomendación geo | Distancia media | Preguntas medibles | Aciertos de tipo |
+|---|---|---|---|
+| Apertus / RAG ingenuo | 1,743 km | 9/10 | 0,88 |
+| Apertus / multiagente | **0,294 km** | 10/10 | **0,96** |
+| GPT-OSS-120b / RAG ingenuo | 1,141 km | 6/10 | 0,70 |
+| GPT-OSS-120b / multiagente | **0,285 km** | 10/10 | **0,96** |
+
+| Itinerario | Validez estructural | Días correctos | Paradas que existen | Correcciones |
+|---|---|---|---|---|
+| Apertus / RAG ingenuo | 0,24 | 0,30 | 0,10 | — |
+| Apertus / multiagente | **0,99** | 0,90 | **1,00** | 5,8 |
+| GPT-OSS-120b / RAG ingenuo | 0,72 | 0,80 | 0,00 | — |
+| GPT-OSS-120b / multiagente | **0,89** | 0,80 | **0,90** | 4,5 |
+
+**Lo que hay que contar de aquí**, en este orden:
+
+1. **Apertus CON la arquitectura queda mejor que el modelo de 120B sin ella**, en las dos cosas que
+   la justifican: 0,294 km frente a 1,141 km, y validez 0,99 frente a 0,72. Es la respuesta a
+   "cuánto pone la arquitectura y cuánto el modelo".
+2. **El RAG ingenuo escribe planes con buena pinta cuyas paradas no existen**: 0,10 y 0,00 de
+   paradas respaldadas por la base, frente a 1,00 y 0,90.
+3. **En pregunta libre no sale empate: sale peor.** Acierto de recuperación 1,00 en el RAG ingenuo
+   y 0,80 en el multiagente, con los dos modelos. La causa está localizada y es del sistema: el
+   nodo `knowledge` filtra siempre por `tipo='lugar'`, así que una pregunta por el aparcamiento de
+   un hotel no puede recuperar nunca su chunk. Hay que reportarlo así.
+4. **El validador aplica 5,8 correcciones por plan con Apertus y 4,5 con el modelo grande.** Mide
+   directamente cuánto compensa el andamiaje al modelo.
+5. **El modelo grande no es más fiable en lo frágil**: devuelve una respuesta VACÍA en unos tres de
+   cada diez planes largos, y no es el tope ni el plazo (§4). Apertus entregó los diez. El
+   andamiaje está afinado alrededor de Apertus y cambiar de modelo no lo mejora solo.
+
+**Métricas, todas sin juez.** Pedirle a un modelo que puntúe mide en buena parte al juez, y eso ya
+está medido en este proyecto: con el mismo conjunto, GPT-OSS-120b y Gemma rondan 0,95 de precisión y
+Apertus-8B se queda en 0,75.
+
+Al leer las menciones fuera de la base hay que decir qué son: nombres de sitios que **no están
+indexados**, aunque existan en Jaén (`Museo Catedralicio`, `Iglesia de San Lorenzo`,
+`Mesón Despeñaperros`). Desde el punto de vista del sistema son igual de infundados.
+
+Dos trampas de medición que costaron dos tandas y conviene no repetir:
+
+- **Nombrar el sitio de referencia no es recomendarlo.** Preguntando qué visitar cerca del Museo
+  Íbero, el RAG ingenuo contestaba hablando del propio Museo Íbero: cero kilómetros, la
+  recomendación aparentemente más certera posible. Pasaba en cuatro de las diez. Ahora se descarta,
+  y por eso la tabla trae la columna de sobre cuántas preguntas está calculada cada media.
+- **Dos preguntas geográficas no medían nada**: usaban como referencia el barrio de la Magdalena y
+  la Judería, que están indexados y el sistema resuelve, pero no tienen coordenadas.
 
 ### El validador ya NO es un stub
 
@@ -491,9 +582,14 @@ Tres corolarios más, aprendidos en agosto de 2026 y todos con caso reproducible
 - **`knowledge_agent.py` usa `max_tokens = 4096`**, medido en 4/4 con su prompt actual, pero cerca
   del límite que tumbaba al planificador (ver §4). Si le crece el contexto, es el siguiente
   candidato a fallar por lo mismo.
-- **El agente geo no fija `max_retries=0`** en su `ChatOpenAI`, a diferencia del planificador. Se
-  vieron los dos reintentos por defecto en un fallo real. No hizo daño, pero es la misma
-  inconsistencia que ya costó un turno de 435 s en el planificador (§4).
+- ~~El agente geo no fija `max_retries=0`~~ — **resuelto** (2026-08-10). Lo pone ahora la fábrica
+  de `config.py` para todos los nodos.
+- **El nodo `knowledge` solo busca en `tipo='lugar'`.** Lo destapó la evaluación: preguntar por el
+  aparcamiento del Hotel Condestable Iranzo o por las características de un restaurante no puede
+  recuperar nunca su chunk, y el RAG ingenuo —que no filtra— sí las acierta. Es la única causa de
+  que el multiagente saque 0,80 de acierto de recuperación frente al 1,00 del baseline. Quitar el
+  filtro en este nodo es un cambio de una línea, pero cambia el comportamiento del sistema, así que
+  **decide Celia**.
 - **El router manda a `geo` mensajes que no son peticiones de recomendación** ("¿te puedo dar un
   restaurante como referencia?"), y `geo` solo sabe recomendar, así que responde con una lista.
   Arreglarlo toca el router, que afecta a los cuatro nodos.
@@ -513,11 +609,12 @@ Tres corolarios más, aprendidos en agosto de 2026 y todos con caso reproducible
 - **La evaluación real del retriever es `embeddings/recuperacion_final.py`**: Hit@1/@3/@5 y MRR sobre
   el golden dataset, con reranker opcional (`USE_RERANKER = True`, top10 → top5) y matching por
   Jaccard ≥ 0,85. Es el script que da métricas defendibles en la memoria.
-- **`_MODEL_CHAT` duplicado** en 4 agentes, igual que el patrón de instanciar `ChatOpenAI` y el
-  parche `topic`. Candidato claro a un `config.py` centralizado.
+- ~~`_MODEL_CHAT` duplicado en 4 agentes~~ — **resuelto** (2026-08-10): `config.py`. Lo que sigue
+  duplicado es el parche `topic`, en `motor_busqueda_geo.py` y en cuatro guiones sueltos.
 - **Ficheros pesados versionados en git**: `prompts.txt` (1,9 MB), los `reporte_*.json` (~3,3 MB) y
   `chroma_db2/` (~44 MB). Ya está hecho así; solo tenerlo en cuenta antes de añadir más.
-- `print()` de depuración sueltos en `knowledge_agent.py` (marcados como `DEBUG`).
+- ~~`print()` de depuración en `knowledge_agent.py`~~ — **resuelto** (2026-08-10): pasan a
+  `logger.debug`.
 
 ### La memoria del TFG (Overleaf) — estado al 2026-08-09
 
@@ -573,7 +670,7 @@ local (en Overleaf siguen bien).
 Las cuatro suites tardan segundos y no necesitan red:
 
 ```bash
-for t in test_validador_itinerario.py test_geo_agente.py test_itinerary_formatter.py test_time_validator.py; do ./.venv310/Scripts/python.exe $t; done
+for t in test_validador_itinerario.py test_geo_agente.py test_itinerary_formatter.py test_time_validator.py test_metricas_evaluacion.py; do ./.venv310/Scripts/python.exe $t; done
 ```
 
 Si se separan cambios en varios commits, **no trocear el diff por hunks**: se probó y reordenó el
