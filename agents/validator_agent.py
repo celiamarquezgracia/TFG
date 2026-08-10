@@ -1020,6 +1020,16 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
     salida, para no confundirlas entre sí. También se admite una hora
     explícita ("llego a las 16:30").
 
+    La ventana se busca en TODA la conversación, del mensaje más reciente
+    hacia atrás, y cada extremo se queda con la primera mención que encuentra.
+    Mirar solo el último mensaje bastaba mientras el plan se generaba de una
+    vez, pero con la edición dejó de valer: al pedir "cambia el Palacio del
+    Condestable Iranzo", ese mensaje no habla de horas, la ventana se perdía
+    entera y el viernes volvía a empezar a las 09:00 aunque el turista hubiera
+    dicho al principio que llegaba a las seis de la tarde. Con la jornada
+    completa recuperada cabían además muchas más paradas, así que un plan de
+    10 se convertía en uno de 16.
+
     Parámetros
     ----------
     messages : list  Historial del grafo.
@@ -1030,14 +1040,44 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
         Minutos de inicio del primer día y de fin del último. None cuando el
         turista no lo ha indicado, en cuyo caso se usa la jornada completa.
     """
-    texto = ""
-    for mensaje in reversed(messages or []):
-        if isinstance(mensaje, HumanMessage):
-            texto = _sin_acentos(str(mensaje.content or ""))
-            break
-    if not texto:
-        return None, None
+    llegada: int | None = None
+    salida:  int | None = None
 
+    for mensaje in reversed(messages or []):
+        if not isinstance(mensaje, HumanMessage):
+            continue
+
+        texto = _sin_acentos(str(mensaje.content or ""))
+        if not texto:
+            continue
+
+        esta_llegada, esta_salida = _ventana_de_texto(texto)
+
+        # El mensaje más reciente que menciona cada extremo es el que manda:
+        # así el turista puede corregirse a media conversación.
+        if llegada is None:
+            llegada = esta_llegada
+        if salida is None:
+            salida = esta_salida
+
+        if llegada is not None and salida is not None:
+            break
+
+    return llegada, salida
+
+
+def _ventana_de_texto(texto: str) -> tuple[int | None, int | None]:
+    """
+    Extrae la hora de llegada y la de salida de UN mensaje.
+
+    Parámetros
+    ----------
+    texto : str  Mensaje del turista, ya en minúsculas y sin acentos.
+
+    Retorna
+    -------
+    tuple[int | None, int | None]  Minutos de llegada y de salida.
+    """
     def _tramo(verbos: tuple[str, ...]) -> str:
         """Trozo de frase que sigue al primer verbo encontrado."""
         posiciones = [texto.find(v) for v in verbos if texto.find(v) != -1]

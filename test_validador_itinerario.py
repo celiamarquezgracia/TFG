@@ -51,7 +51,7 @@ import sys
 os.environ["PYTHONUTF8"] = "1"
 sys.stdout.reconfigure(encoding="utf-8")
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 
 from agents.validator_agent import (
     _a_minutos,
@@ -468,6 +468,22 @@ def main() -> None:
     fallos += comprobar(
         dias["Sábado"][0]["hora"].startswith("09:00"),
         "el sábado sí arranca por la mañana")
+
+    # La ventana del viaje tiene que sobrevivir a los turnos de edición. Solo
+    # se miraba el último mensaje, así que al pedir un cambio —que no habla de
+    # horas— el viernes volvía a empezar a las 09:00 y el plan pasaba de 10
+    # paradas a 16.
+    historial_edicion = [
+        HumanMessage(content="Organízame dos días en Jaén. "
+                             "Llego el viernes a las 6 de la tarde"),
+        AIMessage(content="He generado tu itinerario por Jaén para 2 días."),
+        HumanMessage(content="Cambia el palacio del condestable Iranzo"),
+    ]
+    llegada_tras_edicion, _ = _detectar_llegada_y_salida(historial_edicion)
+    fallos += comprobar(
+        llegada_tras_edicion == 18 * 60,
+        f"la llegada de las 18:00 sobrevive al turno de edición "
+        f"({llegada_tras_edicion})")
 
     # ------------------------------------------------------------------
     print(f"\n{'─' * ANCHO}\n  12. Sustituir una parada del plan\n{'─' * ANCHO}")
