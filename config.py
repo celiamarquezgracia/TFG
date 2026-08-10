@@ -31,11 +31,13 @@ importarse, así que el cambio en caliente les llega sin recargar módulos.
 
 QUÉ NO CENTRALIZA
 ------------------
-`max_tokens`, `temperature` y `timeout` siguen en cada agente. No son un
-detalle de infraestructura: están medidos uno a uno contra su propio prompt
-—el planificador se cae por encima de 2500, y el porqué está escrito allí— y
-sacarlos de su sitio dejaría el número lejos de la medición que lo justifica.
-Además habría que remedirlos con cada modelo nuevo.
+`temperature` y `timeout` siguen en cada agente, y `max_tokens` también salvo
+en el planificador. No son un detalle de infraestructura: están medidos uno a
+uno contra su propio prompt, y sacarlos de su sitio dejaría el número lejos de
+la medición que lo justifica.
+
+La excepción es el tope de salida del planificador, que sí vive aquí porque
+depende del modelo y no solo del prompt: ver `tope_planificador`.
 """
 
 import logging
@@ -101,6 +103,52 @@ def usar_modelo_chat(nombre: str) -> str:
     _modelo_chat = nombre
     logger.info("[Config] Modelo de chat: '%s' -> '%s'", anterior, nombre)
     return anterior
+
+
+# ---------------------------------------------------------------------------
+# Tope de salida del planificador
+# ---------------------------------------------------------------------------
+# Es el único parámetro de generación que no puede vivir en su agente, porque
+# no depende solo del prompt: cada modelo necesita uno distinto, y por motivos
+# opuestos. Medido con el prompt real del planificador (~8.600 caracteres),
+# tres peticiones por valor:
+#
+#     max_tokens     Apertus-8B     GPT-OSS-120b
+#         1500          3/3              —
+#         2500          3/3            2/3
+#         4000          1/3            3/3
+#         6000          0/3            3/3
+#         8000           —             3/3
+#
+# Los dos fallan, pero no por lo mismo. A Apertus el despliegue le rechaza la
+# petición de ENTRADA cuando el tope es alto: contesta con un error en 0,1-0,3 s
+# que el proxy disfraza de "502 Proxy Error" y parece una caída de
+# infraestructura. Al modelo grande no le rechazan nada: es que no le cabe la
+# respuesta, se corta a medias y el JSON no se puede leer. Por eso a uno hay
+# que bajarle el número y al otro subírselo.
+#
+# Quien añada un modelo tiene que medirlo; sin entrada en la tabla se usa el
+# valor conservador, que es el que funciona con el modelo pequeño.
+
+TOPE_PLANIFICADOR_POR_DEFECTO: int = 2500
+
+_TOPES_PLANIFICADOR: dict[str, int] = {
+    MODELO_CHAT_POR_DEFECTO: 2500,
+    "01 - GPT-OSS-120b - an open model released by OpenAI in August 2025": 4000,
+}
+
+
+def tope_planificador() -> int:
+    """
+    Devuelve el `max_tokens` medido para el modelo en uso en el planificador.
+
+    Retorna
+    -------
+    int
+        El valor de la tabla, o `TOPE_PLANIFICADOR_POR_DEFECTO` si el modelo
+        no está medido.
+    """
+    return _TOPES_PLANIFICADOR.get(_modelo_chat, TOPE_PLANIFICADOR_POR_DEFECTO)
 
 
 # ---------------------------------------------------------------------------

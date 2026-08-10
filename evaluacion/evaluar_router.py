@@ -61,7 +61,17 @@ MODELOS: dict[str, str] = {
 # Segundos entre preguntas. El endpoint tiene limitador de ráfagas y responde
 # 429 cuando se le lanzan peticiones seguidas; sin esta pausa los fallos del
 # servidor se confunden con fallos de clasificación.
-PAUSA_ENTRE_PREGUNTAS: float = 1.0
+#
+# Con un segundo no bastaba. En la primera tanda completa, el RAG de un solo
+# paso —que contesta en 2-4 s, mucho más rápido que un turno del grafo— agotó
+# el cupo en la pregunta 11 y se llevó por delante los veinte turnos
+# siguientes: veinte errores seguidos que no tenían nada que ver con su
+# arquitectura. Cuatro segundos aguantan la tanda entera.
+PAUSA_ENTRE_PREGUNTAS: float = 4.0
+
+# Espera antes de repetir un turno que se topó con el limitador. Va creciendo:
+# 15 s, 30 s, 60 s.
+ESPERAS_TRAS_429: tuple[int, ...] = (15, 30, 60)
 
 CARPETA_RESULTADOS = Path("evaluacion/resultados")
 

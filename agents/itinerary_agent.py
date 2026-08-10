@@ -57,7 +57,7 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
 from agents.state import AgentState
-from config import crear_llm_chat
+from config import crear_llm_chat, tope_planificador
 from services.formateador_itinerario import (
     ID_MENSAJE_ITINERARIO,
     resumen_itinerario,
@@ -830,20 +830,14 @@ def agente_itinerario(state: AgentState) -> dict:
     # reduciendo al mínimo la probabilidad de alucinaciones o nombres inventados.
     llm = crear_llm_chat(
         temperature= 0.1,
-        # Un plan de 3-5 días con más paradas ocupa bastante más JSON que antes;
-        # con 3500 se truncaba la respuesta y fallaba el json.loads.
-        # NO subir de aquí. El despliegue del modelo rechaza la petición de
-        # entrada cuando 'max_tokens' es demasiado alto: devuelve un error del
-        # servidor en 0,1-0,3 s (que el proxy disfraza de "502 Proxy Error", lo
-        # cual despista bastante). Medido con este mismo prompt:
-        #     max_tokens=6000 -> 0/3 peticiones correctas
-        #     max_tokens=4000 -> 1/3
-        #     max_tokens=2500 -> 3/3
-        #     max_tokens=1500 -> 3/3
-        # Un itinerario real ocupa entre 690 y 1.500 tokens de salida, así que
-        # 2500 deja margen de sobra. Si algún día hace falta más longitud, hay
-        # que generar por días en varias llamadas, no ampliar este número.
-        max_tokens = 2500,
+        # El tope depende del modelo, así que sale de 'config', donde está la
+        # tabla con las mediciones de cada uno. Con Apertus son 2500: por
+        # encima, el despliegue rechaza la petición de ENTRADA y devuelve un
+        # error en 0,1-0,3 s que el proxy disfraza de "502 Proxy Error". Un
+        # itinerario suyo ocupa entre 690 y 1.500 tokens de salida, así que
+        # 2500 le deja margen de sobra. Si algún día hace falta más longitud
+        # con ese modelo, hay que generar por días en varias llamadas.
+        max_tokens = tope_planificador(),
         # Medido contra este endpoint: una generación sana de este prompt
         # (8.584 caracteres) tarda 6,1 s de media, y el turno completo con
         # recuperación y validación ronda los 20 s. 60 s deja un margen de

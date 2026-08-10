@@ -194,16 +194,21 @@ _RECOMENDACION_GEO: list[dict] = [
         "referencia": "Museo Íbero",
         "tipo_esperado": "lugar",
     },
+    # Las dos siguientes preguntaban por el barrio de la Magdalena y por la
+    # Judería. Las dos entidades están indexadas, pero ninguna tiene
+    # coordenadas: el sistema sabe resolver la zona y aun así no había desde
+    # dónde medir, así que la pregunta no servía para lo que se quería medir.
+    # Se cambian por dos sitios del mismo barrio que sí las tienen.
     {
         "id": "geo-07",
-        "pregunta": "Recomiéndame sitios para ver en el barrio de la Magdalena",
-        "referencia": "Barrio de la Magdalena",
+        "pregunta": "Recomiéndame sitios para ver cerca de la Iglesia de la Magdalena",
+        "referencia": "Iglesia de la Magdalena",
         "tipo_esperado": "lugar",
     },
     {
         "id": "geo-08",
-        "pregunta": "¿Hay algún alojamiento cerca de la Judería de Jaén?",
-        "referencia": "Judería de Jaén",
+        "pregunta": "¿Hay algún alojamiento cerca del Arco de San Lorenzo?",
+        "referencia": "Arco de San Lorenzo",
         "tipo_esperado": "hotel",
     },
     {

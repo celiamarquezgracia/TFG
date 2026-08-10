@@ -50,7 +50,12 @@ from agents.graph import app as grafo
 from agents.state import estado_inicial
 from config import modelo_chat, usar_modelo_chat
 from evaluacion import baseline_rag, metricas
-from evaluacion.evaluar_router import CARPETA_RESULTADOS, MODELOS, PAUSA_ENTRE_PREGUNTAS
+from evaluacion.evaluar_router import (
+    CARPETA_RESULTADOS,
+    ESPERAS_TRAS_429,
+    MODELOS,
+    PAUSA_ENTRE_PREGUNTAS,
+)
 from evaluacion.preguntas import preguntas_de
 from services.limpieza_texto import extraer_nombre_entidad
 from services.motor_busqueda_geo import normalizar_nombre_entidad
@@ -123,6 +128,42 @@ def turno_multiagente(pregunta: str) -> dict:
         "latencia":     time.time() - inicio,
         "error":        None,
     }
+
+
+def ejecutar_con_espera(ejecutar, pregunta: str) -> dict:
+    """
+    Repite el turno cuando el servidor contesta que hay demasiadas peticiones.
+
+    El 429 no dice nada de la arquitectura que se está midiendo: dice que se le
+    ha pedido demasiado seguido. Contarlo como turno fallido falsea la
+    comparación, y en la primera tanda se llevó por delante veinte turnos del
+    término de comparación, que al ser más rápido agota antes el cupo.
+
+    Parámetros
+    ----------
+    ejecutar : callable
+        `turno_multiagente` o `turno_baseline`.
+    pregunta : str
+        Mensaje del turista.
+
+    Retorna
+    -------
+    dict
+        El turno. Si el limitador sigue activo tras todas las esperas, el
+        último intento, con su error.
+    """
+    turno = ejecutar(pregunta)
+
+    for espera in ESPERAS_TRAS_429:
+        if "429" not in str(turno.get("error") or ""):
+            return turno
+
+        logger.warning("[Evaluación] Limitador de ráfagas. Esperando %d s.", espera)
+        print(f"      (429: se repite el turno en {espera} s)", flush=True)
+        time.sleep(espera)
+        turno = ejecutar(pregunta)
+
+    return turno
 
 
 def turno_baseline(pregunta: str) -> dict:
@@ -287,7 +328,7 @@ def evaluar(modelos: list[str], intenciones: list[str]) -> dict:
                 medidas   = []
 
                 for i, pregunta in enumerate(preguntas, start=1):
-                    turno  = ejecutar(pregunta["pregunta"])
+                    turno  = ejecutar_con_espera(ejecutar, pregunta["pregunta"])
                     medida = medir(pregunta, turno)
                     medidas.append(medida)
 
