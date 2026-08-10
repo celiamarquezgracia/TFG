@@ -1,0 +1,638 @@
+{
+  "apertus": {
+    "modelo": "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025",
+    "aciertos": 38,
+    "total": 40,
+    "exactitud": 0.95,
+    "matriz": {
+      "conversacion": {
+        "conversacion": 10,
+        "pregunta_libre": 0,
+        "recomendacion_geo": 0,
+        "planificar_itinerario": 0,
+        "error": 0
+      },
+      "pregunta_libre": {
+        "conversacion": 0,
+        "pregunta_libre": 8,
+        "recomendacion_geo": 2,
+        "planificar_itinerario": 0,
+        "error": 0
+      },
+      "recomendacion_geo": {
+        "conversacion": 0,
+        "pregunta_libre": 0,
+        "recomendacion_geo": 10,
+        "planificar_itinerario": 0,
+        "error": 0
+      },
+      "planificar_itinerario": {
+        "conversacion": 0,
+        "pregunta_libre": 0,
+        "recomendacion_geo": 0,
+        "planificar_itinerario": 10,
+        "error": 0
+      }
+    },
+    "detalle": [
+      {
+        "id": "conv-01",
+        "pregunta": "Hola, buenos días",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-02",
+        "pregunta": "¿Qué tal? ¿Quién eres?",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-03",
+        "pregunta": "Muchas gracias por la ayuda",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-04",
+        "pregunta": "Vale, perfecto",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-05",
+        "pregunta": "Da igual, déjalo",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-06",
+        "pregunta": "¿En qué puedes ayudarme?",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-07",
+        "pregunta": "Buenas tardes, ¿me echas una mano?",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-08",
+        "pregunta": "Adiós, hasta luego",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-09",
+        "pregunta": "No importa, gracias de todos modos",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-10",
+        "pregunta": "Estupendo, muy amable",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "libre-01",
+        "pregunta": "¿Cuándo se declaró el 2 de julio como un día especial en Jaén y por qué?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-02",
+        "pregunta": "¿Qué tesoros religiosos y elementos arquitectónicos destacados se pueden encontrar en la Catedral de Jaén?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-03",
+        "pregunta": "¿Qué historia se puede encontrar en el Arco de San Lorenzo y cuál es su importancia?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-04",
+        "pregunta": "¿Qué platos típicos de Jaén puedo probar?",
+        "esperada": "pregunta_libre",
+        "obtenida": "recomendacion_geo",
+        "acierto": false
+      },
+      {
+        "id": "libre-05",
+        "pregunta": "¿Qué es un refugio antiaéreo y cuáles son sus características principales?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-06",
+        "pregunta": "¿Cuándo está abierto el Castillo de Santa Catalina y cuánto cuesta la entrada?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-07",
+        "pregunta": "¿Cuándo puedo entrar gratis a la Iglesia de San Bartolomé?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-08",
+        "pregunta": "¿Qué actividades se pueden realizar en el Parque Natural de Sierra de Cazorla y cuáles son los lugares históricos que alberga?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-09",
+        "pregunta": "¿Qué actividades se pueden realizar en los alrededores de Jaén?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-10",
+        "pregunta": "¿El Hotel Condestable Iranzo ofrece aparcamiento privado y cuánto cuesta?",
+        "esperada": "pregunta_libre",
+        "obtenida": "recomendacion_geo",
+        "acierto": false
+      },
+      {
+        "id": "geo-01",
+        "pregunta": "¿Dónde puedo comer cerca del Parque del Bulevar?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-02",
+        "pregunta": "Recomiéndame un restaurante cerca de la Catedral de Jaén",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-03",
+        "pregunta": "¿Qué monumentos hay cerca de los Baños Árabes?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-04",
+        "pregunta": "Busco un hotel por la zona del centro histórico",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-05",
+        "pregunta": "¿Dónde puedo cenar cerca del Castillo de Santa Catalina?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-06",
+        "pregunta": "¿Qué puedo visitar en los alrededores del Museo Íbero?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-07",
+        "pregunta": "Recomiéndame sitios para ver en el barrio de la Magdalena",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-08",
+        "pregunta": "¿Hay algún alojamiento cerca de la Judería de Jaén?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-09",
+        "pregunta": "Dime bares de tapas cerca del Parque del Bulevar",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-10",
+        "pregunta": "¿Qué hay para visitar junto a la Basílica de San Ildefonso?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "itin-01",
+        "pregunta": "Planifícame un día en Jaén",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-02",
+        "pregunta": "Quiero un itinerario de fin de semana en Jaén, sábado y domingo",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-03",
+        "pregunta": "Hazme una ruta de tres días por Jaén con alojamiento",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-04",
+        "pregunta": "Voy a estar dos días en Jaén, ¿qué plan me propones?",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-05",
+        "pregunta": "Organízame la visita a Jaén, quiero ver lo imprescindible",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-06",
+        "pregunta": "Llego el viernes por la tarde y me voy el domingo, planifícamelo",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-07",
+        "pregunta": "Necesito un plan para el sábado en Jaén, con comida y cena",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-08",
+        "pregunta": "Prepárame un itinerario de cuatro días en Jaén",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-09",
+        "pregunta": "Quiero una ruta por los monumentos de Jaén con horarios",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-10",
+        "pregunta": "Haz un plan de dos días en Jaén que incluya los Baños Árabes",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      }
+    ]
+  },
+  "grande": {
+    "modelo": "01 - GPT-OSS-120b - an open model released by OpenAI in August 2025",
+    "aciertos": 39,
+    "total": 40,
+    "exactitud": 0.975,
+    "matriz": {
+      "conversacion": {
+        "conversacion": 10,
+        "pregunta_libre": 0,
+        "recomendacion_geo": 0,
+        "planificar_itinerario": 0,
+        "error": 0
+      },
+      "pregunta_libre": {
+        "conversacion": 0,
+        "pregunta_libre": 9,
+        "recomendacion_geo": 1,
+        "planificar_itinerario": 0,
+        "error": 0
+      },
+      "recomendacion_geo": {
+        "conversacion": 0,
+        "pregunta_libre": 0,
+        "recomendacion_geo": 10,
+        "planificar_itinerario": 0,
+        "error": 0
+      },
+      "planificar_itinerario": {
+        "conversacion": 0,
+        "pregunta_libre": 0,
+        "recomendacion_geo": 0,
+        "planificar_itinerario": 10,
+        "error": 0
+      }
+    },
+    "detalle": [
+      {
+        "id": "conv-01",
+        "pregunta": "Hola, buenos días",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-02",
+        "pregunta": "¿Qué tal? ¿Quién eres?",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-03",
+        "pregunta": "Muchas gracias por la ayuda",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-04",
+        "pregunta": "Vale, perfecto",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-05",
+        "pregunta": "Da igual, déjalo",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-06",
+        "pregunta": "¿En qué puedes ayudarme?",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-07",
+        "pregunta": "Buenas tardes, ¿me echas una mano?",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-08",
+        "pregunta": "Adiós, hasta luego",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-09",
+        "pregunta": "No importa, gracias de todos modos",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "conv-10",
+        "pregunta": "Estupendo, muy amable",
+        "esperada": "conversacion",
+        "obtenida": "conversacion",
+        "acierto": true
+      },
+      {
+        "id": "libre-01",
+        "pregunta": "¿Cuándo se declaró el 2 de julio como un día especial en Jaén y por qué?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-02",
+        "pregunta": "¿Qué tesoros religiosos y elementos arquitectónicos destacados se pueden encontrar en la Catedral de Jaén?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-03",
+        "pregunta": "¿Qué historia se puede encontrar en el Arco de San Lorenzo y cuál es su importancia?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-04",
+        "pregunta": "¿Qué platos típicos de Jaén puedo probar?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-05",
+        "pregunta": "¿Qué es un refugio antiaéreo y cuáles son sus características principales?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-06",
+        "pregunta": "¿Cuándo está abierto el Castillo de Santa Catalina y cuánto cuesta la entrada?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-07",
+        "pregunta": "¿Cuándo puedo entrar gratis a la Iglesia de San Bartolomé?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-08",
+        "pregunta": "¿Qué actividades se pueden realizar en el Parque Natural de Sierra de Cazorla y cuáles son los lugares históricos que alberga?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "libre-09",
+        "pregunta": "¿Qué actividades se pueden realizar en los alrededores de Jaén?",
+        "esperada": "pregunta_libre",
+        "obtenida": "recomendacion_geo",
+        "acierto": false
+      },
+      {
+        "id": "libre-10",
+        "pregunta": "¿El Hotel Condestable Iranzo ofrece aparcamiento privado y cuánto cuesta?",
+        "esperada": "pregunta_libre",
+        "obtenida": "pregunta_libre",
+        "acierto": true
+      },
+      {
+        "id": "geo-01",
+        "pregunta": "¿Dónde puedo comer cerca del Parque del Bulevar?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-02",
+        "pregunta": "Recomiéndame un restaurante cerca de la Catedral de Jaén",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-03",
+        "pregunta": "¿Qué monumentos hay cerca de los Baños Árabes?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-04",
+        "pregunta": "Busco un hotel por la zona del centro histórico",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-05",
+        "pregunta": "¿Dónde puedo cenar cerca del Castillo de Santa Catalina?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-06",
+        "pregunta": "¿Qué puedo visitar en los alrededores del Museo Íbero?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-07",
+        "pregunta": "Recomiéndame sitios para ver en el barrio de la Magdalena",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-08",
+        "pregunta": "¿Hay algún alojamiento cerca de la Judería de Jaén?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-09",
+        "pregunta": "Dime bares de tapas cerca del Parque del Bulevar",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "geo-10",
+        "pregunta": "¿Qué hay para visitar junto a la Basílica de San Ildefonso?",
+        "esperada": "recomendacion_geo",
+        "obtenida": "recomendacion_geo",
+        "acierto": true
+      },
+      {
+        "id": "itin-01",
+        "pregunta": "Planifícame un día en Jaén",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-02",
+        "pregunta": "Quiero un itinerario de fin de semana en Jaén, sábado y domingo",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-03",
+        "pregunta": "Hazme una ruta de tres días por Jaén con alojamiento",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-04",
+        "pregunta": "Voy a estar dos días en Jaén, ¿qué plan me propones?",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-05",
+        "pregunta": "Organízame la visita a Jaén, quiero ver lo imprescindible",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-06",
+        "pregunta": "Llego el viernes por la tarde y me voy el domingo, planifícamelo",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-07",
+        "pregunta": "Necesito un plan para el sábado en Jaén, con comida y cena",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-08",
+        "pregunta": "Prepárame un itinerario de cuatro días en Jaén",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-09",
+        "pregunta": "Quiero una ruta por los monumentos de Jaén con horarios",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      },
+      {
+        "id": "itin-10",
+        "pregunta": "Haz un plan de dos días en Jaén que incluya los Baños Árabes",
+        "esperada": "planificar_itinerario",
+        "obtenida": "planificar_itinerario",
+        "acierto": true
+      }
+    ]
+  }
+}

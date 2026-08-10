@@ -15,6 +15,27 @@ logger = logging.getLogger(__name__)
 _TOP_N_CHUNKS = 5
 _TIPO_ENTIDAD_DEFAULT = "lugar"
 
+# Candidatos que se le piden a ChromaDB antes de quedarse con los cinco.
+#
+# No es para tener más de donde elegir: es para que la búsqueda encuentre lo
+# que hay. ChromaDB 0.4.14 abre el índice HNSW con 'search_ef' = 10 y hnswlib
+# explora max(ef, k) nodos, así que pidiendo 5 la exploración es tan estrecha
+# que el resultado depende de cómo haya quedado el grafo al cargarlo, y el
+# grafo se reconstruye en cada arranque. Medido con las diez preguntas
+# informativas del conjunto de evaluación, seis ejecuciones desde cero:
+#
+#     pool   resultados distintos   veces que sale el chunk esperado
+#       5          5 de 6                     57 de 60
+#      15          5 de 6                     58 de 60
+#      50          2 de 6                     59 de 60
+#     150          1 de 6  (idéntico)         60 de 60
+#
+# Con 150 la búsqueda es lo bastante ancha para converger siempre al mismo
+# resultado. El agente geo y el planificador ya pedían 150 por otro motivo
+# —deduplicar y encontrar entidades con coordenadas—, así que este nodo era el
+# único que seguía expuesto.
+_POOL_CANDIDATOS = 150
+
 _SYSTEM_PROMPT_RAG = """Eres un historiador y guía turístico experto en la ciudad de Jaén, España, con décadas de experiencia.
 
 Tu misión es responder preguntas sobre Jaén usando EXCLUSIVAMENTE la información contenida en el CONTEXTO que se te proporciona a continuación. Este contexto ha sido extraído de una base de datos curada y verificada sobre el patrimonio, la historia y la cultura de Jaén.
@@ -77,6 +98,7 @@ def agente_knowledge(state):
             tipo_entidad  = _TIPO_ENTIDAD_DEFAULT,
             top_n         = _TOP_N_CHUNKS,
             modo          = "semantico",
+            top_k_candidatos = _POOL_CANDIDATOS,
         )
         logger.info("[KnowledgeAgent] Chunks recuperados: %d", len(chunks))
         for chunk in chunks:

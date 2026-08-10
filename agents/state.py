@@ -41,6 +41,13 @@ Diseño del estado:
                             tanda. Permite que "dame otros" devuelva otros
                             de verdad, en vez de repetir los mismos cinco y
                             obligar al modelo a inventar.
+  - 'correcciones_validador': lo que el validador ha tenido que arreglar en
+                            el último plan, en frases sueltas ("2 comidas
+                            reducidas a 1", "visitas reordenadas"). El nodo ya
+                            las reunía para el log; se guardan en el estado
+                            porque son la medida directa de cuánto compensa la
+                            arquitectura al modelo, y la evaluación las cuenta
+                            por modelo.
   - 'candidatos_itinerario': las mismas entidades recuperadas por el
                             planificador pero en forma estructurada
                             ({nombre, tipo, texto}). El validador las usa para
@@ -69,6 +76,7 @@ class AgentState(TypedDict):
     ultimo_tipo_geo: str
     ultima_consulta_geo: str
     sitios_recomendados: list[str]
+    correcciones_validador: list[str]
 
 
 def estado_inicial():
@@ -95,4 +103,5 @@ def estado_inicial():
         "ultimo_tipo_geo":      "",
         "ultima_consulta_geo":  "",
         "sitios_recomendados":  [],
+        "correcciones_validador": [],
     }

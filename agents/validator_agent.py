@@ -1930,6 +1930,10 @@ def agente_validador(state):
     # las 4 paradas del borrador mientras el panel mostraba las 21 finales.
     salida_estado: dict = {
         "itinerario_actual": {**itinerario, "dias": dias_corregidos},
+        # Las correcciones salen al estado además de al log: son la medida de
+        # cuánto tiene que rehacer la arquitectura de lo que devuelve el
+        # modelo, y la evaluación las compara entre modelos.
+        "correcciones_validador": correcciones_totales,
         "messages": [AIMessage(
             content=resumen_itinerario(
                 itinerario.get("destino", "Jaén"),
