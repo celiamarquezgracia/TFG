@@ -59,6 +59,12 @@ El router clasifica la intención con `with_structured_output(ClasificacionInten
 | `recomendacion_geo`     | `geo`        | Recomendaciones por proximidad, modo **geográfico**, umbral 0.0. |
 | `planificar_itinerario` | `itinerary`  | Genera/edita itinerario estructurado (Pydantic) + distancias Haversine. |
 
+**Antes de llamar al modelo, el router comprueba una cosa por código**: si ya hay un itinerario con
+días y el mensaje trae una expresión de rechazo (`menciona_rechazo`), enruta a `itinerary` sin
+consultar al LLM. La señal que le faltaba al modelo no está en el texto —"cámbialo por otro
+restaurante" y "recomiéndame otro restaurante" son la misma frase—, sino en el estado. Medido: las
+tres formas de pedir una sustitución acababan las tres en `geo`.
+
 ### 2.2 Estado compartido (`agents/state.py`)
 
 `AgentState` (TypedDict) es la pizarra del grafo:
@@ -114,6 +120,13 @@ consulta con contenido como embedding, y no repetir lo ya enseñado al pedir má
 - `restricciones_tiempo.py` — validación de horarios de apertura y duración de actividades.
   Lo usa el validador para rellenar `advertencia` / `mensaje_horario`. **Casi inerte en la
   práctica**: solo 4 entidades tienen horario aprovechable (§3).
+- `edicion_itinerario.py` — detecta que el turista quiere cambiar algo de un plan ya generado.
+  Lo miran **tres** módulos y por eso vive aquí: el router (para no confundir "cámbialo por otro
+  restaurante" con una recomendación), el planificador (para resolver la sustitución sin modelo) y
+  el validador (para no reponer lo que se acaba de rechazar). Expone `PALABRAS_RECHAZO`,
+  `menciona_rechazo()`, `parada_rechazada()`, `nombres_del_plan()` y `quitar_parada()`.
+  `parada_rechazada()` devuelve `None` si el mensaje señala **dos** paradas: es preferible no
+  adivinar a quitar la equivocada.
 
 ### 2.4 Interfaz (`app.py` + `components/`)
 
@@ -330,7 +343,7 @@ modelos**, así que sirven de red de seguridad rápida antes de tocar nada:
 | `test_time_validator.py` | Horarios de apertura y duración, con casos del golden dataset |
 | `test_itinerary_formatter.py` | Itinerario → Markdown |
 | `test_geo_agente.py` | Tipo de entidad, normalización, extracción y resolución de la zona de referencia, coordenadas corruptas, herencia de tipo y peticiones de continuación — **105 casos** |
-| `test_validador_itinerario.py` | Invariantes del validador, en **11 bloques**: composición, tipos, alojamiento, ventana del viaje, paradas rechazadas, reordenación por ruta, deduplicación por posición, duración por parada, cuesta del cerro, reloj de 12 horas y días nombrados |
+| `test_validador_itinerario.py` | Invariantes del validador, en **12 bloques**: composición, tipos, alojamiento, ventana del viaje, paradas rechazadas, reordenación por ruta, deduplicación por posición, duración por parada, cuesta del cerro, reloj de 12 horas, días nombrados y sustitución de paradas |
 
 `test_geo_agente.py` necesita ChromaDB en local a partir del bloque 6;
 `test_validador_itinerario.py` lo necesita para los mapas de coordenadas y duraciones. Los demás
@@ -341,9 +354,30 @@ modelos**, así que sirven de red de seguridad rápida antes de tocar nada:
 
 ## 6. Estado actual y trabajo pendiente
 
-> Actualizado el **2026-08-09**. Todo fusionado y subido a `main` (`6fef997`). Las ramas
-> `rediseno-interfaz`, `mejora-itinerario`, `punto-referencia-geo` y `navegacion-indexada` ya
-> están contenidas en ella.
+> Actualizado el **2026-08-10**. Todo fusionado y subido a `main`. Las ramas
+> `rediseno-interfaz`, `mejora-itinerario`, `punto-referencia-geo`, `navegacion-indexada` y
+> `arreglo-respuesta-itinerario` ya están contenidas en ella.
+
+### La edición del itinerario (2026-08-10)
+
+Cuatro arreglos encadenados, todos salidos de probar la aplicación a mano. El hilo del que se tiró
+fue "le digo que cambie un restaurante y no me hace caso".
+
+1. **El chat devolvía la propia petición del turista** (`e89a446`). El aviso del itinerario lleva un
+   id fijo para que el validador sustituya al del planificador, y `add_messages` sustituye el
+   mensaje **en la posición que ya ocupaba**. Así que desde el segundo turno de plan el historial
+   acaba en la pregunta, y `app.py` cogía `messages[-1]`. El itinerario sí cambiaba en el panel,
+   pero el chat repetía lo que acababas de escribir. Ahora se busca hacia atrás el último
+   `AIMessage`. **Es una trampa a recordar**: con id fijo, el último mensaje de la lista no es la
+   respuesta.
+2. **Sustituir una parada** (`5240a40`). Ver "Puntos abiertos".
+3. **La ventana del viaje se perdía al editar** (`bf23001`). `_detectar_llegada_y_salida` solo leía
+   el último mensaje, y el de una edición no habla de horas: el viernes volvía a empezar a las 09:00
+   y el plan pasaba de 10 paradas a 16. Ahora se recorre toda la conversación hacia atrás y cada
+   extremo se queda con la mención más reciente.
+4. **La hora escrita con letra** (`315a994`). "A las seis de la tarde" no se detectaba y "a las 6"
+   sí: el patrón solo miraba dígitos y las franjas solo "por la tarde", no "de la tarde". Ahora se
+   admiten las horas de "una" a "doce", "y media", "y cuarto" y las dos preposiciones.
 
 ### Qué se hizo entre el 2026-08-05 y el 2026-08-09
 
@@ -441,11 +475,15 @@ Tres corolarios más, aprendidos en agosto de 2026 y todos con caso reproducible
 
 ### Puntos abiertos (verificados)
 
-- **Sustituir una parada concreta de un itinerario ya generado no funciona.** El modelo responde
-  con un itinerario en prosa en vez del JSON y el plan se queda como estaba. En un prompt aislado
-  hace la sustitución perfectamente (3/3); con el historial de conversación delante, no. Y ese
-  historial hace falta para que "añade también el sábado" siga funcionando: las dos cosas entran en
-  conflicto. Documentado en el commit `97bb542` con las vías probadas y por qué se descartó cada una.
+- ~~Sustituir una parada concreta de un itinerario ya generado no funciona~~ — **resuelto**
+  (2026-08-10). Se dejó de pedírselo al modelo. Eran dos fallos encadenados: el router mandaba
+  "cambia X por otro restaurante" al agente **geo** (3 de 3 formas de pedirlo), y cuando llegaba al
+  planificador el modelo contestaba en prosa y el turno moría a los 48 s. Ahora el router mira si
+  hay un plan abierto y el planificador retira la parada por código; el hueco lo rellena el
+  validador, que ya sabía hacerlo. 48 s → 1,7 s.
+  **Lo que sigue sin funcionar es elegir el sustituto**: "cámbialo por La Maestra" quita La Espuela,
+  pero quién entra en su lugar lo decide el validador. El intento de que el modelo hiciera la
+  sustitución completa está documentado en `97bb542`.
 - ~~El agente geo inventa cuando el contexto no le sirve~~ — **resuelto** (2026-08-05). Tenía dos
   causas: el tipo caía a `lugar` en los seguimientos y le llegaban monumentos cuando se le pedían
   restaurantes, y veía sus propias respuestas anteriores. Ahora hereda el tipo, tiene repliegues
