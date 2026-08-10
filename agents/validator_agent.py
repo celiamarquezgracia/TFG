@@ -183,26 +183,53 @@ _PATRON_MERIDIANO_TARDE = re.compile(
 # como llegada significa "a partir de las 16:00", y como salida "hasta las
 # 18:00". El planificador ignora estas indicaciones y arranca siempre el plan
 # a las 09:00, así que la corrección se hace aquí.
+#
+# Se admiten las dos preposiciones: el turista escribe indistintamente "llego
+# por la tarde" y "llego de tarde", y con solo "por la" se perdía la mitad de
+# los casos.
 _FRANJAS_LLEGADA: tuple[tuple[str, int], ...] = (
     ("primera hora",     8 * 60),
     ("por la manana",    9 * 60),
+    ("de la manana",     9 * 60),
     ("al mediodia",     13 * 60),
     ("a mediodia",      13 * 60),
     ("despues de comer",16 * 60),
     ("tras comer",      16 * 60),
     ("por la tarde",    16 * 60),
+    ("de la tarde",     16 * 60),
     ("por la noche",    20 * 60),
+    ("de la noche",     20 * 60),
 )
 
 _FRANJAS_SALIDA: tuple[tuple[str, int], ...] = (
     ("primera hora",     9 * 60),
     ("por la manana",   12 * 60),
+    ("de la manana",    12 * 60),
     ("al mediodia",     14 * 60),
     ("a mediodia",      14 * 60),
     ("despues de comer",16 * 60),
     ("por la tarde",    18 * 60),
+    ("de la tarde",     18 * 60),
     ("por la noche",    22 * 60),
+    ("de la noche",     22 * 60),
 )
+
+# Horas escritas con letra. "Llego el viernes a las seis de la tarde" es tan
+# corriente como "a las 6", y sin esto la llegada no se detectaba: el patrón
+# de hora explícita solo miraba dígitos y el repliegue por franjas buscaba
+# "por la tarde", de modo que el viernes volvía a empezar a las 09:00.
+_HORAS_EN_LETRA: dict[str, int] = {
+    "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6,
+    "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12,
+}
+
+# "a las 16:30", "a las seis", "a la una y media", "a las 8 y cuarto".
+_PATRON_HORA_DICHA = re.compile(
+    r"a la(?:s)?\s+(\d{1,2}|" + "|".join(_HORAS_EN_LETRA) + r")"
+    r"(?::(\d{2})|\s+y\s+(media|cuarto))?"
+)
+
+_MINUTOS_EN_LETRA: dict[str, int] = {"media": 30, "cuarto": 15}
 
 # Verbos con los que se introduce cada extremo del viaje.
 _VERBOS_LLEGADA = ("llego", "llegamos", "llegada", "aterrizo", "aterrizamos", "entro")
@@ -1092,10 +1119,13 @@ def _ventana_de_texto(texto: str) -> tuple[int | None, int | None]:
     def _hora(tramo: str, franjas: tuple[tuple[str, int], ...]) -> int | None:
         if not tramo:
             return None
-        explicita = re.search(r"a las (\d{1,2})(?::(\d{2}))?", tramo)
+        explicita = _PATRON_HORA_DICHA.search(tramo)
         if explicita:
-            horas = int(explicita.group(1))
-            minutos = int(explicita.group(2) or 0)
+            dicha = explicita.group(1)
+            horas = int(dicha) if dicha.isdigit() else _HORAS_EN_LETRA[dicha]
+            minutos = int(
+                explicita.group(2) or _MINUTOS_EN_LETRA.get(explicita.group(3) or "", 0)
+            )
 
             # El reloj de 12 horas: "a las 8 de la tarde" son las 20:00, no
             # las 8. Sin esto, "llegamos a las 10 de la mañana y nos vamos a

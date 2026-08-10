@@ -485,6 +485,24 @@ def main() -> None:
         f"la llegada de las 18:00 sobrevive al turno de edición "
         f"({llegada_tras_edicion})")
 
+    # La hora se escribe con letra tan a menudo como con dígito, y la franja
+    # con "de la tarde" tanto como con "por la tarde". Con solo dígitos y solo
+    # "por la", "llego el viernes a las seis de la tarde" no se detectaba.
+    casos_hora = [
+        ("Llego el viernes a las seis de la tarde",     18 * 60),
+        ("Llego el viernes a las 6 de la tarde",        18 * 60),
+        ("Llego el viernes a las seis y media de la tarde", 18 * 60 + 30),
+        ("Llego el viernes a las 16:30",                16 * 60 + 30),
+        ("Llego el viernes por la tarde",               16 * 60),
+        ("Llego el viernes de la tarde",                16 * 60),
+        ("Llego el viernes a las diez de la manana",    10 * 60),
+    ]
+    for texto, esperado in casos_hora:
+        obtenida, _ = _detectar_llegada_y_salida([HumanMessage(content=texto)])
+        fallos += comprobar(obtenida == esperado,
+                            f"«{texto[18:]}» → {esperado // 60:02d}:{esperado % 60:02d} "
+                            f"(obtenido {obtenida})")
+
     # ------------------------------------------------------------------
     print(f"\n{'─' * ANCHO}\n  12. Sustituir una parada del plan\n{'─' * ANCHO}")
     # Pedir "cambia La Espuela por otro restaurante" acababa en el agente geo,
