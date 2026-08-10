@@ -54,6 +54,7 @@ from services.geo_utils import (
     dentro_de_jaen,
     tramo_con_cuesta,
 )
+from services.edicion_itinerario import PALABRAS_RECHAZO
 from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
@@ -208,14 +209,10 @@ _VERBOS_LLEGADA = ("llego", "llegamos", "llegada", "aterrizo", "aterrizamos", "e
 _VERBOS_SALIDA  = ("me voy", "nos vamos", "salgo", "salimos", "vuelvo", "volvemos",
                    "regreso", "regresamos", "me marcho", "nos marchamos", "salida")
 
-# Expresiones con las que el turista rechaza una parada concreta. Si aparecen
-# junto al nombre de un sitio, ese sitio no debe volver al plan.
-_PALABRAS_RECHAZO: tuple[str, ...] = (
-    "no me convence", "no me gusta", "no quiero", "quita", "quitar",
-    "elimina", "eliminar", "borra", "borrar", "cambia", "cambiar",
-    "modifica", "modificar", "sustituye", "sustituir", "reemplaza",
-    "reemplazar", "otra cosa", "otro sitio", "prefiero no",
-)
+# Expresiones con las que el turista rechaza una parada concreta. Viven en
+# 'services/edicion_itinerario.py' porque el router y el planificador miran la
+# misma lista; tenerla por triplicado era pedir que se desincronizaran.
+_PALABRAS_RECHAZO = PALABRAS_RECHAZO
 
 # Palabras con las que el turista pide alojamiento de forma explícita.
 _PALABRAS_ALOJAMIENTO: tuple[str, ...] = (

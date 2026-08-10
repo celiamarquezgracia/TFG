@@ -63,6 +63,11 @@ from services.formateador_itinerario import (
     ID_MENSAJE_ITINERARIO,
     resumen_itinerario,
 )
+from services.edicion_itinerario import (
+    nombres_del_plan,
+    parada_rechazada,
+    quitar_parada,
+)
 from services.motor_busqueda_geo import buscar_por_cercania
 
 load_dotenv()
@@ -784,6 +789,44 @@ def agente_itinerario(state: AgentState) -> dict:
         lon      = lon_ref,
         num_dias = num_dias,
     )
+
+    # -- 3.bis Quitar una parada concreta, sin pasar por el modelo ----------
+    # Pedir "cambia La Espuela por otro restaurante" no funcionaba: el modelo
+    # contesta en prosa en lugar de JSON, los tres intentos fallan y el turno
+    # muere a los 48 s con un error de servidor, dejando el plan igual.
+    #
+    # No hace falta el modelo para esto. Quitar la parada es una operación
+    # exacta, y rellenar el hueco ya lo sabe hacer el validador con los
+    # candidatos recuperados: es lo mismo que ocurre cuando el turista dice
+    # "quita X", que sí funcionaba. Así que se resuelve aquí y el turno pasa
+    # de 48 s a menos de uno, porque no queda ninguna llamada al servidor.
+    #
+    # El validador detecta por su cuenta el mismo rechazo, de modo que no
+    # repondrá la parada que se acaba de retirar.
+    if hay_itinerario_previo:
+        parada = parada_rechazada(mensaje_usuario, nombres_del_plan(itinerario_previo))
+        if parada:
+            logger.info(
+                "[ItineraryAgent] Sustitución directa: se retira '%s' y se deja "
+                "que el validador recomponga el día.", parada,
+            )
+            itinerario_editado = quitar_parada(itinerario_previo, parada)
+            itinerario_editado["destino"] = destino
+            itinerario_editado["edicion"] = True
+
+            return {
+                "itinerario_actual":     itinerario_editado,
+                "contexto_recuperado":   textos_chunks,
+                "candidatos_itinerario": candidatos,
+                "messages": [AIMessage(
+                    content=resumen_itinerario(
+                        destino,
+                        itinerario_editado.get("dias", {}),
+                        actualizado=True,
+                    ),
+                    id=ID_MENSAJE_ITINERARIO,
+                )],
+            }
 
     # -- 4. Instanciar el LLM con salida estructurada -----------------------
     # Temperature=0.1 maximiza la adherencia al esquema Pydantic y al contexto,

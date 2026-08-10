@@ -61,6 +61,12 @@ from agents.validator_agent import (
     _reconstruir_dia,
     agente_validador,
 )
+from agents.conversational_agent import agente_conversacional
+from services.edicion_itinerario import (
+    nombres_del_plan,
+    parada_rechazada,
+    quitar_parada,
+)
 from services.motor_busqueda_geo import (
     construir_mapa_coordenadas,
     construir_mapa_duraciones,
@@ -462,6 +468,58 @@ def main() -> None:
     fallos += comprobar(
         dias["Sábado"][0]["hora"].startswith("09:00"),
         "el sábado sí arranca por la mañana")
+
+    # ------------------------------------------------------------------
+    print(f"\n{'─' * ANCHO}\n  12. Sustituir una parada del plan\n{'─' * ANCHO}")
+    # Pedir "cambia La Espuela por otro restaurante" acababa en el agente geo,
+    # que respondía con una lista de sitios cercanos y dejaba el plan intacto.
+    # El router no podía distinguirlo de una recomendación leyendo solo el
+    # texto: lo que las separa es que haya un itinerario abierto.
+
+    plan_ejemplo = {
+        "destino": "Jaén",
+        "dias": {"Viernes": [
+            parada("09:00 - 10:30", "lugar",       "Visitar la Catedral de Jaén"),
+            parada("11:00 - 12:30", "lugar",       "Mercado de San Francisco"),
+            parada("14:00 - 15:30", "restaurante", "La Espuela"),
+            parada("21:00 - 22:30", "restaurante", "La Maestra"),
+            parada("23:00 - 00:00", "hotel",       "Hotel Xauen"),
+        ]},
+    }
+    nombres = nombres_del_plan(plan_ejemplo)
+
+    casos_rechazo = [
+        ("No quiero comer en la espuela, cambialo por otro restaurante", "La Espuela"),
+        ("Cambia La Espuela por otro restaurante",                       "La Espuela"),
+        ("No me convence el Mercado de San Francisco, cámbialo",  "Mercado de San Francisco"),
+        ("Cambia la Catedral por otro sitio",            "Visitar la Catedral de Jaén"),
+        # El sustituto va detrás del 'por' y no debe confundirse con el rechazo.
+        ("Cambia La Espuela por La Maestra",                             "La Espuela"),
+        # Sin expresión de rechazo no se toca nada.
+        ("Añade también el domingo",                                            None),
+        ("Recomiéndame un restaurante",                                         None),
+        # Dos paradas a la vez: no se adivina cuál quitar.
+        ("Quita La Espuela y La Maestra",                                       None),
+    ]
+    for texto, esperado in casos_rechazo:
+        fallos += comprobar(parada_rechazada(texto, nombres) == esperado,
+                            f"«{texto[:46]}» → {esperado}")
+
+    sin_espuela = quitar_parada(plan_ejemplo, "La Espuela")
+    fallos += comprobar("La Espuela" not in nombres_del_plan(sin_espuela),
+                        "quitar_parada retira la parada indicada")
+    fallos += comprobar(len(nombres_del_plan(plan_ejemplo)) == 5,
+                        "y no modifica el itinerario original")
+
+    # El atajo del router no llega a consultar al modelo, así que este caso se
+    # puede comprobar sin servidor.
+    intencion = agente_conversacional({
+        "messages": [HumanMessage(
+            content="No quiero comer en la espuela, cambialo por otro restaurante")],
+        "itinerario_actual": plan_ejemplo,
+    }).get("intencion_detectada")
+    fallos += comprobar(intencion == "planificar_itinerario",
+                        f"el router manda la sustitución al planificador ({intencion})")
 
     print("\n" + "=" * ANCHO)
     if fallos:

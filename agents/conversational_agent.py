@@ -3,9 +3,16 @@ import os
 from typing import Literal
 
 from dotenv import load_dotenv
-from langchain_core.messages import AIMessage, SystemMessage, trim_messages
+from langchain_core.messages import (
+    AIMessage,
+    HumanMessage,
+    SystemMessage,
+    trim_messages,
+)
 from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
+
+from services.edicion_itinerario import menciona_rechazo
 
 
 load_dotenv()
@@ -81,8 +88,35 @@ _SYSTEM_PROMPT_ROUTER = (
     "Responde ÚNICAMENTE con el JSON estructurado solicitado. No añadas texto adicional."
 )
 
+def _ultimo_mensaje_turista(messages) -> str:
+    """Devuelve el texto del último mensaje escrito por el turista."""
+    for mensaje in reversed(messages or []):
+        if isinstance(mensaje, HumanMessage):
+            return str(mensaje.content or "")
+    return ""
+
+
 def agente_conversacional(state):
     logger.info("[Router] Iniciando clasificación de intención...")
+
+    # -- Atajo determinista: editar un itinerario que ya existe --------------
+    # El modelo no puede distinguir "cámbialo por otro restaurante" de
+    # "recomiéndame otro restaurante" leyendo solo el texto, porque son la
+    # misma frase; lo que las separa es que haya un plan abierto, y eso el
+    # router no lo miraba. Medido antes de este atajo: las tres formas de
+    # pedir una sustitución acababan en el agente geo, que respondía con una
+    # lista de sitios cercanos mientras el itinerario se quedaba igual.
+    #
+    # Se exige que exista un plan CON DÍAS y que el mensaje traiga una
+    # expresión de rechazo, para no capturar peticiones normales.
+    if (state.get("itinerario_actual") or {}).get("dias") and menciona_rechazo(
+        _ultimo_mensaje_turista(state.get("messages"))
+    ):
+        logger.info(
+            "[Router] Petición de cambio sobre el itinerario en curso. "
+            "Se enruta al planificador sin consultar al modelo."
+        )
+        return {"intencion_detectada": "planificar_itinerario"}
 
     mensajes_recortados = trim_messages(
         state["messages"],
