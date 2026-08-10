@@ -23,7 +23,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 from agents.graph import app
 from agents.state import estado_inicial
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 from services.formateador_itinerario import formatear_itinerario_a_markdown
 
 # ---------------------------------------------------------------------------
@@ -129,9 +129,16 @@ def main() -> None:
             continue
 
         # ── Extraer y mostrar la última respuesta del asistente ────────────
+        # El último de la lista no vale: el aviso del itinerario lleva un id
+        # fijo y 'add_messages' lo sustituye en la posición que ya ocupaba, de
+        # modo que a partir del segundo turno de plan la lista acaba en la
+        # pregunta del turista. Hay que buscar hacia atrás la del asistente.
         mensajes = estado.get("messages", [])
-        if mensajes:
-            ultima_respuesta = mensajes[-1].content
+        ultima_respuesta = next(
+            (m.content for m in reversed(mensajes) if isinstance(m, AIMessage)),
+            "",
+        )
+        if ultima_respuesta:
             _imprimir_respuesta(ultima_respuesta)
 
         # ── Mostrar el itinerario si fue generado o actualizado ────────────
