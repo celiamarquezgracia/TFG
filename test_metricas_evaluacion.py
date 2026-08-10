@@ -53,6 +53,7 @@ from evaluacion.metricas import (
     parsear_plan_de_texto,
     validez_estructural,
 )
+from services.motor_busqueda_geo import normalizar_nombre_entidad
 
 ANCHO = 72
 
@@ -364,6 +365,22 @@ def main() -> None:
     correcto = medida["localizadas"] == 1 and medida["media_km"] < 0.05
     fallos  += not correcto
     print(f"  {'✓' if correcto else '✗'}  distancia de la Catedral a sí misma: cero")
+    if not correcto:
+        print(f"       obtenido: {medida}")
+
+    # Responder nombrando solo el sitio por el que se preguntaba daba cero
+    # kilómetros y quedaba como la recomendación más certera posible, cuando
+    # en realidad no se había recomendado nada. Le pasó al RAG de un solo paso
+    # en cuatro de las diez preguntas geográficas.
+    total += 1
+    medida   = distancia_a_la_referencia(
+        "El Museo Íbero es una visita imprescindible en Jaén.",
+        entidad["lat"], entidad["lon"],
+        excluir={normalizar_nombre_entidad("Recorrer el Museo Íbero")},
+    )
+    correcto = medida["media_km"] is None and medida["descartadas"] == 1
+    fallos  += not correcto
+    print(f"  {'✓' if correcto else '✗'}  nombrar solo la referencia no cuenta como recomendación")
     if not correcto:
         print(f"       obtenido: {medida}")
 

@@ -360,7 +360,12 @@ def menciones_fuera_de_la_base(texto: str) -> dict:
 # Distancia al punto de referencia
 # ---------------------------------------------------------------------------
 
-def distancia_a_la_referencia(texto: str, lat_ref: float, lon_ref: float) -> dict:
+def distancia_a_la_referencia(
+    texto: str,
+    lat_ref: float,
+    lon_ref: float,
+    excluir: set[str] | None = None,
+) -> dict:
     """
     Mide cuánto se aleja lo recomendado de la zona por la que se preguntó.
 
@@ -373,25 +378,40 @@ def distancia_a_la_referencia(texto: str, lat_ref: float, lon_ref: float) -> dic
     que no tienen coordenadas se cuentan aparte en vez de asignarles los 999 km
     que usa el motor, que aquí distorsionarían la media.
 
+    El sitio de referencia se descarta con `excluir`, y hay que hacerlo: al
+    preguntar qué visitar cerca del Museo Íbero, el RAG de un solo paso
+    contestó hablando del propio Museo Íbero. Contarlo daba cero kilómetros y
+    lo dejaba como la recomendación más certera posible, cuando lo que había
+    hecho era no recomendar nada. Pasó en cuatro de las diez preguntas
+    geográficas.
+
     Parámetros
     ----------
     texto : str
         Respuesta del asistente.
     lat_ref, lon_ref : float
         Punto desde el que preguntó el turista.
+    excluir : set[str] | None, opcional
+        Claves canónicas que no cuentan como recomendación.
 
     Retorna
     -------
     dict
-        {'media_km', 'maxima_km', 'localizadas', 'sin_coordenadas', 'detalle'}.
-        'media_km' es None si ninguna mención se pudo situar.
+        {'media_km', 'maxima_km', 'localizadas', 'sin_coordenadas',
+        'descartadas', 'detalle'}. 'media_km' es None si no queda ninguna
+        mención que situar, que no es lo mismo que una distancia de cero.
     """
     distancias: list[tuple[str, float]] = []
-    sin_coords = 0
+    sin_coords  = 0
+    descartadas = 0
+    excluir     = excluir or set()
 
     for mencion in extraer_menciones(texto):
         entidad = localizar_entidad(mencion)
         if entidad is None:
+            continue
+        if normalizar_nombre_entidad(entidad["nombre"]) in excluir:
+            descartadas += 1
             continue
         if entidad["lat"] is None:
             sin_coords += 1
@@ -410,6 +430,7 @@ def distancia_a_la_referencia(texto: str, lat_ref: float, lon_ref: float) -> dic
             "maxima_km":       None,
             "localizadas":     0,
             "sin_coordenadas": sin_coords,
+            "descartadas":     descartadas,
             "detalle":         [],
         }
 
@@ -419,6 +440,7 @@ def distancia_a_la_referencia(texto: str, lat_ref: float, lon_ref: float) -> dic
         "maxima_km":       max(valores),
         "localizadas":     len(valores),
         "sin_coordenadas": sin_coords,
+        "descartadas":     descartadas,
         "detalle":         distancias,
     }
 

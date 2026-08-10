@@ -245,8 +245,12 @@ def medir(pregunta: dict, turno: dict) -> dict:
             medida["error"] = f"referencia sin coordenadas: {pregunta['referencia']}"
             return medida
 
+        # El sitio de referencia no cuenta: nombrarlo no es recomendar nada.
+        clave_referencia = {normalizar_nombre_entidad(referencia["nombre"])}
+
         distancia = metricas.distancia_a_la_referencia(
             respuesta, referencia["lat"], referencia["lon"],
+            excluir=clave_referencia,
         )
         medida["distancia_media_km"] = (
             round(distancia["media_km"], 3) if distancia["media_km"] is not None else None
@@ -263,6 +267,7 @@ def medir(pregunta: dict, turno: dict) -> dict:
             entidad["tipo"]
             for mencion in metricas.extraer_menciones(respuesta)
             if (entidad := metricas.localizar_entidad(mencion)) is not None
+            and normalizar_nombre_entidad(entidad["nombre"]) not in clave_referencia
         ]
         medida["aciertos_de_tipo"] = sum(1 for t in tipos if t == tipo_pedido)
         medida["entidades_tipadas"] = len(tipos)
@@ -368,7 +373,12 @@ def resumir(resultados: dict, intenciones: list[str]) -> None:
         if intencion == "pregunta_libre":
             cabecera = f"{'modelo/arquitectura':28s}{'acierto rec.':>14s}{'menc. fuera':>13s}{'latencia':>10s}"
         elif intencion == "recomendacion_geo":
-            cabecera = f"{'modelo/arquitectura':28s}{'dist. media':>14s}{'aciertos tipo':>15s}{'menc. fuera':>13s}{'latencia':>10s}"
+            # 'preguntas' es sobre cuántas de las diez se ha podido medir la
+            # distancia. Si una respuesta no nombra ningún sitio situable, no
+            # entra en la media, y sin esta columna una media buenísima podría
+            # estar calculada sobre dos preguntas.
+            cabecera = (f"{'modelo/arquitectura':28s}{'dist. media':>14s}{'preguntas':>11s}"
+                        f"{'aciertos tipo':>15s}{'menc. fuera':>13s}{'latencia':>10s}")
         else:
             cabecera = f"{'modelo/arquitectura':28s}{'validez':>10s}{'días ok':>10s}{'existen':>10s}{'correcc.':>10s}{'latencia':>10s}"
 
@@ -394,11 +404,13 @@ def resumir(resultados: dict, intenciones: list[str]) -> None:
                           f"{_formatear(fuera):>13s}{_formatear(latencia, 1):>10s}")
 
                 elif intencion == "recomendacion_geo":
-                    distancia = _media([m.get("distancia_media_km") for m in medidas])
+                    valores   = [m.get("distancia_media_km") for m in medidas]
+                    distancia = _media(valores)
+                    medibles  = f"{sum(1 for v in valores if v is not None)}/{len(medidas)}"
                     tipados   = sum(m.get("entidades_tipadas", 0) for m in medidas)
                     aciertos  = sum(m.get("aciertos_de_tipo", 0) for m in medidas)
                     ratio     = aciertos / tipados if tipados else None
-                    print(f"{etiqueta:28s}{_formatear(distancia, 3):>14s}"
+                    print(f"{etiqueta:28s}{_formatear(distancia, 3):>14s}{medibles:>11s}"
                           f"{_formatear(ratio):>15s}{_formatear(fuera):>13s}"
                           f"{_formatear(latencia, 1):>10s}")
 

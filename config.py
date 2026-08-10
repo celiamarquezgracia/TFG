@@ -129,6 +129,14 @@ def usar_modelo_chat(nombre: str) -> str:
 #
 # Quien añada un modelo tiene que medirlo; sin entrada en la tabla se usa el
 # valor conservador, que es el que funciona con el modelo pequeño.
+#
+# Subir de 4000 con el modelo grande NO arregla el plan de cuatro días, que es
+# el más largo del conjunto de evaluación: con 4000, 8000 y 12000 falla más o
+# menos una vez de cada tres, y ampliar el plazo de espera de 60 s a 150 s
+# tampoco lo cambia (2/3 en los dos casos). Lo que devuelve en esos fallos es
+# una respuesta VACÍA, no un JSON cortado, así que no es cuestión de sitio ni
+# de tiempo: es el modelo. Apertus-8B, con el mismo prompt, entregó plan en
+# las diez peticiones del conjunto.
 
 TOPE_PLANIFICADOR_POR_DEFECTO: int = 2500
 
