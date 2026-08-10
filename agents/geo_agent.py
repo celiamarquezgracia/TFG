@@ -50,15 +50,14 @@ Dependencias:
 """
 
 import logging
-import os
 import re
 import unicodedata
 
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 
 from agents.state import AgentState
+from config import crear_llm_chat
 from services.geo_utils import tramo_con_cuesta
 from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import buscar_por_cercania, normalizar_nombre_entidad
@@ -75,8 +74,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Configuración
 # ---------------------------------------------------------------------------
-
-_MODEL_CHAT: str = "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025"
 
 # Número de sitios cercanos a recuperar y presentar al turista.
 _TOP_N_RESULTADOS: int = 5
@@ -753,10 +750,11 @@ def agente_geo(state: AgentState) -> dict:
     textos_chunks  = [chunk["texto"] for chunk in chunks]
 
     # -- 7. Instanciar el LLM configurado como conserje GPS -----------------
-    llm = ChatOpenAI(
-        model      = _MODEL_CHAT,
-        base_url   = os.getenv("URL_ALEMANIA"),
-        api_key    = os.getenv("TOKEN"),
+    # Sin reintentos internos (los pone la fábrica): este nodo no reintenta por
+    # su cuenta, así que los dos reintentos por defecto solo servían para
+    # triplicar la espera de un fallo, hasta 360 s con este plazo. Se vieron en
+    # un fallo real.
+    llm = crear_llm_chat(
         temperature= 0.2,      # Respuestas reproducibles y fieles al contexto
         max_tokens = 1024,
         timeout    = 120,

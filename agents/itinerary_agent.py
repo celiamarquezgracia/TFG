@@ -47,7 +47,6 @@ Dependencias:
 
 import json
 import logging
-import os
 import re
 import time
 import unicodedata
@@ -55,10 +54,10 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
 from agents.state import AgentState
+from config import crear_llm_chat
 from services.formateador_itinerario import (
     ID_MENSAJE_ITINERARIO,
     resumen_itinerario,
@@ -77,8 +76,6 @@ logger = logging.getLogger(__name__)
 # ---------------------------------------------------------------------------
 # Configuración
 # ---------------------------------------------------------------------------
-
-_MODEL_CHAT: str = "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025"
 
 # Entidades a ofrecer al LLM POR DÍA de itinerario. El planificador necesita
 # suficiente variedad para no repetir sitios ni inventárselos: con 4 lugares en
@@ -831,10 +828,7 @@ def agente_itinerario(state: AgentState) -> dict:
     # -- 4. Instanciar el LLM con salida estructurada -----------------------
     # Temperature=0.1 maximiza la adherencia al esquema Pydantic y al contexto,
     # reduciendo al mínimo la probabilidad de alucinaciones o nombres inventados.
-    llm = ChatOpenAI(
-        model      = _MODEL_CHAT,
-        base_url   = os.getenv("URL_ALEMANIA"),
-        api_key    = os.getenv("TOKEN"),
+    llm = crear_llm_chat(
         temperature= 0.1,
         # Un plan de 3-5 días con más paradas ocupa bastante más JSON que antes;
         # con 3500 se truncaba la respuesta y fallaba el json.loads.

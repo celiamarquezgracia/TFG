@@ -1,5 +1,4 @@
 import logging
-import os
 from typing import Literal
 
 from dotenv import load_dotenv
@@ -9,17 +8,15 @@ from langchain_core.messages import (
     SystemMessage,
     trim_messages,
 )
-from langchain_openai import ChatOpenAI
 from pydantic import BaseModel, Field
 
+from config import crear_llm_chat
 from services.edicion_itinerario import menciona_rechazo
 
 
 load_dotenv()
 
 logger = logging.getLogger(__name__)
-
-_MODEL_CHAT = "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025"
 
 
 class ClasificacionIntencion(BaseModel):
@@ -127,12 +124,16 @@ def agente_conversacional(state):
         include_system=False,
     )
 
-    llm = ChatOpenAI(
-        model=_MODEL_CHAT,
-        base_url=os.getenv("URL_ALEMANIA"),
-        api_key=os.getenv("TOKEN"),
-        temperature=0,
-        max_tokens=512,
+    # Un timeout corto y un reintento: la clasificación es una llamada mínima
+    # (un JSON de dos campos), y si falla el turno entero se degrada a modo
+    # conversacional, que tiene prohibido recomendar. Antes este cliente no
+    # fijaba plazo, así que heredaba los 600 s del cliente de OpenAI y podía
+    # dejar al turista esperando mucho más que cualquier otro nodo.
+    llm = crear_llm_chat(
+        temperature = 0,
+        max_tokens  = 512,
+        timeout     = 60,
+        max_retries = 1,
     )
 
     router_chain = llm.with_structured_output(ClasificacionIntencion)
@@ -151,12 +152,10 @@ def agente_conversacional(state):
     intencion = clasificacion.intencion
 
     if intencion == "conversacion":
-        llm_respuesta = ChatOpenAI(
-            model=_MODEL_CHAT,
-            base_url=os.getenv("URL_ALEMANIA"),
-            api_key=os.getenv("TOKEN"),
-            temperature=0.7,
-            max_tokens=512,
+        llm_respuesta = crear_llm_chat(
+            temperature = 0.7,
+            max_tokens  = 512,
+            timeout     = 60,
         )
 
         system_conversacion = SystemMessage(

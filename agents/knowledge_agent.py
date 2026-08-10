@@ -1,11 +1,10 @@
 import logging
-import os
 
 from dotenv import load_dotenv
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
 
 from agents.state import AgentState
+from config import crear_llm_chat
 from services.motor_busqueda_geo import buscar_por_cercania
 
 load_dotenv()
@@ -13,7 +12,6 @@ load_dotenv()
 logger = logging.getLogger(__name__)
 
 
-_MODEL_CHAT = "15 - Apertus-8B-Instruct-2509 - A new swiss model from September 2025"
 _TOP_N_CHUNKS = 5
 _TIPO_ENTIDAD_DEFAULT = "lugar"
 
@@ -61,8 +59,6 @@ def agente_knowledge(state):
 
     pregunta_usuario = _extraer_ultimo_mensaje_usuario(state["messages"])
 
-    print(f"\n DEBUG [Knowledge] Pregunta extraída: '{pregunta_usuario}'")
-
     if not pregunta_usuario:
         logger.warning("[KnowledgeAgent] No se encontró mensaje del usuario en el historial.")
         pregunta_usuario = "información sobre Jaén"
@@ -83,10 +79,12 @@ def agente_knowledge(state):
             modo          = "semantico",
         )
         logger.info("[KnowledgeAgent] Chunks recuperados: %d", len(chunks))
-
-        print(f" DEBUG [Knowledge] Chunks devueltos por la función: {len(chunks)}")
-        for c in chunks:
-            print(f"   -> {c.get('nombre')} (similitud: {c.get('similitud')})")
+        for chunk in chunks:
+            logger.debug(
+                "[KnowledgeAgent]   -> %s (similitud: %s)",
+                chunk.get("nombre"),
+                chunk.get("similitud"),
+            )
 
     except Exception as exc:
         logger.error("[KnowledgeAgent] Error en la recuperación de ChromaDB: %s", exc)
@@ -114,11 +112,11 @@ def agente_knowledge(state):
     logger.debug("[KnowledgeAgent] Contexto construido (%d caracteres).", len(contexto_texto))
 
 
-    llm = ChatOpenAI(
-        model      = _MODEL_CHAT,
-        base_url   = os.getenv("URL_ALEMANIA"),
-        api_key    = os.getenv("TOKEN"),
+    llm = crear_llm_chat(
         temperature= 0.2,
+        # Medido en 4/4 con el prompt actual, pero cerca del techo que tumbaba
+        # al planificador: si a este nodo le crece el contexto, es el siguiente
+        # candidato a devolver el 502 del proxy. Ver 'itinerary_agent'.
         max_tokens = 4096,
         timeout    = 120,
     )
