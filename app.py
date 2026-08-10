@@ -32,7 +32,7 @@ import time
 from pathlib import Path
 
 import streamlit as st
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 
 from agents.graph import app as grafo
 from agents.state import estado_inicial
@@ -186,6 +186,24 @@ def _ejecutar_grafo(estado: dict, hueco) -> dict:
     return final
 
 
+def _ultima_respuesta(mensajes) -> str:
+    """
+    Devuelve el contenido del último mensaje del asistente.
+
+    Parámetros
+    ----------
+    mensajes : list  Historial de mensajes del grafo.
+
+    Retorna
+    -------
+    str  Texto de la última respuesta, o un aviso si no hay ninguna.
+    """
+    for mensaje in reversed(mensajes):
+        if isinstance(mensaje, AIMessage):
+            return mensaje.content
+    return "Sin respuesta."
+
+
 def _procesar(entrada: str, hueco) -> None:
     """
     Añade el mensaje del usuario, ejecuta el grafo y guarda la respuesta.
@@ -222,8 +240,15 @@ def _procesar(entrada: str, hueco) -> None:
         })
         return
 
-    mensajes_grafo = estado.get("messages", [])
-    respuesta = mensajes_grafo[-1].content if mensajes_grafo else "Sin respuesta."
+    # Se busca hacia atrás el último mensaje del ASISTENTE, no el último de la
+    # lista. El aviso del itinerario se emite con un id fijo para que el
+    # validador sustituya al del planificador en vez de duplicarlo, y
+    # 'add_messages' sustituye el mensaje EN LA POSICIÓN QUE YA OCUPABA. Así
+    # que desde el segundo turno de itinerario en adelante la lista acaba en la
+    # pregunta del turista, y coger el último elemento le devolvía su propio
+    # mensaje como respuesta: pedías "añade también el sábado", el sábado se
+    # añadía en el panel, y el chat contestaba "añade también el sábado".
+    respuesta = _ultima_respuesta(estado.get("messages", []))
 
     st.session_state.mensajes.append({
         "role":      "assistant",

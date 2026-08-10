@@ -51,7 +51,7 @@ import sys
 os.environ["PYTHONUTF8"] = "1"
 sys.stdout.reconfigure(encoding="utf-8")
 
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import AIMessage, HumanMessage
 
 from agents.validator_agent import (
     _a_minutos,
@@ -60,6 +60,12 @@ from agents.validator_agent import (
     _recalcular_distancias,
     _reconstruir_dia,
     agente_validador,
+)
+from agents.conversational_agent import agente_conversacional
+from services.edicion_itinerario import (
+    nombres_del_plan,
+    parada_rechazada,
+    quitar_parada,
 )
 from services.motor_busqueda_geo import (
     construir_mapa_coordenadas,
@@ -462,6 +468,92 @@ def main() -> None:
     fallos += comprobar(
         dias["Sábado"][0]["hora"].startswith("09:00"),
         "el sábado sí arranca por la mañana")
+
+    # La ventana del viaje tiene que sobrevivir a los turnos de edición. Solo
+    # se miraba el último mensaje, así que al pedir un cambio —que no habla de
+    # horas— el viernes volvía a empezar a las 09:00 y el plan pasaba de 10
+    # paradas a 16.
+    historial_edicion = [
+        HumanMessage(content="Organízame dos días en Jaén. "
+                             "Llego el viernes a las 6 de la tarde"),
+        AIMessage(content="He generado tu itinerario por Jaén para 2 días."),
+        HumanMessage(content="Cambia el palacio del condestable Iranzo"),
+    ]
+    llegada_tras_edicion, _ = _detectar_llegada_y_salida(historial_edicion)
+    fallos += comprobar(
+        llegada_tras_edicion == 18 * 60,
+        f"la llegada de las 18:00 sobrevive al turno de edición "
+        f"({llegada_tras_edicion})")
+
+    # La hora se escribe con letra tan a menudo como con dígito, y la franja
+    # con "de la tarde" tanto como con "por la tarde". Con solo dígitos y solo
+    # "por la", "llego el viernes a las seis de la tarde" no se detectaba.
+    casos_hora = [
+        ("Llego el viernes a las seis de la tarde",     18 * 60),
+        ("Llego el viernes a las 6 de la tarde",        18 * 60),
+        ("Llego el viernes a las seis y media de la tarde", 18 * 60 + 30),
+        ("Llego el viernes a las 16:30",                16 * 60 + 30),
+        ("Llego el viernes por la tarde",               16 * 60),
+        ("Llego el viernes de la tarde",                16 * 60),
+        ("Llego el viernes a las diez de la manana",    10 * 60),
+    ]
+    for texto, esperado in casos_hora:
+        obtenida, _ = _detectar_llegada_y_salida([HumanMessage(content=texto)])
+        fallos += comprobar(obtenida == esperado,
+                            f"«{texto[18:]}» → {esperado // 60:02d}:{esperado % 60:02d} "
+                            f"(obtenido {obtenida})")
+
+    # ------------------------------------------------------------------
+    print(f"\n{'─' * ANCHO}\n  12. Sustituir una parada del plan\n{'─' * ANCHO}")
+    # Pedir "cambia La Espuela por otro restaurante" acababa en el agente geo,
+    # que respondía con una lista de sitios cercanos y dejaba el plan intacto.
+    # El router no podía distinguirlo de una recomendación leyendo solo el
+    # texto: lo que las separa es que haya un itinerario abierto.
+
+    plan_ejemplo = {
+        "destino": "Jaén",
+        "dias": {"Viernes": [
+            parada("09:00 - 10:30", "lugar",       "Visitar la Catedral de Jaén"),
+            parada("11:00 - 12:30", "lugar",       "Mercado de San Francisco"),
+            parada("14:00 - 15:30", "restaurante", "La Espuela"),
+            parada("21:00 - 22:30", "restaurante", "La Maestra"),
+            parada("23:00 - 00:00", "hotel",       "Hotel Xauen"),
+        ]},
+    }
+    nombres = nombres_del_plan(plan_ejemplo)
+
+    casos_rechazo = [
+        ("No quiero comer en la espuela, cambialo por otro restaurante", "La Espuela"),
+        ("Cambia La Espuela por otro restaurante",                       "La Espuela"),
+        ("No me convence el Mercado de San Francisco, cámbialo",  "Mercado de San Francisco"),
+        ("Cambia la Catedral por otro sitio",            "Visitar la Catedral de Jaén"),
+        # El sustituto va detrás del 'por' y no debe confundirse con el rechazo.
+        ("Cambia La Espuela por La Maestra",                             "La Espuela"),
+        # Sin expresión de rechazo no se toca nada.
+        ("Añade también el domingo",                                            None),
+        ("Recomiéndame un restaurante",                                         None),
+        # Dos paradas a la vez: no se adivina cuál quitar.
+        ("Quita La Espuela y La Maestra",                                       None),
+    ]
+    for texto, esperado in casos_rechazo:
+        fallos += comprobar(parada_rechazada(texto, nombres) == esperado,
+                            f"«{texto[:46]}» → {esperado}")
+
+    sin_espuela = quitar_parada(plan_ejemplo, "La Espuela")
+    fallos += comprobar("La Espuela" not in nombres_del_plan(sin_espuela),
+                        "quitar_parada retira la parada indicada")
+    fallos += comprobar(len(nombres_del_plan(plan_ejemplo)) == 5,
+                        "y no modifica el itinerario original")
+
+    # El atajo del router no llega a consultar al modelo, así que este caso se
+    # puede comprobar sin servidor.
+    intencion = agente_conversacional({
+        "messages": [HumanMessage(
+            content="No quiero comer en la espuela, cambialo por otro restaurante")],
+        "itinerario_actual": plan_ejemplo,
+    }).get("intencion_detectada")
+    fallos += comprobar(intencion == "planificar_itinerario",
+                        f"el router manda la sustitución al planificador ({intencion})")
 
     print("\n" + "=" * ANCHO)
     if fallos:

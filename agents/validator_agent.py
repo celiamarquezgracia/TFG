@@ -54,6 +54,7 @@ from services.geo_utils import (
     dentro_de_jaen,
     tramo_con_cuesta,
 )
+from services.edicion_itinerario import PALABRAS_RECHAZO
 from services.limpieza_texto import limpiar_texto_chunk
 from services.motor_busqueda_geo import (
     buscar_coordenadas,
@@ -182,40 +183,63 @@ _PATRON_MERIDIANO_TARDE = re.compile(
 # como llegada significa "a partir de las 16:00", y como salida "hasta las
 # 18:00". El planificador ignora estas indicaciones y arranca siempre el plan
 # a las 09:00, así que la corrección se hace aquí.
+#
+# Se admiten las dos preposiciones: el turista escribe indistintamente "llego
+# por la tarde" y "llego de tarde", y con solo "por la" se perdía la mitad de
+# los casos.
 _FRANJAS_LLEGADA: tuple[tuple[str, int], ...] = (
     ("primera hora",     8 * 60),
     ("por la manana",    9 * 60),
+    ("de la manana",     9 * 60),
     ("al mediodia",     13 * 60),
     ("a mediodia",      13 * 60),
     ("despues de comer",16 * 60),
     ("tras comer",      16 * 60),
     ("por la tarde",    16 * 60),
+    ("de la tarde",     16 * 60),
     ("por la noche",    20 * 60),
+    ("de la noche",     20 * 60),
 )
 
 _FRANJAS_SALIDA: tuple[tuple[str, int], ...] = (
     ("primera hora",     9 * 60),
     ("por la manana",   12 * 60),
+    ("de la manana",    12 * 60),
     ("al mediodia",     14 * 60),
     ("a mediodia",      14 * 60),
     ("despues de comer",16 * 60),
     ("por la tarde",    18 * 60),
+    ("de la tarde",     18 * 60),
     ("por la noche",    22 * 60),
+    ("de la noche",     22 * 60),
 )
+
+# Horas escritas con letra. "Llego el viernes a las seis de la tarde" es tan
+# corriente como "a las 6", y sin esto la llegada no se detectaba: el patrón
+# de hora explícita solo miraba dígitos y el repliegue por franjas buscaba
+# "por la tarde", de modo que el viernes volvía a empezar a las 09:00.
+_HORAS_EN_LETRA: dict[str, int] = {
+    "una": 1, "dos": 2, "tres": 3, "cuatro": 4, "cinco": 5, "seis": 6,
+    "siete": 7, "ocho": 8, "nueve": 9, "diez": 10, "once": 11, "doce": 12,
+}
+
+# "a las 16:30", "a las seis", "a la una y media", "a las 8 y cuarto".
+_PATRON_HORA_DICHA = re.compile(
+    r"a la(?:s)?\s+(\d{1,2}|" + "|".join(_HORAS_EN_LETRA) + r")"
+    r"(?::(\d{2})|\s+y\s+(media|cuarto))?"
+)
+
+_MINUTOS_EN_LETRA: dict[str, int] = {"media": 30, "cuarto": 15}
 
 # Verbos con los que se introduce cada extremo del viaje.
 _VERBOS_LLEGADA = ("llego", "llegamos", "llegada", "aterrizo", "aterrizamos", "entro")
 _VERBOS_SALIDA  = ("me voy", "nos vamos", "salgo", "salimos", "vuelvo", "volvemos",
                    "regreso", "regresamos", "me marcho", "nos marchamos", "salida")
 
-# Expresiones con las que el turista rechaza una parada concreta. Si aparecen
-# junto al nombre de un sitio, ese sitio no debe volver al plan.
-_PALABRAS_RECHAZO: tuple[str, ...] = (
-    "no me convence", "no me gusta", "no quiero", "quita", "quitar",
-    "elimina", "eliminar", "borra", "borrar", "cambia", "cambiar",
-    "modifica", "modificar", "sustituye", "sustituir", "reemplaza",
-    "reemplazar", "otra cosa", "otro sitio", "prefiero no",
-)
+# Expresiones con las que el turista rechaza una parada concreta. Viven en
+# 'services/edicion_itinerario.py' porque el router y el planificador miran la
+# misma lista; tenerla por triplicado era pedir que se desincronizaran.
+_PALABRAS_RECHAZO = PALABRAS_RECHAZO
 
 # Palabras con las que el turista pide alojamiento de forma explícita.
 _PALABRAS_ALOJAMIENTO: tuple[str, ...] = (
@@ -1023,6 +1047,16 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
     salida, para no confundirlas entre sí. También se admite una hora
     explícita ("llego a las 16:30").
 
+    La ventana se busca en TODA la conversación, del mensaje más reciente
+    hacia atrás, y cada extremo se queda con la primera mención que encuentra.
+    Mirar solo el último mensaje bastaba mientras el plan se generaba de una
+    vez, pero con la edición dejó de valer: al pedir "cambia el Palacio del
+    Condestable Iranzo", ese mensaje no habla de horas, la ventana se perdía
+    entera y el viernes volvía a empezar a las 09:00 aunque el turista hubiera
+    dicho al principio que llegaba a las seis de la tarde. Con la jornada
+    completa recuperada cabían además muchas más paradas, así que un plan de
+    10 se convertía en uno de 16.
+
     Parámetros
     ----------
     messages : list  Historial del grafo.
@@ -1033,14 +1067,44 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
         Minutos de inicio del primer día y de fin del último. None cuando el
         turista no lo ha indicado, en cuyo caso se usa la jornada completa.
     """
-    texto = ""
-    for mensaje in reversed(messages or []):
-        if isinstance(mensaje, HumanMessage):
-            texto = _sin_acentos(str(mensaje.content or ""))
-            break
-    if not texto:
-        return None, None
+    llegada: int | None = None
+    salida:  int | None = None
 
+    for mensaje in reversed(messages or []):
+        if not isinstance(mensaje, HumanMessage):
+            continue
+
+        texto = _sin_acentos(str(mensaje.content or ""))
+        if not texto:
+            continue
+
+        esta_llegada, esta_salida = _ventana_de_texto(texto)
+
+        # El mensaje más reciente que menciona cada extremo es el que manda:
+        # así el turista puede corregirse a media conversación.
+        if llegada is None:
+            llegada = esta_llegada
+        if salida is None:
+            salida = esta_salida
+
+        if llegada is not None and salida is not None:
+            break
+
+    return llegada, salida
+
+
+def _ventana_de_texto(texto: str) -> tuple[int | None, int | None]:
+    """
+    Extrae la hora de llegada y la de salida de UN mensaje.
+
+    Parámetros
+    ----------
+    texto : str  Mensaje del turista, ya en minúsculas y sin acentos.
+
+    Retorna
+    -------
+    tuple[int | None, int | None]  Minutos de llegada y de salida.
+    """
     def _tramo(verbos: tuple[str, ...]) -> str:
         """Trozo de frase que sigue al primer verbo encontrado."""
         posiciones = [texto.find(v) for v in verbos if texto.find(v) != -1]
@@ -1055,10 +1119,13 @@ def _detectar_llegada_y_salida(messages: list) -> tuple[int | None, int | None]:
     def _hora(tramo: str, franjas: tuple[tuple[str, int], ...]) -> int | None:
         if not tramo:
             return None
-        explicita = re.search(r"a las (\d{1,2})(?::(\d{2}))?", tramo)
+        explicita = _PATRON_HORA_DICHA.search(tramo)
         if explicita:
-            horas = int(explicita.group(1))
-            minutos = int(explicita.group(2) or 0)
+            dicha = explicita.group(1)
+            horas = int(dicha) if dicha.isdigit() else _HORAS_EN_LETRA[dicha]
+            minutos = int(
+                explicita.group(2) or _MINUTOS_EN_LETRA.get(explicita.group(3) or "", 0)
+            )
 
             # El reloj de 12 horas: "a las 8 de la tarde" son las 20:00, no
             # las 8. Sin esto, "llegamos a las 10 de la mañana y nos vamos a
