@@ -475,7 +475,37 @@ propia en una sesión futura.
   y explícitas ("¿qué tesoros religiosos y elementos arquitectónicos destacados se pueden encontrar
   en la Catedral de Jaén?"); con una consulta así el chunk correcto gana aunque compita con toda la
   base. El caso que rompía es el contrario, la consulta corta y vaga, y ese NO está en el conjunto.
-  Si alguna vez se reabre, hay que medirlo con consultas de dos o tres palabras.
+
+  **Medido con consultas cortas** (2026-08-10). Quince consultas de dos o tres palabras contra la
+  misma llamada que hace el nodo (modo semántico, umbral 0,35, bolsa de 150, cinco resultados),
+  una vez tal cual y otra quitando solo la cláusula `where`. Es una medición del PASO DE
+  RECUPERACIÓN, sin modelo de por medio:
+
+  |  | Con filtro | Sin filtro |
+  |---|---|---|
+  | Chunks de restaurante u hotel, de 75 huecos | **0** | **56** (75 %) |
+  | Consultas cuyo primer documento es restaurante u hotel | 0 de 15 | **7 de 15** |
+  | El sitio buscado sale el primero | **7 de 11** | 4 de 11 |
+  | El sitio buscado sale entre los cinco | **8 de 11** | 6 de 11 |
+
+  Con `"la catedral"` y sin filtro salen primero Grazie Mille y El Biscúter, y la Catedral cae al
+  tercer puesto. Con `"el castillo"` y con `"monumentos"`, **los cinco documentos son
+  restaurantes** y el monumento desaparece. Con `"baños árabes"`, el primero es Malak.
+
+  **La causa está en las puntuaciones**: los chunks de restaurante puntúan 0,49-0,56 y los de
+  lugar 0,40-0,50. Son listas de características ("Mediterránea, Española, Almuerzo, Cena, acepta
+  tarjetas...") y resultan **genéricamente parecidos a cualquier consulta corta**; no es que sean
+  relevantes, es que ganan por acumulación, porque son 192 de los 550 y se parecen todos entre sí.
+  En cuanto la consulta se alarga el efecto desaparece: con `"qué ver en Jaén"` las dos listas
+  salen **idénticas** y con `"historia de Jaén"` solo se cuela uno.
+
+  Esto es, además, **el respaldo numérico de que el motor sea híbrido y no puramente semántico**,
+  que es como lo describe la memoria sin cifras hasta ahora. Quitar la parte no semántica convierte
+  en ruido tres cuartas partes de lo recuperado.
+
+  Un matiz honesto: el filtro no lo arregla todo. Con `"qué visitar"` el primer resultado es
+  "Seguro de viaje Civitatis", una de las 18 entradas etiquetadas como `lugar` que no lo son (§3.1).
+  Ese es el problema de la calidad del dato y va por separado.
 
 ### La EVALUACIÓN, hecha (2026-08-10)
 
